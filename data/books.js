@@ -109,8 +109,6 @@ var BOOKS = [
     t: "c|ab|bd|a|b|a|d|c|b|c", blurb: "Gia đình Joad mất đất, bỏ quê đi California tìm việc trong thời Đại khủng hoảng." },
   { id: "rung-na-uy", title: "Rừng Na Uy", author: "Haruki Murakami", year: "1987", br: "B", pages: 400, d: 2, h: 2, rom: true, warn: "Tự tử, tình dục", p: "a", f: "b",
     t: "ab|bd|a|c|ac|a|a|d|a|c", blurb: "Toru nhớ lại những năm đại học ở Tokyo, giữa hai cô gái và những mất mát của tuổi trẻ." },
-  { id: "hoa-than", title: "Hóa thân", author: "Franz Kafka", year: "1915", br: "B", pages: 100, d: 1, h: 1, p: "b", f: "c",
-    t: "a|c|c|d|b|c|d|a|b|b", blurb: "Một sáng Gregor Samsa thức dậy thấy mình biến thành con bọ, và gia đình dần quay lưng." },
   { id: "ba-bovary", title: "Bà Bovary", author: "Gustave Flaubert", year: "1857", br: "B", pages: 400, d: 2, h: 2, rom: true, warn: "Tự tử", p: "b", f: "b",
     t: "d|ab|c|b|c|a|a|b|b|b", blurb: "Emma chán cuộc sống tỉnh lẻ, sống theo những cuốn tiểu thuyết lãng mạn cho đến khi mọi thứ sụp đổ." },
   { id: "thoi-gian-da-mat", title: "Đi tìm thời gian đã mất (tập 1)", author: "Marcel Proust", year: "1913", br: "B", pages: 500, d: 3, h: 0, p: "b", f: "b",
@@ -133,10 +131,6 @@ var BOOKS = [
     t: "d|ad|d|a|b|a|d|a|b|b", blurb: "Ngụy, Thục, Ngô tranh hùng, với Lưu Bị, Tào Tháo, Gia Cát Lượng và trăm năm mưu lược." },
   { id: "thep-da-toi", title: "Thép đã tôi thế đấy", author: "Nikolai Ostrovsky", year: "1934", br: "B", pages: 500, d: 2, h: 1, warn: "Chiến tranh", p: "b", f: "a",
     t: "d|ab|a|a|b|a|b|a|b|b", blurb: "Pavel Korchagin, cậu bé nghèo trở thành người lính không chịu khuất phục cả khi mất sức khỏe." },
-  { id: "nha-gia-kim", title: "Nhà giả kim", author: "Paulo Coelho", year: "1988", br: "B", pages: 230, d: 1, h: 0, p: "b", f: "a",
-    t: "ad|b|a|d|b|c|c|a|b|a", blurb: "Cậu chăn cừu Santiago đi theo giấc mơ về kho báu ở Kim Tự Tháp và học cách lắng nghe trái tim." },
-  { id: "hoang-tu-be", title: "Hoàng tử bé", author: "Antoine de Saint-Exupéry", year: "1943", br: "B", pages: 100, d: 1, h: 0, p: "ab", f: "b",
-    t: "bd|b|a|d|c|c|c|d|a|b", blurb: "Một phi công rơi xuống sa mạc gặp cậu bé từ tiểu tinh cầu xa, và học lại cách nhìn của trẻ con." },
   { id: "don-quixote", title: "Don Quixote", author: "Miguel de Cervantes", year: "1605", br: "B", pages: 1000, d: 3, h: 0, old: true, p: "c", f: "d",
     t: "d|ab|c|a|d|a|c|a|b|b", blurb: "Một quý ông đọc quá nhiều truyện hiệp sĩ, lên đường đánh cối xay gió cùng người hầu Sancho." },
   { id: "khong-gia-dinh", title: "Không gia đình", author: "Hector Malot", year: "1878", br: "B", pages: 600, d: 1, h: 1, p: "a", f: "a",
@@ -147,8 +141,6 @@ var BOOKS = [
     t: "a|ab|d|a|b|a|a|c|b|c", blurb: "Scarlett O'Hara giữ đồn điền Tara qua Nội chiến Mỹ và những mối tình rối rắm." },
   { id: "tup-leu-bac-tom", title: "Túp lều bác Tom", author: "Harriet Beecher Stowe", year: "1852", br: "B", pages: 600, d: 2, h: 2, warn: "Chế độ nô lệ, bạo lực", p: "a", f: "b",
     t: "c|ab|c|a|b|a|d|a|b|b", blurb: "Bác Tom, người nô lệ hiền lành, bị bán từ chủ này sang chủ khác ở nước Mỹ trước Nội chiến." },
-  { id: "odyssey", title: "Odyssey", author: "Homer", year: "khoảng thế kỷ 8 TCN", br: "B", pages: 500, d: 3, h: 1, old: true, p: "d", f: "d",
-    t: "a|ab|d|a|c|b|c|a|b|a", blurb: "Mười năm trên đường về nhà của Odysseus sau cuộc chiến thành Troy, qua quái vật và thần linh." },
 
   // ===================== C. Gay cấn =====================
   { id: "sherlock-holmes", title: "Những cuộc phiêu lưu của Sherlock Holmes", author: "Arthur Conan Doyle", year: "1892", br: "C", pages: 300, d: 1, h: 1, p: "d", f: "d",
@@ -229,6 +221,15 @@ var BOOKS = [
     t: "a|a|b|b|d|bd|c|cd|b|a", blurb: "Đường Tăng cùng Tôn Ngộ Không, Trư Bát Giới, Sa Tăng vượt 81 kiếp nạn sang Tây Trúc thỉnh kinh." },
   { id: "kafka-bo-bien", title: "Kafka bên bờ biển", author: "Haruki Murakami", year: "2002", br: "D", pages: 600, d: 2, h: 3, warn: "Bạo lực, tình dục", p: "b", f: "c",
     t: "d|d|d|d|c|b|a|a|d|c", blurb: "Một cậu bé bỏ nhà đi và một ông lão nói chuyện được với mèo, hai hành trình kỳ lạ dần chạm nhau." },
+
+  { id: "hoa-than", title: "Hóa thân", author: "Franz Kafka", year: "1915", br: "D", pages: 100, d: 1, h: 1, p: "b", f: "c",
+    t: "d||d|c|c||a|cd|d|b", blurb: "Một sáng Gregor Samsa thức dậy thấy mình biến thành con bọ, và gia đình dần quay lưng." },
+  { id: "nha-gia-kim", title: "Nhà giả kim", author: "Paulo Coelho", year: "1988", br: "D", pages: 230, d: 1, h: 0, p: "b", f: "a",
+    t: "d|ab|a|c|a|d|a|a|c|a", blurb: "Cậu chăn cừu Santiago đi theo giấc mơ về kho báu ở Kim Tự Tháp và học cách lắng nghe trái tim." },
+  { id: "hoang-tu-be", title: "Hoàng tử bé", author: "Antoine de Saint-Exupéry", year: "1943", br: "D", pages: 100, d: 1, h: 0, p: "ab", f: "b",
+    t: "c|b|c|c|a|d|a|ad|d|b", blurb: "Một phi công rơi xuống sa mạc gặp cậu bé từ tiểu tinh cầu xa, và học lại cách nhìn của trẻ con." },
+  { id: "odyssey", title: "Odyssey", author: "Homer", year: "khoảng thế kỷ 8 TCN", br: "D", pages: 500, d: 3, h: 1, old: true, p: "d", f: "d",
+    t: "a|a|ab|b|b|b|a|c|a|b", blurb: "Mười năm trên đường về nhà của Odysseus sau cuộc chiến thành Troy, qua quái vật và thần linh." },
 
   // ===================== E. Kỹ năng và tư tưởng =====================
   { id: "dac-nhan-tam", title: "Đắc nhân tâm", author: "Dale Carnegie", year: "1936", br: "E", sub: "b", pages: 320, d: 1, h: 0, p: "b", f: "a",
