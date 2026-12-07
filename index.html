@@ -255,7 +255,10 @@
       more.appendChild(card);
     });
     $("r-more-wrap").hidden = !r.next.length;
-    $("r-note").textContent = r.relaxed ? "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý." : "";
+    var notes = [];
+    if (r.stretchNote) notes.push("Bạn muốn thử thách, nên đây là một cuốn sâu nhưng mỏng, vừa để đọc xong.");
+    if (r.relaxed) notes.push("Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý.");
+    $("r-note").textContent = notes.join(" ");
     show("result");
     $("r-title").focus();
   }

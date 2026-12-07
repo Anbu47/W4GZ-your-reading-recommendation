@@ -45,7 +45,7 @@ function play() {
   return { ans: ans, n: n };
 }
 
-var mains = {}, runs = 20000;
+var mains = {}, runs = 20000, cap = { c: [0, 0], d: [0, 0] };
 for (var i = 0; i < runs; i++) {
   var g = play(), ans = g.ans;
   var p = RQ.path(ans);
@@ -54,6 +54,7 @@ for (var i = 0; i < runs; i++) {
   var r = RQ.recommend(ans);
   if (!r.main) { check(false, "không có gợi ý: " + JSON.stringify(ans)); continue; }
   mains[r.main.book.id] = (mains[r.main.book.id] || 0) + 1;
+  if (cap[ans.q18]) { cap[ans.q18][0]++; if (r.main.book.pages <= 350) cap[ans.q18][1]++; }
   check(r.main.book.br === r.branch, "gợi ý chính sai nhánh");
   var shown = [r.main].concat(r.next.filter(function (e) { return e.book; }));
   shown.forEach(function (e) {
@@ -77,5 +78,10 @@ console.log(runs + " lần chơi ngẫu nhiên, " + Object.keys(mains).length + 
 var top = Object.keys(mains).sort(function (a, b) { return mains[b] - mains[a]; }).slice(0, 8);
 console.log("Hay được gợi ý nhất:", top.map(function (k) { return k + " " + (mains[k] / runs * 100).toFixed(1) + "%"; }).join(", "));
 if (never.length) console.log("Chưa từng là gợi ý chính:", never.join(", "));
+["c", "d"].forEach(function (k) {
+  var pct = cap[k][1] / cap[k][0] * 100;
+  console.log("Câu 18 " + k.toUpperCase() + ": " + pct.toFixed(0) + "% gợi ý chính dưới 350 trang");
+  check(pct >= (k === "d" ? 85 : 70), "câu 18 " + k + " chưa đủ ưu tiên sách mỏng");
+});
 console.log(fails ? fails + " lỗi" : "Tất cả kiểm tra đều đạt.");
 process.exit(fails ? 1 : 0);

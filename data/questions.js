@@ -320,11 +320,13 @@ var QUESTIONS = {
     { key: "b", text: "Có buồn, có mất mát" },
     { key: "c", text: "Đau nhưng có lý do" },
     { key: "d", text: "Mình đọc được cả những chuyện rất nặng" } ] },
-  q18: { text: "Bạn muốn đọc sách của thời nào?", decides: "Thời đại", options: [
-    { key: "a", text: "Kinh điển, trước năm 1950" },
-    { key: "b", text: "Nửa sau thế kỷ 20" },
-    { key: "c", text: "Mới, từ năm 2000" },
-    { key: "d", text: "Không quan trọng", neutral: true } ] },
+  // Câu 18 cho biết người chơi thật sự đọc được tới đâu; câu 3 là điều họ muốn.
+  // Câu 18 đặt giới hạn độ dài, câu 3 chọn hướng bên trong giới hạn đó.
+  q18: { text: "Lần gần nhất bạn đọc hết một cuốn sách là khi nào?", decides: "Thói quen đọc", options: [
+    { key: "a", text: "Trong tháng này" },
+    { key: "b", text: "Vài tháng trước" },
+    { key: "c", text: "Lâu lắm rồi" },
+    { key: "d", text: "Mình chưa từng đọc hết cuốn nào" } ] },
   q19: { text: "Bạn thường đọc bằng ngôn ngữ nào?", decides: "Có cần bản dịch", options: [
     { key: "a", text: "Chỉ tiếng Việt" },
     { key: "b", text: "Chủ yếu tiếng Việt, đôi khi tiếng Anh" },

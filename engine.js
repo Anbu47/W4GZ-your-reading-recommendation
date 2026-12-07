@@ -92,8 +92,20 @@
     if (ans.q3 === "c") { if (book.d === 3) hit("q3", 1.5); else if (book.d === 1) s -= 0.5; }
     // Câu 16: cảm giác mang theo.
     if (ans.q16 && book.f && book.f.indexOf(ans.q16) >= 0) hit("q16", 2);
-    // Câu 18: thời đại, theo năm xuất bản đầu tiên.
-    if (ans.q18 && ans.q18 !== "d" && era(book) === ans.q18) hit("q18", 1.5);
+    // Câu 18: thói quen đọc đặt giới hạn độ dài và độ khó.
+    // Người lâu rồi chưa đọc hết cuốn nào mà vẫn muốn thử thách (câu 3 C) được ưu tiên sách khó mà mỏng.
+    var stretch = ans.q3 === "c" && (ans.q18 === "c" || ans.q18 === "d");
+    if (ans.q18 === "b" && book.pages > 500) s -= 1;
+    if (ans.q18 === "c") {
+      if (book.pages <= 350) hit("q18", 1); else s -= book.pages > 600 ? 3 : 1.5;
+      if (book.d === 3 && book.pages > 250) s -= 1.5;
+    }
+    if (ans.q18 === "d") {
+      if (book.pages <= 250 && book.d === 1) hit("q18", 2);
+      if (book.pages > 250) s -= book.pages > 450 ? 4 : 2;
+      if (book.d === 3 && book.pages > 150) s -= 2;
+    }
+    if (stretch && book.d >= 2 && book.pages <= 250) hit("q3", 2);
     // Câu 19: đọc được tiếng Anh thì không sao; chủ yếu tiếng Việt thì hơi ưu tiên sách có bản dịch.
     if (ans.q19 === "b" && book.vi === false) s -= 1;
     if (onlyCommon) return { score: s, reasons: reasons };
@@ -150,7 +162,9 @@
       same = rank(pool.filter(function (b) { return b.br === br; }), ans);
     }
     var main = same[0] || null;
-    return { branch: br, main: main, next: main ? readNext(main.book, ans) : [], relaxed: relaxed };
+    // Muốn thử thách nhưng lâu rồi chưa đọc hết cuốn nào: giải thích vì sao chọn cuốn mỏng.
+    var stretchNote = !!(main && ans.q3 === "c" && (ans.q18 === "c" || ans.q18 === "d") && main.book.d >= 2 && main.book.pages <= 300);
+    return { branch: br, main: main, next: main ? readNext(main.book, ans) : [], relaxed: relaxed, stretchNote: stretchNote };
   }
 
   // Lý do để hiện cho người chơi: các câu khớp, ưu tiên câu của nhánh và lĩnh vực.
