@@ -177,7 +177,7 @@
       .sort(function (x, y) { return (y.pts + (y.q[0] === "q" ? 0 : 0.1)) - (x.pts + (x.q[0] === "q" ? 0 : 0.1)); })
       .filter(function (r) { if (seen[r.q]) return false; seen[r.q] = 1; return true; })
       .slice(0, max || 3)
-      .map(function (r) { return { label: Q[r.q].decides, answer: optText(r.q, ans[r.q]) }; });
+      .map(function (r) { return { q: r.q, key: ans[r.q], label: Q[r.q].decides, answer: optText(r.q, ans[r.q]) }; });
   }
 
   var api = { init: init, path: path, nextQuestion: nextQuestion, branchOf: branchOf, recommend: recommend,

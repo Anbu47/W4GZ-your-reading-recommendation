@@ -15,7 +15,7 @@ var QUESTIONS = {
     { key: "a", text: "Vài phút trước khi ngủ" },
     { key: "b", text: "Khoảng nửa tiếng" },
     { key: "c", text: "Một, hai tiếng" },
-    { key: "d", text: "Có thể đọc cả cuối tuần" } ] },
+    { key: "d", text: "Có thể đọc cả ngày" } ] },
   q3: { text: "Bạn muốn cuốn tiếp theo thế nào?", decides: "Độ khó", options: [
     { key: "a", text: "Dễ vào, cuốn ngay từ trang đầu" },
     { key: "b", text: "Vừa phải, cần chút kiên nhẫn" },
@@ -312,7 +312,7 @@ var QUESTIONS = {
   // ---------- Phần kết ----------
   q16: { text: "Gấp sách lại, bạn muốn mang theo cảm giác gì?", decides: "Tông cảm xúc", options: [
     { key: "a", text: "Ấm áp, hy vọng" },
-    { key: "b", text: "Buồn mà đẹp" },
+    { key: "b", text: "Lặng người, man mác buồn" },
     { key: "c", text: "Bồn chồn, ám ảnh" },
     { key: "d", text: "Phấn khích, sảng khoái" } ] },
   q17: { text: "Bạn đọc được chuyện đau buồn, nặng nề tới mức nào?", decides: "Ngưỡng nội dung nặng", options: [
