@@ -64,6 +64,8 @@ var BOOKS = [
   { id: "elon-musk", title: "Elon Musk: Tesla, SpaceX và sứ mệnh tìm kiếm một tương lai ngoài sức tưởng tượng", author: "Ashlee Vance", year: "2015", br: "A", sub: "b", pages: 400, d: 1, h: 0, p: "b", f: "d",
     t: "c|b|a|c|a|c|c|c|b|c", blurb: "Một nhà báo công nghệ theo chân người muốn đưa con người lên sao Hỏa." },
 
+  { id: "mau-lanh", title: "Máu lạnh", author: "Truman Capote", year: "1966", br: "A", sub: "c", pages: 350, d: 2, h: 3, warn: "Án mạng có thật, mô tả tội ác", p: "b", f: "c",
+    t: "c|b|b|c|b|c|d|c|c|b", blurb: "Vụ thảm sát một gia đình ở Kansas năm 1959, tái hiện từ hồ sơ và phỏng vấn cả hai kẻ giết người." },
   // ===================== B. Đời thường =====================
   { id: "truyen-kieu", title: "Truyện Kiều", author: "Nguyễn Du", year: "đầu thế kỷ 19", br: "B", pages: 250, d: 3, h: 2, old: true, rom: true, warn: "Bị bán, bạo lực", p: "a", f: "b",
     t: "bc|ad|c|a|c|a|a|c|b|b", blurb: "Mười lăm năm lưu lạc của Thúy Kiều, kể bằng 3.254 câu lục bát mà nhiều người Việt thuộc lòng." },
@@ -167,8 +169,6 @@ var BOOKS = [
     t: "b|c|b|b|b|c|d|c|cd|d", blurb: "Gia đình mafia Corleone ở New York, và người con trai út dần trở thành ông trùm." },
   { id: "monte-cristo", title: "Bá tước Monte Cristo", author: "Alexandre Dumas", year: "1844", br: "C", pages: 1200, d: 2, h: 1, p: "d", f: "d",
     t: "b|c|a|c|b|c|c|c|abcd|a", blurb: "Edmond Dantès bị vu oan, vượt ngục sau mười bốn năm, rồi trở lại báo thù từng kẻ đã hại mình." },
-  { id: "mau-lanh", title: "Máu lạnh", author: "Truman Capote", year: "1966", br: "C", pages: 350, d: 2, h: 3, warn: "Án mạng có thật, mô tả tội ác", p: "b", f: "c",
-    t: "a|bc|b|d|b|b|c|b|cd|b", blurb: "Vụ thảm sát một gia đình ở Kansas năm 1959, tái hiện từ hồ sơ và phỏng vấn cả hai kẻ giết người." },
   { id: "rebecca", title: "Rebecca", author: "Daphne du Maurier", year: "1938", br: "C", pages: 450, d: 2, h: 1, rom: true, p: "d", f: "c",
     t: "d|b|b|c|b|b|b|b|abcd|b", blurb: "Cô dâu mới về dinh thự Manderley, nơi bóng người vợ trước vẫn phủ lên mọi căn phòng." },
   { id: "dracula", title: "Dracula", author: "Bram Stoker", year: "1897", br: "C", pages: 450, d: 2, h: 2, old: true, warn: "Kinh dị", p: "d", f: "c",
