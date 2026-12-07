@@ -312,7 +312,7 @@ var QUESTIONS = {
   // ---------- Phần kết ----------
   q16: { text: "Gấp sách lại, bạn muốn mang theo cảm giác gì?", decides: "Tông cảm xúc", options: [
     { key: "a", text: "Ấm áp, hy vọng" },
-    { key: "b", text: "Buồn mà đẹp" },
+    { key: "b", text: "Lặng người, man mác buồn" },
     { key: "c", text: "Bồn chồn, ám ảnh" },
     { key: "d", text: "Phấn khích, sảng khoái" } ] },
   q17: { text: "Bạn đọc được chuyện đau buồn, nặng nề tới mức nào?", decides: "Ngưỡng nội dung nặng", options: [

@@ -96,7 +96,7 @@ var EN = {
     E8: ["What bothers you most in self-help books?", "To avoid", ["Empty advice", "Too long for one idea", "Too academic", "Doesn't fit my situation"]],
     E9: ["After reading, what do you want to do?", "Use", ["Try one small thing right away", "Take notes, reflect for a long time", "Share it with others", "Keep it and reread when needed"]],
     E10: ["Vietnamese author or foreign author?", "Author", ["A Vietnamese author, close to my situation", "A foreign author", "Doesn't matter"]],
-    q16: ["When you close the book, what feeling do you want to keep?", "Emotional tone", ["Warm, hopeful", "Sad but beautiful", "Restless, haunting", "Excited, exhilarated"]],
+    q16: ["When you close the book, what feeling do you want to keep?", "Emotional tone", ["Warm, hopeful", "Quiet, with a lingering sadness", "Restless, haunting", "Excited, exhilarated"]],
     q17: ["How sad or heavy a story can you handle?", "Heavy content", ["Keep it light", "Some sadness, some loss", "Painful, but for a reason", "I can read very heavy stories"]],
     q18: ["When did you last finish a book?", "Reading habit", ["This month", "A few months ago", "A long time ago", "I've never finished one"]],
     q19: ["Which language do you usually read in?", "Need a translation", ["Vietnamese only", "Mostly Vietnamese, sometimes English", "Both equally", "Mostly English"]],
