@@ -212,7 +212,9 @@
 (function () {
   var RQ = window.ReadingQuiz;
   RQ.init(QUESTIONS, BOOKS);
-  var ans = {}, history = [];
+  // ans: câu trả lời trên đường đi hiện tại. saved: mọi câu đã từng trả lời, kể cả câu đã lùi qua,
+  // để khi quay lại một câu, đáp án cũ vẫn được đánh dấu sẵn.
+  var ans = {}, history = [], saved = {};
   var $ = function (id) { return document.getElementById(id); };
   var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn" };
 
@@ -287,6 +289,7 @@
       b.innerHTML = "<b></b><span></span>";
       b.querySelector("b").textContent = o.key.toUpperCase();
       b.querySelector("span").textContent = o.text;
+      if (saved[qid] === o.key) { b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); }
       b.addEventListener("click", function () { choose(qid, o.key, b); });
       box.appendChild(b);
     });
@@ -301,13 +304,19 @@
     btn.classList.add("sel");
     setTimeout(function () {
       ans[qid] = key;
+      saved[qid] = key;
       history.push(qid);
+      // Mỗi câu là một bước trong lịch sử trình duyệt, nên nút Back của trình duyệt/điện thoại lùi về câu trước.
+      try { window.history.pushState({ q: history.length }, ""); } catch (e) {}
       busy = false;
       renderQuestion();
     }, 180);
   }
 
   // Quay lại một câu: bỏ câu trả lời đó và mọi câu sau nó (đường đi có thể đổi theo nhánh).
+  // Quay lại một câu: câu đó hiện lại với đáp án cũ đã chọn sẵn. Các câu sau vẫn nhớ đáp án;
+  // nếu chọn khác làm đổi nhánh, những câu không còn trên đường đi sẽ không được tính.
+  // (history ở đây là danh sách câu đã trả lời; lịch sử trình duyệt luôn gọi là window.history.)
   function back() {
     var last = history.pop();
     if (!last) return;
@@ -387,9 +396,19 @@
     else if ($("result").classList.contains("on")) renderResult();
   });
   applyLang();
-  $("start").addEventListener("click", function () { ans = {}; history = []; show("quiz"); renderQuestion(); });
-  $("back").addEventListener("click", back);
-  $("again").addEventListener("click", function () { ans = {}; history = []; show("intro"); $("intro-title").focus(); });
+  $("start").addEventListener("click", function () {
+    ans = {}; history = []; saved = {}; show("quiz"); renderQuestion();
+    try { window.history.pushState({ q: 0 }, ""); } catch (e) {}
+  });
+  // Nút "Câu trước" đi qua lịch sử trình duyệt, để nó và nút Back của trình duyệt làm cùng một việc.
+  $("back").addEventListener("click", function () { window.history.back(); });
+  // Nút Back của trình duyệt: đang ở câu hỏi hoặc trang kết quả thì lùi một câu thay vì rời trang.
+  window.addEventListener("popstate", function () {
+    if (!history.length) { if (!$("intro").classList.contains("on")) { show("intro"); } return; }
+    if ($("result").classList.contains("on")) show("quiz");
+    back();
+  });
+  $("again").addEventListener("click", function () { ans = {}; history = []; saved = {}; show("intro"); $("intro-title").focus(); });
   document.addEventListener("keydown", function (e) {
     if (!$("quiz").classList.contains("on")) return;
     var k = e.key.toLowerCase();
