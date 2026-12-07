@@ -1,0 +1,6 @@
+/* W4GZ line breaking (with shared/typo.js). Headings and short labels are
+   balanced across lines; running text avoids one-word last lines. Long
+   unbreakable runs may still wrap inside rather than overflow. */
+h1, h2, h3, h4, h5, summary, figcaption, button, label, .tagline, .lead, .count, .label, .meta, .k { text-wrap: balance; }
+p, li, dd, dt, blockquote, td, th, div { text-wrap: pretty; }
+body { overflow-wrap: break-word; }
