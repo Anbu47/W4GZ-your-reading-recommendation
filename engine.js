@@ -55,6 +55,13 @@
     return o ? o.text : "";
   }
 
+  // Thời đại của một cuốn: a trước 1950, b 1950–1999, c từ 2000. Năm không rõ (cổ xưa) tính là a.
+  function era(book) {
+    var m = String(book.year).match(/\d+/), y = m ? parseInt(m[0], 10) : 0;
+    if (/TCN/.test(book.year) || /thế kỷ \d+$/.test(book.year)) y = 0;
+    return y >= 2000 ? "c" : y >= 1950 ? "b" : "a";
+  }
+
   // Những cuốn bị loại hẳn vì câu 17, 19, 20.
   function excluded(book, ans) {
     var h = book.h || 0;
@@ -85,6 +92,8 @@
     if (ans.q3 === "c") { if (book.d === 3) hit("q3", 1.5); else if (book.d === 1) s -= 0.5; }
     // Câu 16: cảm giác mang theo.
     if (ans.q16 && book.f && book.f.indexOf(ans.q16) >= 0) hit("q16", 2);
+    // Câu 18: thời đại, theo năm xuất bản đầu tiên.
+    if (ans.q18 && ans.q18 !== "d" && era(book) === ans.q18) hit("q18", 1.5);
     // Câu 19: đọc được tiếng Anh thì không sao; chủ yếu tiếng Việt thì hơi ưu tiên sách có bản dịch.
     if (ans.q19 === "b" && book.vi === false) s -= 1;
     if (onlyCommon) return { score: s, reasons: reasons };
@@ -111,9 +120,24 @@
       .sort(function (x, y) { return y.score - x.score || (x.book.d - y.book.d) || x.book.title.localeCompare(y.book.title, "vi"); });
   }
 
-  // Kết quả: một gợi ý chính + hai gợi ý thêm.
-  // Câu 18 quyết định gợi ý thêm: "giống" lấy cùng nhánh, "khác hẳn" lấy hai nhánh khác,
-  // "hơi khác" và "để quiz quyết định" lấy một cùng nhánh, một nhánh khác.
+  // Danh sách đọc tiếp của một cuốn (tuyển tay, trường "more").
+  // Cuốn trong danh sách đi qua cùng bộ lọc như gợi ý chính; cuốn ngoài danh sách bị bỏ
+  // nếu có cảnh báo nội dung mà người chơi chọn "Nhẹ nhàng thôi" ở câu 17.
+  function readNext(book, ans) {
+    var byId = {};
+    BOOKS.forEach(function (b) { byId[b.id] = b; });
+    return (book.more || []).map(function (x) {
+      if (x.charAt(0) === "@") {
+        var b = byId[x.slice(1)];
+        return b && !excluded(b, ans) ? { book: b } : null;
+      }
+      var p = x.split("|");
+      if (p[2] && ans.q17 === "a") return null;
+      return { outside: true, title: p[0], author: p[1], warn: p[2] || "" };
+    }).filter(Boolean);
+  }
+
+  // Kết quả: một gợi ý chính + danh sách đọc tiếp của chính cuốn đó.
   function recommend(ans) {
     var br = branchOf(ans);
     var pool = BOOKS.filter(function (b) { return !excluded(b, ans); });
@@ -126,17 +150,7 @@
       same = rank(pool.filter(function (b) { return b.br === br; }), ans);
     }
     var main = same[0] || null;
-    var others = rank(pool.filter(function (b) { return b.br !== br; }), ans, true);
-    // Mỗi nhánh khác chỉ lấy một cuốn, để hai gợi ý thêm không cùng một loại.
-    var seenBr = {}, otherPicks = [];
-    others.forEach(function (o) { if (!seenBr[o.book.br]) { seenBr[o.book.br] = 1; otherPicks.push(o); } });
-
-    var extra;
-    if (ans.q18 === "a") extra = same.slice(1, 3);
-    else if (ans.q18 === "c") extra = otherPicks.slice(0, 2);
-    else extra = same.slice(1, 2).concat(otherPicks.slice(0, 1));
-    extra = extra.filter(Boolean);
-    return { branch: br, main: main, extra: extra, relaxed: relaxed };
+    return { branch: br, main: main, next: main ? readNext(main.book, ans) : [], relaxed: relaxed };
   }
 
   // Lý do để hiện cho người chơi: các câu khớp, ưu tiên câu của nhánh và lĩnh vực.
@@ -153,7 +167,7 @@
   }
 
   var api = { init: init, path: path, nextQuestion: nextQuestion, branchOf: branchOf, recommend: recommend,
-    explain: explain, excluded: excluded, score: score, BRANCH_QS: BRANCH_QS };
+    explain: explain, excluded: excluded, score: score, readNext: readNext, era: era, BRANCH_QS: BRANCH_QS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ReadingQuiz = api;
 })(this);

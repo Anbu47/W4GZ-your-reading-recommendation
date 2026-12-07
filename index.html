@@ -77,6 +77,7 @@
   .why li span:first-child{flex:none;min-width:150px;color:var(--muted)}
   @media (max-width:520px){.why li{flex-direction:column;gap:0}}
   .more{margin-top:34px}
+  .more[hidden]{display:none}
   .more-grid{display:grid;gap:12px;margin-top:12px}
   @media (min-width:600px){.more-grid{grid-template-columns:1fr 1fr}}
   .mini{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
@@ -128,8 +129,8 @@
         <ul id="r-why"></ul>
       </div>
     </article>
-    <div class="more">
-      <div class="label">Nếu muốn đọc thêm</div>
+    <div class="more" id="r-more-wrap">
+      <div class="label">Đọc tiếp nếu bạn thích cuốn này</div>
       <div class="more-grid" id="r-more"></div>
     </div>
     <p class="note" id="r-note"></p>
@@ -236,15 +237,24 @@
       var li = el("li"); li.appendChild(el("span", null, x.label)); li.appendChild(el("span", null, x.answer)); why.appendChild(li);
     });
     var more = $("r-more"); more.innerHTML = "";
-    r.extra.forEach(function (e) {
-      var k = e.book, card = el("div", "mini");
-      card.appendChild(el("div", "label", (k.br === b.br ? "Cùng loại" : "Thử loại khác · " + BRANCH_NAMES[k.br]) + (k.g ? " · " + k.g : "")));
-      card.appendChild(el("h3", null, k.title));
-      card.appendChild(el("div", "by", k.author + " · " + k.year));
-      card.appendChild(el("p", null, k.blurb));
-      if (k.h >= 2 && k.warn) card.appendChild(el("p", "by", "Lưu ý: " + k.warn + "."));
+    r.next.forEach(function (e) {
+      var card = el("div", "mini");
+      if (e.book) {
+        var k = e.book;
+        card.appendChild(el("div", "label", BRANCH_NAMES[k.br] + (k.g ? " · " + k.g : "")));
+        card.appendChild(el("h3", null, k.title));
+        card.appendChild(el("div", "by", k.author + " · " + k.year));
+        card.appendChild(el("p", null, k.blurb));
+        if (k.h >= 2 && k.warn) card.appendChild(el("p", "by", "Lưu ý: " + k.warn + "."));
+      } else {
+        card.appendChild(el("div", "label", "Ngoài danh sách của quiz"));
+        card.appendChild(el("h3", null, e.title));
+        card.appendChild(el("div", "by", e.author));
+        card.appendChild(el("p", "by", e.warn ? "Lưu ý: " + e.warn + "." : "Chưa có đánh giá nội dung."));
+      }
       more.appendChild(card);
     });
+    $("r-more-wrap").hidden = !r.next.length;
     $("r-note").textContent = r.relaxed ? "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý." : "";
     show("result");
     $("r-title").focus();

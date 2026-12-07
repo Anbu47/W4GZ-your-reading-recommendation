@@ -1,6 +1,6 @@
 # Bạn nên đọc gì tiếp theo? — W4GZ
 
-Quiz gợi ý sách của W4GZ. Người chơi trả lời 20 câu về việc lúc này muốn đọc để làm gì và thích chuyện kể ra sao. Kết quả là một cuốn nên đọc tiếp theo, kèm lý do và hai gợi ý thêm.
+Quiz gợi ý sách của W4GZ. Người chơi trả lời 20 câu về việc lúc này muốn đọc để làm gì và thích chuyện kể ra sao. Kết quả là một cuốn nên đọc tiếp theo, kèm lý do và 2–4 cuốn đọc tiếp được tuyển tay cho chính cuốn đó.
 
 Mở `index.html` qua một máy chủ web tĩnh để chơi, ví dụ `python3 -m http.server`. Trang không cần build và không dùng thư viện ngoài.
 
@@ -13,7 +13,7 @@ Mỗi người chơi trả lời đúng 20 câu:
 | Mở đầu | 1–4 | Mục đích đọc, thời gian, độ khó, loại sách |
 | Chọn nhánh | 5a / 5b / 5c / 5e | Lĩnh vực hoặc kiểu truyện, quyết định nhánh |
 | Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
-| Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, giống hay khác, ngôn ngữ, điều không muốn đọc |
+| Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, thời đại của sách, ngôn ngữ, điều không muốn đọc |
 
 Năm nhánh: A người thật, thế giới thật (câu 5a có năm lựa chọn, trong đó "Thế giới vận hành ra sao" dành cho sách giải thích), B những kiếp người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
 
@@ -24,7 +24,8 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 - Sách chỉ được gợi ý làm cuốn chính nếu thuộc nhánh người chơi chọn.
 - Câu 17 (ngưỡng nội dung nặng), câu 19 ("chỉ tiếng Việt") và câu 20 (điều không muốn đọc) loại hẳn những cuốn không hợp. Nếu câu 20 loại hết sách của nhánh, quiz bỏ qua câu 20 và báo cho người chơi.
 - Mỗi câu của nhánh khớp được 2 điểm; câu lĩnh vực khớp được 3 điểm. Câu 1, 2, 3 và 16 cộng hoặc trừ điểm theo mục đích, độ dài, độ khó và cảm xúc. Đáp án "Không quan trọng" không tính điểm. Câu E8 hỏi điều người chơi khó chịu, nên sách mắc lỗi đó bị trừ điểm.
-- Câu 18 chọn hai gợi ý thêm: "giống" lấy cùng nhánh, "khác hẳn" lấy hai nhánh khác, còn lại lấy một cùng nhánh và một nhánh khác.
+- Câu 18 cộng điểm cho sách đúng thời đại người chơi chọn (trước 1950, 1950–1999, từ 2000), theo năm xuất bản đầu tiên.
+- Mỗi cuốn có danh sách đọc tiếp 2–4 cuốn tuyển tay (trường `more`). Cuốn trong danh sách 120 đi qua cùng bộ lọc như gợi ý chính. Cuốn ngoài danh sách hiện kèm cảnh báo nếu có; ai chọn "Nhẹ nhàng thôi" ở câu 17 sẽ không thấy cuốn ngoài danh sách có cảnh báo. Cuốn ngoài danh sách không có cảnh báo hiện dòng "Chưa có đánh giá nội dung".
 - Sách có nội dung nặng luôn hiện lời cảnh báo.
 - Mỗi cuốn có một nhãn thể loại (trường `g`) hiện cạnh tên nhánh, ví dụ "Thế giới không có thật · Phản địa đàng". Câu D1 có năm lựa chọn, trong đó "Cổ tích, thần thoại" dành cho truyện cổ và thần thoại.
 

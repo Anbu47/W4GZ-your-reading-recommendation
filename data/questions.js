@@ -304,11 +304,10 @@ var QUESTIONS = {
     { key: "b", text: "Ghi chép, suy ngẫm lâu dài" },
     { key: "c", text: "Chia sẻ với người khác" },
     { key: "d", text: "Để đó, đọc lại khi cần" } ] },
-  E10: { text: "Bạn muốn sách mới hay đã được thời gian kiểm chứng?", decides: "Thời đại", options: [
-    { key: "a", text: "Mới, cập nhật" },
-    { key: "b", text: "Kinh điển vài chục năm" },
-    { key: "c", text: "Cổ xưa hàng nghìn năm" },
-    { key: "d", text: "Không quan trọng", neutral: true } ] },
+  E10: { text: "Bạn muốn đọc tác giả Việt hay tác giả nước ngoài?", decides: "Tác giả", options: [
+    { key: "a", text: "Tác giả Việt, gần hoàn cảnh mình" },
+    { key: "b", text: "Tác giả nước ngoài" },
+    { key: "c", text: "Không quan trọng", neutral: true } ] },
 
   // ---------- Phần kết ----------
   q16: { text: "Gấp sách lại, bạn muốn mang theo cảm giác gì?", decides: "Tông cảm xúc", options: [
@@ -321,11 +320,11 @@ var QUESTIONS = {
     { key: "b", text: "Có buồn, có mất mát" },
     { key: "c", text: "Đau nhưng có lý do" },
     { key: "d", text: "Mình đọc được cả những chuyện rất nặng" } ] },
-  q18: { text: "Cuốn tiếp theo nên giống hay khác những gì bạn đã đọc?", decides: "Quen thuộc hay khám phá", options: [
-    { key: "a", text: "Giống, mình muốn thêm thứ đã thích" },
-    { key: "b", text: "Hơi khác một chút" },
-    { key: "c", text: "Khác hẳn, mở rộng chân trời" },
-    { key: "d", text: "Để quiz quyết định" } ] },
+  q18: { text: "Bạn muốn đọc sách của thời nào?", decides: "Thời đại", options: [
+    { key: "a", text: "Kinh điển, trước năm 1950" },
+    { key: "b", text: "Nửa sau thế kỷ 20" },
+    { key: "c", text: "Mới, từ năm 2000" },
+    { key: "d", text: "Không quan trọng", neutral: true } ] },
   q19: { text: "Bạn thường đọc bằng ngôn ngữ nào?", decides: "Có cần bản dịch", options: [
     { key: "a", text: "Chỉ tiếng Việt" },
     { key: "b", text: "Chủ yếu tiếng Việt, đôi khi tiếng Anh" },

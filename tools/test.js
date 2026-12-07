@@ -31,6 +31,11 @@ BOOKS.forEach(function (b) {
     for (var c of tg) check(keys.indexOf(c) >= 0, b.id + " " + qid + " dùng đáp án không có: " + c);
   });
   check(!(b.h >= 2) || b.warn, b.id + " có nội dung nặng nhưng thiếu warn");
+  check(Array.isArray(b.more) && b.more.length >= 2 && b.more.length <= 4, b.id + " cần 2–4 cuốn đọc tiếp");
+  (b.more || []).forEach(function (x) {
+    if (x.charAt(0) === "@") check(BOOKS.some(function (k) { return k.id === x.slice(1); }) && x.slice(1) !== b.id, b.id + " đọc tiếp sai: " + x);
+    else check(x.split("|").length >= 2, b.id + " đọc tiếp thiếu tác giả: " + x);
+  });
 });
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -50,14 +55,18 @@ for (var i = 0; i < runs; i++) {
   if (!r.main) { check(false, "không có gợi ý: " + JSON.stringify(ans)); continue; }
   mains[r.main.book.id] = (mains[r.main.book.id] || 0) + 1;
   check(r.main.book.br === r.branch, "gợi ý chính sai nhánh");
-  var shown = [r.main].concat(r.extra);
+  var shown = [r.main].concat(r.next.filter(function (e) { return e.book; }));
   shown.forEach(function (e) {
     var b = e.book;
     if (ans.q17 === "a") check(!(b.h >= 2), "câu 17A nhưng gợi ý " + b.id);
     if (ans.q17 === "b") check(!(b.h >= 3), "câu 17B nhưng gợi ý " + b.id);
     if (ans.q19 === "a") check(b.vi !== false, "câu 19A nhưng gợi ý " + b.id);
+    if (ans.q20 === "b" && !r.relaxed) check(b.pages <= 450, "câu 20B nhưng gợi ý " + b.id);
   });
-  check(new Set(shown.map(function (e) { return e.book.id; })).size === shown.length, "gợi ý bị trùng");
+  r.next.forEach(function (e) {
+    if (e.outside && ans.q17 === "a") check(!e.warn, "câu 17A nhưng gợi ý sách ngoài danh sách có cảnh báo: " + e.title);
+    if (e.book) check(e.book.id !== r.main.book.id, "đọc tiếp trùng gợi ý chính");
+  });
 }
 
 var never = BOOKS.filter(function (b) { return !mains[b.id]; }).map(function (b) { return b.id; });
