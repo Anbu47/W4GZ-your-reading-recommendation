@@ -32,7 +32,7 @@ var QUESTIONS = {
     { key: "c", text: "Lịch sử và xã hội: chiến tranh, biến cố, một thời đại" },
     { key: "d", text: "Khám phá: thám hiểm, khoa học, những người đi trước" } ] },
   q5b: { text: "Bạn muốn câu chuyện diễn ra thế nào?", decides: "Kiểu truyện", options: [
-    { key: "a", text: "Trong đời thường: gia đình, tình yêu, lớn lên" },
+    { key: "a", text: "Về đời người: gia đình, tình yêu, lớn lên, kể cả ở những thời đã qua" },
     { key: "b", text: "Gay cấn: phá án, giật gân, kinh dị" },
     { key: "c", text: "Ở một thế giới không có thật: phép thuật, tương lai, hành tinh khác" } ] },
   q5e: { text: "Bạn muốn cải thiện điều gì nhất?", decides: "Lĩnh vực", options: [
@@ -41,7 +41,7 @@ var QUESTIONS = {
     { key: "c", text: "Công việc, tiền bạc, thói quen" },
     { key: "d", text: "Ý nghĩa sống, cách nhìn đời" } ] },
   q5c: { text: "Trong năm loại này, bạn muốn thử loại nào nhất?", decides: "Loại sách", options: [
-    { key: "a", text: "Truyện đời thường: gia đình, tình yêu, lớn lên" },
+    { key: "a", text: "Truyện hư cấu về đời người: gia đình, tình yêu, lớn lên, kể cả ở những thời đã qua" },
     { key: "b", text: "Truyện gay cấn: phá án, giật gân, kinh dị" },
     { key: "c", text: "Truyện ở thế giới không có thật: phép thuật, tương lai, hành tinh khác" },
     { key: "d", text: "Chuyện có thật: hồi ký, lịch sử, phóng sự" },
@@ -338,7 +338,7 @@ var QUESTIONS = {
 
 var BRANCH_NAMES = {
   A: "Chuyện có thật",
-  B: "Đời thường",
+  B: "Đời người",
   C: "Gay cấn",
   D: "Thế giới không có thật",
   E: "Kỹ năng và tư tưởng"

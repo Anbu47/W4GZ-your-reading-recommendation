@@ -2,7 +2,7 @@
 //
 // Mỗi cuốn:
 //   id, title, author, year
-//   br     nhánh: A chuyện có thật, B đời thường, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng
+//   br     nhánh: A chuyện có thật, B đời người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng
 //   sub    (chỉ nhánh A và E) lĩnh vực, khớp đáp án câu 5a (nhánh A) hoặc 5e (nhánh E)
 //   pages  số trang ước lượng của bản phổ biến (bộ nhiều tập: tập đầu hoặc cả bộ, xem ghi chú)
 //   d      độ khó 1 dễ, 2 vừa, 3 khó
