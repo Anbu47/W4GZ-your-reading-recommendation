@@ -22,7 +22,8 @@ BOOKS.forEach(function (b) {
   check(!ids[b.id], "trùng id " + b.id); ids[b.id] = 1;
   ["title", "author", "year", "br", "pages", "d", "blurb"].forEach(function (k) { check(b[k] != null && b[k] !== "", b.id + " thiếu " + k); });
   check("ABCDE".indexOf(b.br) >= 0, b.id + " nhánh sai");
-  if (b.br === "A" || b.br === "E") check(/^[abcd]$/.test(b.sub || ""), b.id + " thiếu sub");
+  if (b.br === "A") check(/^[abcde]$/.test(b.sub || ""), b.id + " thiếu sub");
+  if (b.br === "E") check(/^[abcd]$/.test(b.sub || ""), b.id + " thiếu sub");
   var tags = (b.t || "").split("|");
   check(tags.length === 10, b.id + " có " + tags.length + " ô nhãn, cần 10");
   tags.forEach(function (tg, i) {

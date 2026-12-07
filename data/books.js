@@ -3,7 +3,7 @@
 // Mỗi cuốn:
 //   id, title, author, year
 //   br     nhánh: A chuyện có thật, B đời người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng
-//   sub    (chỉ nhánh A và E) lĩnh vực, khớp đáp án câu 5a (nhánh A) hoặc 5e (nhánh E)
+//   sub    (chỉ nhánh A và E) lĩnh vực, khớp đáp án câu 5a (nhánh A, a–e) hoặc 5e (nhánh E, a–d)
 //   pages  số trang ước lượng của bản phổ biến (bộ nhiều tập: tập đầu hoặc cả bộ, xem ghi chú)
 //   d      độ khó 1 dễ, 2 vừa, 3 khó
 //   h      mức nội dung nặng 0 không, 1 nhẹ, 2 có, 3 rất nặng (câu 17 dùng để chặn)
@@ -21,7 +21,7 @@
 
 var BOOKS = [
   // ===================== A. Chuyện có thật =====================
-  { id: "sapiens", title: "Sapiens: Lược sử loài người", author: "Yuval Noah Harari", year: "2011", br: "A", sub: "c", pages: 520, d: 2, h: 0, p: "b", f: "d",
+  { id: "sapiens", title: "Sapiens: Lược sử loài người", author: "Yuval Noah Harari", year: "2011", br: "A", sub: "e", pages: 520, d: 2, h: 0, p: "b", f: "d",
     t: "|c|d|d|c||d|c|ad|d", blurb: "Câu chuyện của loài người từ khi còn hái lượm tới thời trí tuệ nhân tạo, kể như một cuộc phiêu lưu." },
   { id: "di-tim-le-song", title: "Đi tìm lẽ sống", author: "Viktor Frankl", year: "1946", br: "A", sub: "a", pages: 200, d: 1, h: 2, warn: "Trại tập trung, cái chết", p: "ab", f: "ab",
     t: "a|ad|a|a|b|c|b|a|a|a", blurb: "Một bác sĩ tâm thần sống sót qua trại tập trung kể lại điều giúp con người đứng vững khi mất tất cả." },
@@ -29,11 +29,11 @@ var BOOKS = [
     t: "d|bc|b|a|b|c|a|a|c|b", blurb: "Nhật ký của một cô bé 13 tuổi trốn cùng gia đình trong căn gác bí mật ở Amsterdam suốt hai năm chiến tranh." },
   { id: "dua-tre-chuong-cho", title: "Đứa trẻ được nuôi trong chuồng chó", author: "Bruce Perry, Maia Szalavitz", year: "2006", br: "A", sub: "a", pages: 420, d: 2, h: 3, warn: "Mô tả cụ thể chuyện bạo hành và bỏ bê trẻ em", p: "ab", f: "b",
     t: "a|b|a|b|a|c|a|b|d|ab", blurb: "Một bác sĩ tâm thần nhi kể lại những ca trẻ em bị tổn thương và cách các em được chữa lành." },
-  { id: "luoc-su-thoi-gian", title: "Lược sử thời gian", author: "Stephen Hawking", year: "1988", br: "A", sub: "d", pages: 250, d: 3, h: 0, p: "b", f: "d",
+  { id: "luoc-su-thoi-gian", title: "Lược sử thời gian", author: "Stephen Hawking", year: "1988", br: "A", sub: "e", pages: 250, d: 3, h: 0, p: "b", f: "d",
     t: "|c|d|b|d||d|c|d|d", blurb: "Một nhà vật lý dẫn người đọc từ Vụ Nổ Lớn tới hố đen, để hiểu vũ trụ bắt đầu và có thể kết thúc ra sao." },
-  { id: "sung-vi-trung-thep", title: "Súng, vi trùng và thép", author: "Jared Diamond", year: "1997", br: "A", sub: "c", pages: 520, d: 3, h: 1, p: "b", f: "d",
+  { id: "sung-vi-trung-thep", title: "Súng, vi trùng và thép", author: "Jared Diamond", year: "1997", br: "A", sub: "e", pages: 520, d: 3, h: 1, p: "b", f: "d",
     t: "|c|d|d|c||d|c|a|d", blurb: "Vì sao có dân tộc chinh phục được dân tộc khác? Một câu trả lời đi qua 13.000 năm lịch sử." },
-  { id: "cosmos", title: "Cosmos", author: "Carl Sagan", year: "1980", br: "A", sub: "d", pages: 400, d: 2, h: 0, p: "bd", f: "ad",
+  { id: "cosmos", title: "Cosmos", author: "Carl Sagan", year: "1980", br: "A", sub: "e", pages: 400, d: 2, h: 0, p: "bd", f: "ad",
     t: "b|c|d|b|d||d|b|d|d", blurb: "Một chuyến du hành qua vũ trụ và lịch sử khoa học, kể bằng giọng say mê của một nhà thiên văn." },
   { id: "henrietta-lacks", title: "Sự sống bất tử của Henrietta Lacks", author: "Rebecca Skloot", year: "2010", br: "A", sub: "d", pages: 380, d: 2, h: 1, p: "ab", f: "b",
     t: "c|b|b|c|b|c|b|b|c|b", blurb: "Câu chuyện về người phụ nữ có tế bào làm thay đổi y học, còn gia đình bà thì không hề hay biết." },
@@ -47,7 +47,7 @@ var BOOKS = [
     t: "d|cd|a|a|b|a|a|a|c|a", blurb: "Nhật ký của một nữ bác sĩ trẻ ở chiến trường Đức Phổ, viết đến những ngày cuối đời." },
   { id: "duoc-hoc", title: "Được học", author: "Tara Westover", year: "2018", br: "A", sub: "b", pages: 400, d: 2, h: 2, warn: "Bạo hành trong gia đình", p: "ab", f: "a",
     t: "b|ad|b|a|a|c|a|a|c|ab", blurb: "Một cô gái chưa từng đến trường tự học để vào đại học, rồi phải chọn giữa tri thức và gia đình." },
-  { id: "tu-nhan-dia-ly", title: "Những tù nhân của địa lý", author: "Tim Marshall", year: "2015", br: "A", sub: "c", pages: 300, d: 1, h: 0, p: "b", f: "d",
+  { id: "tu-nhan-dia-ly", title: "Những tù nhân của địa lý", author: "Tim Marshall", year: "2015", br: "A", sub: "e", pages: 300, d: 1, h: 0, p: "b", f: "d",
     t: "|c|d|c|a||d|c|a|d", blurb: "Mười tấm bản đồ giải thích vì sao núi, sông và biển vẫn quyết định chuyện của các cường quốc hôm nay." },
   { id: "caged-bird", title: "I Know Why the Caged Bird Sings", author: "Maya Angelou", year: "1969", br: "A", sub: "b", pages: 290, d: 2, h: 3, vi: false, warn: "Xâm hại tình dục trẻ em, phân biệt chủng tộc", p: "a", f: "ab",
     t: "b|ab|a|a|b|c|a|a|c|ab", blurb: "Tuổi thơ của Maya Angelou ở miền Nam nước Mỹ, và cách sách vở giúp cô tìm lại tiếng nói." },

@@ -15,7 +15,7 @@ Mỗi người chơi trả lời đúng 20 câu:
 | Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
 | Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, giống hay khác, ngôn ngữ, điều không muốn đọc |
 
-Năm nhánh: A chuyện có thật, B đời người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
+Năm nhánh: A chuyện có thật (câu 5a có năm lựa chọn, trong đó "Hiểu thế giới" dành cho sách giải thích khoa học, lịch sử, xã hội), B đời người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
 
 Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với năm lựa chọn. Nếu họ vào nhánh A hoặc E qua câu này, quiz hỏi thêm câu lĩnh vực (5a hoặc 5e) rồi 9 câu đầu của nhánh, để tổng vẫn là 20.
 
