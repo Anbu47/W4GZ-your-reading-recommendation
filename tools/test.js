@@ -7,9 +7,10 @@ var fs = require("fs"), path = require("path"), vm = require("vm");
 var root = path.join(__dirname, "..");
 var ctx = {};
 vm.createContext(ctx);
-["data/questions.js", "data/books.js"].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx); });
+["data/questions.js", "data/books.js", "data/en.js"].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx); });
 // `var` ở cấp cao nhất của script không gắn vào context, nên đọc qua runInContext.
 var QUESTIONS = vm.runInContext("QUESTIONS", ctx), BOOKS = vm.runInContext("BOOKS", ctx);
+var EN = vm.runInContext("EN", ctx);
 var RQ = require(path.join(root, "engine.js"));
 RQ.init(QUESTIONS, BOOKS);
 
@@ -35,6 +36,26 @@ BOOKS.forEach(function (b) {
   (b.more || []).forEach(function (x) {
     if (x.charAt(0) === "@") check(BOOKS.some(function (k) { return k.id === x.slice(1); }) && x.slice(1) !== b.id, b.id + " đọc tiếp sai: " + x);
     else check(x.split("|").length >= 2, b.id + " đọc tiếp thiếu tác giả: " + x);
+  });
+});
+
+// Bản tiếng Anh: đủ câu hỏi, đủ đáp án, đủ sách, đủ thể loại, cảnh báo và sách ngoài danh sách.
+Object.keys(QUESTIONS).forEach(function (id) {
+  var e = EN.questions[id];
+  check(e && e[0] && e[1], "thiếu tiếng Anh cho câu " + id);
+  if (e) check(e[2].length === QUESTIONS[id].options.length, "câu " + id + " có " + e[2].length + " đáp án tiếng Anh, cần " + QUESTIONS[id].options.length);
+});
+["A", "B", "C", "D", "E"].forEach(function (b) { check(EN.branches[b], "thiếu tên nhánh tiếng Anh " + b); });
+BOOKS.forEach(function (b) {
+  check(EN.books[b.id] && EN.books[b.id][0] && EN.books[b.id][1], "thiếu tiếng Anh cho sách " + b.id);
+  check(EN.genres[b.g], "thiếu thể loại tiếng Anh: " + b.g);
+  if (b.warn) check(EN.warnings[b.warn], "thiếu cảnh báo tiếng Anh: " + b.warn);
+  if (!/^\d/.test(b.year)) check(EN.years[b.year], "thiếu năm tiếng Anh: " + b.year);
+  (b.more || []).forEach(function (x) {
+    if (x.charAt(0) === "@") return;
+    var p = x.split("|");
+    check(EN.outside[p[0]] || /^[A-Za-z0-9 ,:'*.-]+$/.test(p[0]), "thiếu tên tiếng Anh cho sách ngoài danh sách: " + p[0]);
+    if (p[2]) check(EN.warnings[p[2]], "thiếu cảnh báo tiếng Anh: " + p[2]);
   });
 });
 

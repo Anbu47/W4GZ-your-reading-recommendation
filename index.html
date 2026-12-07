@@ -119,6 +119,11 @@
   .sec-title img{width:42px}
   .btn .ic{width:24px;height:24px;object-fit:contain}
   footer .waves{width:180px;margin:0 auto 10px;opacity:.7}
+  .head-r{display:flex;align-items:center;gap:12px;min-width:0}
+  .langbtn{display:flex;gap:2px;padding:3px;border:1.5px solid var(--ink);border-radius:99px;background:var(--card);cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.14em;flex:none}
+  .langbtn span{padding:7px 10px;border-radius:99px;color:var(--ink)}
+  .langbtn span.on{background:var(--ink);color:var(--card)}
+  @media (max-width:420px){header .head-r .label{display:none}}
   footer{margin-top:48px;text-align:center}
   footer .motto{display:block;font:italic 400 22px/1.12 var(--serif);letter-spacing:.01em;color:var(--ink);text-transform:lowercase}
   footer a{display:inline-block;margin-top:10px;color:var(--muted);font:400 12px/1.2 var(--mono);letter-spacing:.25em;text-transform:uppercase;text-decoration:none}
@@ -131,7 +136,10 @@
 <div class="wrap">
   <header>
     <a href="https://www.w4gz.com/" target="_blank" rel="noopener" aria-label="W4GZ"><span class="logo"></span></a>
-    <span class="label">Trắc nghiệm đọc</span>
+    <div class="head-r">
+      <span class="label" data-t="Trắc nghiệm đọc">Trắc nghiệm đọc</span>
+      <button class="langbtn" id="langBtn" type="button" aria-label="Ngôn ngữ / Language"><span data-l="vi">VI</span><span data-l="en">EN</span></button>
+    </div>
   </header>
 
   <section class="screen on" id="intro" aria-labelledby="intro-title">
@@ -142,12 +150,12 @@
         <img class="deco reader" src="assets/deco/figure-reader.webp" alt="">
         <img class="deco books" src="assets/deco/books.webp" alt="">
       </div>
-      <div class="label">W4GZ · Gợi ý sách</div>
-      <h1 id="intro-title" tabindex="-1">Cuốn sách tiếp theo đang đợi bạn</h1>
+      <div class="label" data-t="W4GZ · Gợi ý sách">W4GZ · Gợi ý sách</div>
+      <h1 id="intro-title" tabindex="-1" data-t="Cuốn sách tiếp theo đang đợi bạn">Cuốn sách tiếp theo đang đợi bạn</h1>
       <img class="deco underline" src="assets/deco/line-red.webp" alt="" aria-hidden="true">
-      <p>Có những cuốn sách sẽ đến đúng lúc mình&nbsp;cần. Lúc này, bạn muốn khóc một&nbsp;chút, muốn nghĩ&nbsp;ngợi, hay muốn đi thật&nbsp;xa? Kể W4GZ nghe&nbsp;nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù&nbsp;hợp, cùng vài gợi ý để đọc&nbsp;tiếp.</p>
-      <div class="label facts">20 câu · 5 phút · 120 cuốn sách</div>
-      <div class="actions"><button class="btn" id="start" type="button">Tìm cuốn của mình</button></div>
+      <p data-t="intro">Có những cuốn sách sẽ đến đúng lúc mình&nbsp;cần. Lúc này, bạn muốn khóc một&nbsp;chút, muốn nghĩ&nbsp;ngợi, hay muốn đi thật&nbsp;xa? Kể W4GZ nghe&nbsp;nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù&nbsp;hợp, cùng vài gợi ý để đọc&nbsp;tiếp.</p>
+      <div class="label facts" data-t="20 câu · 5 phút · 120 cuốn sách">20 câu · 5 phút · 120 cuốn sách</div>
+      <div class="actions"><button class="btn" id="start" type="button" data-t="Tìm cuốn của mình">Tìm cuốn của mình</button></div>
     </div>
   </section>
 
@@ -160,11 +168,11 @@
       <img class="deco qline" src="assets/deco/line-blue.webp" alt="" aria-hidden="true">
     </div>
     <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
-    <button class="back" id="back" type="button">← Câu trước</button>
+    <button class="back" id="back" type="button" data-t="← Câu trước">← Câu trước</button>
   </section>
 
   <section class="screen" id="result" aria-labelledby="r-title">
-    <div class="label tag">Cuốn bạn nên đọc tiếp theo</div>
+    <div class="label tag" data-t="Cuốn bạn nên đọc tiếp theo">Cuốn bạn nên đọc tiếp theo</div>
     <article class="pick">
       <div class="label" id="r-branch"></div>
       <div class="pick-head">
@@ -178,16 +186,16 @@
       <p class="blurb" id="r-blurb"></p>
       <div class="warn" id="r-warn" hidden></div>
       <div class="why">
-        <div class="label">Vì sao hợp với bạn</div>
+        <div class="label" data-t="Vì sao hợp với bạn">Vì sao hợp với bạn</div>
         <ul id="r-why"></ul>
       </div>
     </article>
     <div class="more" id="r-more-wrap">
-      <div class="sec-title"><img class="deco" src="assets/deco/book-open.webp" alt="" aria-hidden="true"><span class="label">Đọc tiếp sau cuốn này</span></div>
+      <div class="sec-title"><img class="deco" src="assets/deco/book-open.webp" alt="" aria-hidden="true"><span class="label" data-t="Đọc tiếp sau cuốn này">Đọc tiếp sau cuốn này</span></div>
       <div class="more-grid" id="r-more"></div>
     </div>
     <p class="note" id="r-note"></p>
-    <div class="actions"><button class="btn ghost" id="again" type="button"><img class="deco ic" src="assets/deco/arrows.webp" alt="" aria-hidden="true">Làm lại</button></div>
+    <div class="actions"><button class="btn ghost" id="again" type="button"><img class="deco ic" src="assets/deco/arrows.webp" alt="" aria-hidden="true"><span data-t="Làm lại">Làm lại</span></button></div>
   </section>
 
   <footer><img class="deco waves" src="assets/deco/waves-thin.webp" alt="" aria-hidden="true"><span class="motto" lang="en">create narratives worth living</span><a href="https://www.w4gz.com/" target="_blank" rel="noopener">W4GZ.com</a></footer>
@@ -198,6 +206,7 @@
 <script src="assets/typo/typo.js" defer></script>
 <script src="data/questions.js"></script>
 <script src="data/books.js"></script>
+<script src="data/en.js"></script>
 <script src="engine.js"></script>
 <script>
 (function () {
@@ -206,6 +215,48 @@
   var ans = {}, history = [];
   var $ = function (id) { return document.getElementById(id); };
   var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn" };
+
+  /* ---------- Ngôn ngữ (VI / EN) ----------
+     Tiếng Việt nằm trong questions.js và books.js; data/en.js chỉ dịch. t() dịch chữ giao diện,
+     q() và bk() trả về câu hỏi và sách theo ngôn ngữ đang chọn. Lưu lựa chọn ở "w4gz-lang",
+     cùng khóa với các trò chơi khác trên app.w4gz.com; ?lang= trên địa chỉ được ưu tiên. */
+  var lang = "vi";
+  try { lang = localStorage.getItem("w4gz-lang") || "vi"; } catch (e) {}
+  try { var ql = new URLSearchParams(location.search).get("lang"); if (ql === "vi" || ql === "en") lang = ql; } catch (e) {}
+  if (lang !== "en") lang = "vi";
+  var en = function () { return lang === "en" && window.EN; };
+  function t(key) { return en() && EN.ui[key] != null ? EN.ui[key] : key; }
+  function brName(br) { return en() ? EN.branches[br] : BRANCH_NAMES[br]; }
+  function q(qid) {
+    var base = QUESTIONS[qid];
+    if (!en() || !EN.questions[qid]) return base;
+    var e = EN.questions[qid];
+    return { text: e[0], decides: e[1], options: base.options.map(function (o, i) { return { key: o.key, text: e[2][i] || o.text, neutral: o.neutral }; }) };
+  }
+  function bk(b) {
+    if (!en()) return b;
+    var e = EN.books[b.id] || [];
+    return Object.assign({}, b, { title: e[0] || b.title, blurb: e[1] || b.blurb, g: EN.genres[b.g] || b.g,
+      warn: EN.warnings[b.warn] || b.warn, year: EN.years[b.year] || b.year, author: EN.authors[b.author] || b.author });
+  }
+  function outside(o) {
+    if (!en()) return o;
+    return { outside: true, title: EN.outside[o.title] || o.title, author: EN.authors[o.author] || o.author, warn: EN.warnings[o.warn] || o.warn };
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    // typo.js dán cả cụm chữ viết hoa (tên riêng) thành một khối; tên sách tiếng Anh viết hoa từng chữ
+    // nên sẽ bị dán dính và vỡ giữa từ. Với tiếng Anh, tắt typo.js cho phần nội dung quiz.
+    ["quiz", "result"].forEach(function (id) { if (lang === "en") $(id).setAttribute("data-typo", "off"); else $(id).removeAttribute("data-typo"); });
+    document.title = lang === "en" ? "Your next book is waiting — W4GZ" : "Bạn nên đọc gì tiếp theo? — W4GZ";
+    document.querySelectorAll("[data-t]").forEach(function (n) {
+      var k = n.getAttribute("data-t");
+      if (!n.hasAttribute("data-vi")) n.setAttribute("data-vi", n.innerHTML);
+      if (lang === "en") n.textContent = t(k); else n.innerHTML = n.getAttribute("data-vi");
+    });
+    document.querySelectorAll("#langBtn span").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-l") === lang); });
+    $("langBtn").setAttribute("aria-label", lang === "en" ? "Language: English. Switch to Vietnamese" : "Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh");
+  }
   // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây.
   var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout" };
   function art(br) { return "assets/deco/" + (ART[br] || "book-open") + ".webp"; }
@@ -219,17 +270,17 @@
   function renderQuestion() {
     var qid = RQ.nextQuestion(ans);
     if (!qid) return renderResult();
-    var q = QUESTIONS[qid];
+    var qq = q(qid);
     var n = history.length + 1;
-    $("count").textContent = "Câu " + n + " / 20";
+    $("count").textContent = t("Câu") + " " + n + " / 20";
     var br = RQ.branchOf(ans);
-    $("branch").textContent = br ? BRANCH_NAMES[br] : "";
+    $("branch").textContent = br ? brName(br) : "";
     $("qicon").src = art(br);
     $("barfill").style.width = ((n - 1) / 20 * 100) + "%";
-    $("qtext").textContent = q.text;
+    $("qtext").textContent = qq.text;
     var box = $("opts");
     box.innerHTML = "";
-    q.options.forEach(function (o) {
+    qq.options.forEach(function (o) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "opt";
@@ -275,57 +326,67 @@
     $("barfill").style.width = "100%";
     if (!m) {
       $("r-branch").textContent = "";
-      $("r-title").textContent = "Chưa tìm được cuốn phù hợp";
+      $("r-title").textContent = t("Chưa tìm được cuốn phù hợp");
       $("r-by").textContent = "";
       $("r-meta").innerHTML = "";
-      $("r-blurb").textContent = "Các lựa chọn của bạn loại hết sách trong danh sách. Thử làm lại và nới bớt câu 17 hoặc câu 20 nhé.";
+      $("r-blurb").textContent = en() ? t("none") : "Các lựa chọn của bạn loại hết sách trong danh sách. Thử làm lại và nới bớt câu 17 hoặc câu 20 nhé.";
       $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-note").textContent = "";
       show("result"); $("r-title").focus(); return;
     }
-    var b = m.book;
-    $("r-branch").textContent = BRANCH_NAMES[b.br];
+    var b = bk(m.book);
+    $("r-branch").textContent = brName(b.br);
     $("r-art").src = art(b.br);
     $("r-title").textContent = b.title;
     $("r-by").textContent = b.author + " · " + b.year;
     var meta = $("r-meta"); meta.innerHTML = "";
     if (b.g) meta.appendChild(el("span", "pill", b.g));
-    meta.appendChild(el("span", "pill", "Khoảng " + b.pages + " trang"));
-    meta.appendChild(el("span", "pill", DIFF[b.d]));
-    if (b.vi === false) meta.appendChild(el("span", "pill", "Có thể chưa có bản tiếng Việt"));
+    meta.appendChild(el("span", "pill", t("Khoảng") + " " + b.pages + " " + t("trang")));
+    meta.appendChild(el("span", "pill", t(DIFF[b.d])));
+    if (b.vi === false) meta.appendChild(el("span", "pill", t("Có thể chưa có bản tiếng Việt")));
     $("r-blurb").textContent = b.blurb;
-    if (b.h >= 2 && b.warn) { $("r-warn").hidden = false; $("r-warn").textContent = "Lưu ý nội dung: " + b.warn + "."; }
+    if (b.h >= 2 && b.warn) { $("r-warn").hidden = false; $("r-warn").textContent = t("Lưu ý nội dung") + ": " + b.warn + "."; }
     else $("r-warn").hidden = true;
     var why = $("r-why"); why.innerHTML = "";
     RQ.explain(m, ans, 3).forEach(function (x) {
-      var li = el("li"); li.appendChild(el("span", null, x.label)); li.appendChild(el("span", null, x.answer)); why.appendChild(li);
+      var qq = q(x.q), o = qq.options.filter(function (k) { return k.key === x.key; })[0];
+      var li = el("li"); li.appendChild(el("span", null, qq.decides)); li.appendChild(el("span", null, o ? o.text : x.answer)); why.appendChild(li);
     });
     var more = $("r-more"); more.innerHTML = "";
     r.next.forEach(function (e) {
       var card = el("div", "mini");
       if (e.book) {
-        var k = e.book;
-        card.appendChild(el("div", "label", BRANCH_NAMES[k.br]));
+        var k = bk(e.book);
+        card.appendChild(el("div", "label", brName(k.br)));
         card.appendChild(el("h3", null, k.title));
         card.appendChild(el("div", "by", k.author + " · " + k.year + (k.g ? " · " + k.g : "")));
         card.appendChild(el("p", null, k.blurb));
-        if (k.h >= 2 && k.warn) card.appendChild(el("p", "by", "Lưu ý: " + k.warn + "."));
+        if (k.h >= 2 && k.warn) card.appendChild(el("p", "by", t("Lưu ý") + ": " + k.warn + "."));
       } else {
-        card.appendChild(el("div", "label", "Ngoài danh sách của quiz"));
+        e = outside(e);
+        card.appendChild(el("div", "label", t("Ngoài danh sách của quiz")));
         card.appendChild(el("h3", null, e.title));
         card.appendChild(el("div", "by", e.author));
-        card.appendChild(el("p", "by", e.warn ? "Lưu ý: " + e.warn + "." : "Chưa có đánh giá nội dung."));
+        card.appendChild(el("p", "by", e.warn ? t("Lưu ý") + ": " + e.warn + "." : t("Chưa có đánh giá nội dung") + "."));
       }
       more.appendChild(card);
     });
     $("r-more-wrap").hidden = !r.next.length;
     var notes = [];
-    if (r.stretchNote) notes.push("Bạn muốn thử thách, nên đây là một cuốn sâu nhưng mỏng, vừa để đọc xong.");
-    if (r.relaxed) notes.push("Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý.");
+    if (r.stretchNote) notes.push(en() ? t("stretch") : "Bạn muốn thử thách, nên đây là một cuốn sâu nhưng mỏng, vừa để đọc xong.");
+    if (r.relaxed) notes.push(en() ? t("relaxed") : "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý.");
     $("r-note").textContent = notes.join(" ");
     show("result");
     $("r-title").focus();
   }
 
+  $("langBtn").addEventListener("click", function () {
+    lang = lang === "en" ? "vi" : "en";
+    try { localStorage.setItem("w4gz-lang", lang); } catch (e) {}
+    applyLang();
+    if ($("quiz").classList.contains("on")) renderQuestion();
+    else if ($("result").classList.contains("on")) renderResult();
+  });
+  applyLang();
   $("start").addEventListener("click", function () { ans = {}; history = []; show("quiz"); renderQuestion(); });
   $("back").addEventListener("click", back);
   $("again").addEventListener("click", function () { ans = {}; history = []; show("intro"); $("intro-title").focus(); });
