@@ -41,4 +41,4 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 
 Số trang, độ khó, mức nội dung nặng và việc sách đã có bản tiếng Việt hay chưa là đánh giá sơ bộ. Hai cuốn đang đánh dấu có thể chưa có bản tiếng Việt: I Know Why the Caged Bird Sings và Things Fall Apart. Tên tiếng Việt của các cuốn còn lại theo bản dịch phổ biến. Nên kiểm tra với ấn bản đang bán trước khi ra mắt.
 
-Màu và chữ theo W4GZ Brand Guideline v3.2. Phông chữ là bản tự lưu của Google Fonts (SIL Open Font License 1.1).
+Màu và chữ theo W4GZ Brand Guideline v3.2. Hình trang trí trong `assets/deco/` được cắt từ bảng hình màu nước của W4GZ và tách nền: mỗi nhánh có một hình riêng (A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây). Phông chữ là bản tự lưu của Google Fonts (SIL Open Font License 1.1).

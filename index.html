@@ -24,7 +24,7 @@
   html,body{margin:0}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
   body::before{content:"";position:fixed;inset:0;background:url(assets/brand/paper.webp) 0 0/640px 640px repeat;opacity:.4;pointer-events:none;z-index:0}
-  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:28px 20px 56px}
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:28px 20px 24px}
   :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   [tabindex="-1"]:focus{outline:none}
   h1,h2,h3{margin:0;color:var(--ink-strong);font-weight:400;line-height:1.2}
@@ -85,6 +85,34 @@
   .mini p{margin:8px 0 0;font-size:15px}
   .mini .by{font-size:14px;margin-top:4px}
   .note{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
+  /* Trang trí: hình vẽ màu nước/in lụa (assets/deco). Chỉ để trang trí, nên alt rỗng và aria-hidden. */
+  .deco{display:block;pointer-events:none;user-select:none}
+  #intro{position:relative}
+  .hero-art{position:relative;width:min(300px,78%);margin:0 auto 26px;height:150px}
+  .hero-art .books{position:absolute;right:0;bottom:0;width:58%}
+  .hero-art .reader{position:absolute;left:4%;bottom:0;width:40%}
+  .hero-art .stars{position:absolute;right:-4%;top:-4%;width:30%;opacity:.9}
+  .hero h1{position:relative}
+  .hero .underline{width:min(320px,70%);margin:6px auto 0;opacity:.9}
+  .hills{position:relative;z-index:1;display:block;width:100%;height:96px;margin-top:8px;background:url(assets/deco/hills.webp) center bottom/100% 100% no-repeat;opacity:.6;pointer-events:none}
+  .leaf{position:absolute;left:-8px;top:120px;width:70px;opacity:.75;transform:rotate(-12deg)}
+  @media (max-width:520px){.leaf{display:none}.hills{height:60px}}
+  .qhead{display:flex;align-items:center;gap:10px}
+  .qicon{width:34px;height:34px;object-fit:contain}
+  .qtext-wrap{position:relative;margin-bottom:24px}
+  .qtext-wrap .qtext{margin-bottom:6px}
+  .qline{width:150px;height:auto;opacity:.85}
+  .pick{position:relative;overflow:hidden}
+  .pick-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .r-art{flex:none;width:96px;height:96px;object-fit:contain;margin:-6px -4px 0 0}
+  @media (max-width:420px){.r-art{width:72px;height:72px}}
+  .tag{position:relative;display:inline-block;padding:8px 14px}
+  .tag::before{content:"";position:absolute;inset:-4px -10px;background:url(assets/deco/stroke-blue.webp) center/100% 100% no-repeat;opacity:.45;z-index:-1}
+  .tag{z-index:0}
+  .sec-title{display:flex;align-items:center;gap:10px}
+  .sec-title img{width:42px}
+  .btn .ic{width:24px;height:24px;object-fit:contain}
+  footer .waves{width:180px;margin:0 auto 10px;opacity:.7}
   footer{margin-top:48px;text-align:center}
   footer a{color:var(--muted);font:400 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
   footer a:hover{color:var(--ink)}
@@ -98,9 +126,16 @@
   </header>
 
   <section class="screen on" id="intro" aria-labelledby="intro-title">
+    <img class="deco leaf" src="assets/deco/leaf.webp" alt="" aria-hidden="true">
     <div class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <img class="deco stars" src="assets/deco/stars.webp" alt="">
+        <img class="deco reader" src="assets/deco/figure-reader.webp" alt="">
+        <img class="deco books" src="assets/deco/books.webp" alt="">
+      </div>
       <div class="label">W4GZ · Gợi ý sách</div>
       <h1 id="intro-title" tabindex="-1">Bạn nên đọc gì tiếp theo?</h1>
+      <img class="deco underline" src="assets/deco/line-red.webp" alt="" aria-hidden="true">
       <p>Trả lời 20 câu hỏi về lúc này bạn muốn đọc để làm gì, thích chuyện kể ra sao, và nhận một cuốn sách hợp với bạn.</p>
       <div class="label facts">20 câu · khoảng 4 phút · 5 loại sách</div>
       <div class="actions"><button class="btn" id="start" type="button">Bắt đầu</button></div>
@@ -108,18 +143,26 @@
   </section>
 
   <section class="screen" id="quiz" aria-live="polite">
-    <div class="progress"><span class="label" id="count"></span><span class="label" id="branch"></span></div>
+    <div class="progress"><span class="label" id="count"></span><span class="qhead"><span class="label" id="branch"></span><img class="deco qicon" id="qicon" src="assets/deco/book-open.webp" alt="" aria-hidden="true"></span></div>
     <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
-    <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+    <div class="qtext-wrap">
+      <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+      <img class="deco qline" src="assets/deco/line-blue.webp" alt="" aria-hidden="true">
+    </div>
     <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
     <button class="back" id="back" type="button">← Câu trước</button>
   </section>
 
   <section class="screen" id="result" aria-labelledby="r-title">
-    <div class="label">Cuốn bạn nên đọc tiếp theo</div>
+    <div class="label tag">Cuốn bạn nên đọc tiếp theo</div>
     <article class="pick">
-      <div class="label" id="r-branch"></div>
-      <h2 id="r-title" tabindex="-1"></h2>
+      <div class="pick-head">
+        <div>
+          <div class="label" id="r-branch"></div>
+          <h2 id="r-title" tabindex="-1"></h2>
+        </div>
+        <img class="deco r-art" id="r-art" src="assets/deco/book-open.webp" alt="" aria-hidden="true">
+      </div>
       <div class="by" id="r-by"></div>
       <div class="meta" id="r-meta"></div>
       <p class="blurb" id="r-blurb"></p>
@@ -130,15 +173,16 @@
       </div>
     </article>
     <div class="more" id="r-more-wrap">
-      <div class="label">Đọc tiếp nếu bạn thích cuốn này</div>
+      <div class="sec-title"><img class="deco" src="assets/deco/book-open.webp" alt="" aria-hidden="true"><span class="label">Đọc tiếp nếu bạn thích cuốn này</span></div>
       <div class="more-grid" id="r-more"></div>
     </div>
     <p class="note" id="r-note"></p>
-    <div class="actions"><button class="btn ghost" id="again" type="button">Làm lại</button></div>
+    <div class="actions"><button class="btn ghost" id="again" type="button"><img class="deco ic" src="assets/deco/arrows.webp" alt="" aria-hidden="true">Làm lại</button></div>
   </section>
 
-  <footer><a href="https://www.w4gz.com/" target="_blank" rel="noopener">Create narratives worth living · W4GZ</a></footer>
+  <footer><img class="deco waves" src="assets/deco/waves-thin.webp" alt="" aria-hidden="true"><a href="https://www.w4gz.com/" target="_blank" rel="noopener">Create narratives worth living · W4GZ</a></footer>
 </div>
+<div class="hills" aria-hidden="true"></div>
 
 <script src="data/questions.js"></script>
 <script src="data/books.js"></script>
@@ -150,6 +194,9 @@
   var ans = {}, history = [];
   var $ = function (id) { return document.getElementById(id); };
   var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn" };
+  // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây.
+  var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout" };
+  function art(br) { return "assets/deco/" + (ART[br] || "book-open") + ".webp"; }
 
   function show(id) {
     ["intro", "quiz", "result"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
@@ -164,6 +211,7 @@
     $("count").textContent = "Câu " + n + " / 20";
     var br = RQ.branchOf(ans);
     $("branch").textContent = br ? BRANCH_NAMES[br] : "";
+    $("qicon").src = art(br);
     $("barfill").style.width = ((n - 1) / 20 * 100) + "%";
     $("qtext").textContent = q.text;
     var box = $("opts");
@@ -223,6 +271,7 @@
     }
     var b = m.book;
     $("r-branch").textContent = BRANCH_NAMES[b.br] + (b.g ? " · " + b.g : "");
+    $("r-art").src = art(b.br);
     $("r-title").textContent = b.title;
     $("r-by").textContent = b.author + " · " + b.year;
     var meta = $("r-meta"); meta.innerHTML = "";
