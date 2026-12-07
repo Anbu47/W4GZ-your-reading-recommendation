@@ -22,11 +22,11 @@ var QUESTIONS = {
     { key: "c", text: "Thử thách, đọc chậm mới thấm" },
     { key: "d", text: "Sao cũng được, miễn hay", neutral: true } ] },
   q4: { text: "Bạn muốn đọc loại sách nào?", decides: "Loại sách", options: [
-    { key: "a", text: "Chuyện có thật, đã xảy ra ngoài đời" },
+    { key: "a", text: "Người thật, thế giới thật: hồi ký, lịch sử, sách giải thích" },
     { key: "b", text: "Truyện hư cấu, do tác giả sáng tạo" },
     { key: "c", text: "Sách giúp mình sống tốt hơn: kỹ năng, tư duy, phát triển bản thân" },
     { key: "d", text: "Sao cũng được, miễn hay" } ] },
-  q5a: { text: "Bạn muốn đọc chuyện có thật về điều gì?", decides: "Lĩnh vực", options: [
+  q5a: { text: "Bạn muốn đọc về điều gì có thật?", decides: "Lĩnh vực", options: [
     { key: "a", text: "Tâm trí và cảm xúc: những ca, những con người được kể lại" },
     { key: "b", text: "Một cuộc đời: hồi ký, nhật ký, tiểu sử" },
     { key: "c", text: "Lịch sử và xã hội: chiến tranh, biến cố, một thời đại" },
@@ -45,10 +45,10 @@ var QUESTIONS = {
     { key: "a", text: "Truyện hư cấu về đời người: gia đình, tình yêu, lớn lên, kể cả ở những thời đã qua" },
     { key: "b", text: "Truyện gay cấn: phá án, giật gân, kinh dị" },
     { key: "c", text: "Truyện ở thế giới không có thật: phép thuật, tương lai, hành tinh khác" },
-    { key: "d", text: "Chuyện có thật: hồi ký, lịch sử, phóng sự" },
+    { key: "d", text: "Người thật, thế giới thật: hồi ký, lịch sử, sách giải thích" },
     { key: "e", text: "Sách giúp mình sống tốt hơn" } ] },
 
-  // ---------- Nhánh A: chuyện có thật ----------
+  // ---------- Nhánh A: người thật, thế giới thật ----------
   A1: { text: "Bạn thích chuyện được kể theo cách nào?", decides: "Cách kể", options: [
     { key: "a", text: "Qua từng con người, từng ca cụ thể" },
     { key: "b", text: "Như một cuốn tiểu thuyết, có cảnh và thoại" },
@@ -100,7 +100,7 @@ var QUESTIONS = {
     { key: "c", text: "Muốn làm gì đó khác đi" },
     { key: "d", text: "Muốn tìm hiểu thêm" } ] },
 
-  // ---------- Nhánh B: đời thường ----------
+  // ---------- Nhánh B: những kiếp người ----------
   B1: { text: "Câu hỏi lớn nào trong đời làm bạn tò mò nhất?", decides: "Chủ đề", options: [
     { key: "a", text: "Mình là ai, mình muốn trở thành ai?" },
     { key: "b", text: "Yêu thương và mất mát có ý nghĩa gì?" },
@@ -207,9 +207,10 @@ var QUESTIONS = {
   // ---------- Nhánh D: thế giới không có thật ----------
   D1: { text: "Bạn muốn bước vào thế giới nào?", decides: "Tiểu loại", options: [
     { key: "a", text: "Phép thuật, rồng, vương quốc" },
-    { key: "b", text: "Tương lai, công nghệ" },
+    { key: "b", text: "Tương lai: công nghệ, xã hội đen tối" },
     { key: "c", text: "Vũ trụ, hành tinh khác" },
-    { key: "d", text: "Thế giới của mình nhưng có điều kỳ lạ" } ] },
+    { key: "d", text: "Thế giới của mình nhưng có điều kỳ lạ" },
+    { key: "e", text: "Cổ tích, thần thoại" } ] },
   D2: { text: "Bạn muốn một hành trình ra sao?", decides: "Cốt truyện", options: [
     { key: "a", text: "Một cuộc phiêu lưu lớn" },
     { key: "b", text: "Lớn lên, học phép, tìm bản thân" },
@@ -338,8 +339,8 @@ var QUESTIONS = {
 };
 
 var BRANCH_NAMES = {
-  A: "Chuyện có thật",
-  B: "Đời người",
+  A: "Người thật, thế giới thật",
+  B: "Những kiếp người",
   C: "Gay cấn",
   D: "Thế giới không có thật",
   E: "Kỹ năng và tư tưởng"

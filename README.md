@@ -15,7 +15,7 @@ Mỗi người chơi trả lời đúng 20 câu:
 | Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
 | Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, giống hay khác, ngôn ngữ, điều không muốn đọc |
 
-Năm nhánh: A chuyện có thật (câu 5a có năm lựa chọn, trong đó "Thế giới vận hành ra sao" dành cho sách giải thích), B đời người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
+Năm nhánh: A người thật, thế giới thật (câu 5a có năm lựa chọn, trong đó "Thế giới vận hành ra sao" dành cho sách giải thích), B những kiếp người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
 
 Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với năm lựa chọn. Nếu họ vào nhánh A hoặc E qua câu này, quiz hỏi thêm câu lĩnh vực (5a hoặc 5e) rồi 9 câu đầu của nhánh, để tổng vẫn là 20.
 
@@ -26,6 +26,7 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 - Mỗi câu của nhánh khớp được 2 điểm; câu lĩnh vực khớp được 3 điểm. Câu 1, 2, 3 và 16 cộng hoặc trừ điểm theo mục đích, độ dài, độ khó và cảm xúc. Đáp án "Không quan trọng" không tính điểm. Câu E8 hỏi điều người chơi khó chịu, nên sách mắc lỗi đó bị trừ điểm.
 - Câu 18 chọn hai gợi ý thêm: "giống" lấy cùng nhánh, "khác hẳn" lấy hai nhánh khác, còn lại lấy một cùng nhánh và một nhánh khác.
 - Sách có nội dung nặng luôn hiện lời cảnh báo.
+- Mỗi cuốn có một nhãn thể loại (trường `g`) hiện cạnh tên nhánh, ví dụ "Thế giới không có thật · Phản địa đàng". Câu D1 có năm lựa chọn, trong đó "Cổ tích, thần thoại" dành cho truyện cổ và thần thoại.
 
 ## Tệp
 

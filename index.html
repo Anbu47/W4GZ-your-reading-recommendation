@@ -221,7 +221,7 @@
       show("result"); $("r-title").focus(); return;
     }
     var b = m.book;
-    $("r-branch").textContent = BRANCH_NAMES[b.br];
+    $("r-branch").textContent = BRANCH_NAMES[b.br] + (b.g ? " · " + b.g : "");
     $("r-title").textContent = b.title;
     $("r-by").textContent = b.author + " · " + b.year;
     var meta = $("r-meta"); meta.innerHTML = "";
@@ -238,7 +238,7 @@
     var more = $("r-more"); more.innerHTML = "";
     r.extra.forEach(function (e) {
       var k = e.book, card = el("div", "mini");
-      card.appendChild(el("div", "label", k.br === b.br ? "Cùng loại" : "Thử loại khác · " + BRANCH_NAMES[k.br]));
+      card.appendChild(el("div", "label", (k.br === b.br ? "Cùng loại" : "Thử loại khác · " + BRANCH_NAMES[k.br]) + (k.g ? " · " + k.g : "")));
       card.appendChild(el("h3", null, k.title));
       card.appendChild(el("div", "by", k.author + " · " + k.year));
       card.appendChild(el("p", null, k.blurb));
