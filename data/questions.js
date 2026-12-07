@@ -15,7 +15,7 @@ var QUESTIONS = {
     { key: "a", text: "Vài phút trước khi ngủ" },
     { key: "b", text: "Khoảng nửa tiếng" },
     { key: "c", text: "Một, hai tiếng" },
-    { key: "d", text: "Có thể đọc cả cuối tuần" } ] },
+    { key: "d", text: "Có thể đọc cả ngày" } ] },
   q3: { text: "Bạn muốn cuốn tiếp theo thế nào?", decides: "Độ khó", options: [
     { key: "a", text: "Dễ vào, cuốn ngay từ trang đầu" },
     { key: "b", text: "Vừa phải, cần chút kiên nhẫn" },

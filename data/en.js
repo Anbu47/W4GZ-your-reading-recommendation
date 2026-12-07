@@ -39,7 +39,7 @@ var EN = {
   },
   questions: {
     q1: ["What do you want a book to do for you right now?", "Reason to read", ["Make me cry, touch my heart", "Make me think, see life differently", "Make me laugh, lift my mood", "Take me far away from real life"]],
-    q2: ["How much time do you have to read each day?", "Book length", ["A few minutes before sleep", "About half an hour", "One or two hours", "I can read all weekend"]],
+    q2: ["How much time do you have to read each day?", "Book length", ["A few minutes before sleep", "About half an hour", "One or two hours", "I can read all day"]],
     q3: ["What do you want your next book to be like?", "Difficulty", ["Easy to get into, gripping from page one", "Moderate, needs a little patience", "Challenging, rewards slow reading", "Anything, as long as it's good"]],
     q4: ["What kind of book do you want to read?", "Kind of book", ["Real people, real world: memoirs, history, books that explain", "Fiction, made up by the author", "A book to help me live better: skills, thinking, personal growth", "Anything, as long as it's good"]],
     q5a: ["What do you want to read about that's real?", "Field", ["Mind and feelings: cases and people told up close", "A life: memoir, diary, biography", "History and society: war, upheaval, an era", "Discovery: exploration, science, those who went first", "How the world works: books that explain clearly"]],
