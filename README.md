@@ -1,0 +1,42 @@
+# Bạn nên đọc gì tiếp theo? — W4GZ
+
+Quiz gợi ý sách của W4GZ. Người chơi trả lời 20 câu về việc lúc này muốn đọc để làm gì và thích chuyện kể ra sao. Kết quả là một cuốn nên đọc tiếp theo, kèm lý do và hai gợi ý thêm.
+
+Mở `index.html` qua một máy chủ web tĩnh để chơi, ví dụ `python3 -m http.server`. Trang không cần build và không dùng thư viện ngoài.
+
+## Cấu trúc câu hỏi
+
+Mỗi người chơi trả lời đúng 20 câu:
+
+| Phần | Câu | Nội dung |
+| --- | --- | --- |
+| Mở đầu | 1–4 | Mục đích đọc, thời gian, độ khó, loại sách |
+| Chọn nhánh | 5a / 5b / 5c / 5e | Lĩnh vực hoặc kiểu truyện, quyết định nhánh |
+| Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
+| Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, giống hay khác, ngôn ngữ, điều không muốn đọc |
+
+Năm nhánh: A chuyện có thật, B đời thường, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
+
+Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với năm lựa chọn. Nếu họ vào nhánh A hoặc E qua câu này, quiz hỏi thêm câu lĩnh vực (5a hoặc 5e) rồi 9 câu đầu của nhánh, để tổng vẫn là 20.
+
+## Chấm điểm
+
+- Sách chỉ được gợi ý làm cuốn chính nếu thuộc nhánh người chơi chọn.
+- Câu 17 (ngưỡng nội dung nặng), câu 19 ("chỉ tiếng Việt") và câu 20 (điều không muốn đọc) loại hẳn những cuốn không hợp. Nếu câu 20 loại hết sách của nhánh, quiz bỏ qua câu 20 và báo cho người chơi.
+- Mỗi câu của nhánh khớp được 2 điểm; câu lĩnh vực khớp được 3 điểm. Câu 1, 2, 3 và 16 cộng hoặc trừ điểm theo mục đích, độ dài, độ khó và cảm xúc. Đáp án "Không quan trọng" không tính điểm. Câu E8 hỏi điều người chơi khó chịu, nên sách mắc lỗi đó bị trừ điểm.
+- Câu 18 chọn hai gợi ý thêm: "giống" lấy cùng nhánh, "khác hẳn" lấy hai nhánh khác, còn lại lấy một cùng nhánh và một nhánh khác.
+- Sách có nội dung nặng luôn hiện lời cảnh báo.
+
+## Tệp
+
+- `data/questions.js`: toàn bộ câu hỏi và đáp án.
+- `data/books.js`: 120 cuốn sách và nhãn của từng cuốn. Đầu tệp giải thích từng trường.
+- `engine.js`: đường đi qua các câu hỏi và cách chấm điểm.
+- `index.html`: trang quiz.
+- `tools/test.js`: chạy `node tools/test.js` để kiểm tra mọi đường đi đủ 20 câu, dữ liệu hợp lệ, bộ lọc hoạt động đúng và cuốn nào cũng có thể được gợi ý.
+
+## Cần duyệt lại
+
+Số trang, độ khó, mức nội dung nặng và việc sách đã có bản tiếng Việt hay chưa là đánh giá sơ bộ. Hai cuốn đang đánh dấu có thể chưa có bản tiếng Việt: I Know Why the Caged Bird Sings và Things Fall Apart. Tên tiếng Việt của các cuốn còn lại theo bản dịch phổ biến. Nên kiểm tra với ấn bản đang bán trước khi ra mắt.
+
+Màu và chữ theo W4GZ Brand Guideline v3.2. Phông chữ là bản tự lưu của Google Fonts (SIL Open Font License 1.1).

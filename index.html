@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bạn nên đọc gì tiếp theo? — W4GZ</title>
+<meta name="description" content="Trả lời 20 câu hỏi về cách bạn thích đọc, nhận gợi ý cuốn sách nên đọc tiếp theo.">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  /* Màu và chữ theo W4GZ Brand Guideline v3.2 (stone): nền stone-100, mặt giấy stone-50, chữ navy-600,
+     chữ phụ stone-600, đường kẻ stone-300, viền focus hematite. Màu phẳng, không gradient, không bóng. */
+  :root{
+    --bg:#F4F1EA; --card:#FAF8F3; --ink:#2C4463; --ink-strong:#253957; --muted:#736D61;
+    --line:#D8D2C4; --soft:#E8E3D8; --tint:#E3EAF1; --focus:#B02829; --warn-bg:#F6E7DF; --warn-ink:#7A2E1E;
+    --hero:'Big Shoulders','Big Shoulders Display',Impact,sans-serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;background:url(assets/brand/paper.webp) 0 0/640px 640px repeat;opacity:.4;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:28px 20px 56px}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+  h1,h2,h3{margin:0;color:var(--ink-strong);font-weight:400;line-height:1.2}
+  .label{font:400 12px/1.3 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .logo{display:block;width:96px;aspect-ratio:3000/598;background:var(--ink);-webkit-mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat;mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  header a{color:inherit;text-decoration:none}
+  .screen{display:none}
+  .screen.on{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+
+  /* Mở đầu */
+  .hero{text-align:center;padding:48px 0 24px}
+  .hero h1{font:700 clamp(44px,11vw,76px)/.95 var(--hero);text-transform:uppercase;letter-spacing:.01em}
+  .hero p{max-width:460px;margin:20px auto 0;color:var(--muted);font-size:17px}
+  .hero .facts{margin-top:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--card);font:500 16px var(--sans);cursor:pointer}
+  .btn:hover{background:var(--ink-strong)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--soft)}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+  /* Câu hỏi */
+  .progress{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .bar{height:4px;background:var(--soft);border-radius:4px;margin:10px 0 28px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s ease}
+  .qtext{font:italic 400 clamp(24px,5.5vw,32px)/1.25 var(--sans);margin-bottom:24px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:400 17px/1.45 var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--ink)}
+  .opt.sel{border-color:var(--ink);background:var(--tint)}
+  .opt b{flex:none;font:500 13px/24px var(--mono);width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;text-align:center;color:var(--muted)}
+  .opt.sel b{background:var(--ink);border-color:var(--ink);color:var(--card)}
+  .back{margin-top:20px;background:none;border:0;padding:8px 0;color:var(--muted);font:400 14px var(--sans);cursor:pointer}
+  .back:hover{color:var(--ink)}
+  .back[hidden]{display:none}
+
+  /* Kết quả */
+  .pick{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:28px 24px;margin-top:14px}
+  .pick h2{font:italic 600 clamp(30px,7vw,44px)/1.1 var(--serif);margin-top:6px}
+  .by{color:var(--muted);margin-top:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{font:400 12px/1 var(--mono);letter-spacing:.08em;padding:7px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+  .blurb{font-size:18px;margin:18px 0 0}
+  .warn{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn-ink);font-size:15px}
+  .why{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .why ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+  .why li{display:flex;gap:10px;font-size:15px}
+  .why li span:first-child{flex:none;min-width:150px;color:var(--muted)}
+  @media (max-width:520px){.why li{flex-direction:column;gap:0}}
+  .more{margin-top:34px}
+  .more-grid{display:grid;gap:12px;margin-top:12px}
+  @media (min-width:600px){.more-grid{grid-template-columns:1fr 1fr}}
+  .mini{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+  .mini h3{font:italic 600 24px/1.15 var(--serif);margin-top:6px}
+  .mini p{margin:8px 0 0;font-size:15px}
+  .mini .by{font-size:14px;margin-top:4px}
+  .note{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
+  footer{margin-top:48px;text-align:center}
+  footer a{color:var(--muted);font:400 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+  footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="https://www.w4gz.com/" target="_blank" rel="noopener" aria-label="W4GZ"><span class="logo"></span></a>
+    <span class="label">Trắc nghiệm đọc</span>
+  </header>
+
+  <section class="screen on" id="intro" aria-labelledby="intro-title">
+    <div class="hero">
+      <div class="label">W4GZ · Gợi ý sách</div>
+      <h1 id="intro-title" tabindex="-1">Bạn nên đọc gì tiếp theo?</h1>
+      <p>Trả lời 20 câu hỏi về lúc này bạn muốn đọc để làm gì, thích chuyện kể ra sao, và nhận một cuốn sách hợp với bạn.</p>
+      <div class="label facts">20 câu · khoảng 4 phút · 5 loại sách</div>
+      <div class="actions"><button class="btn" id="start" type="button">Bắt đầu</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz" aria-live="polite">
+    <div class="progress"><span class="label" id="count"></span><span class="label" id="branch"></span></div>
+    <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+    <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+    <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
+    <button class="back" id="back" type="button">← Câu trước</button>
+  </section>
+
+  <section class="screen" id="result" aria-labelledby="r-title">
+    <div class="label">Cuốn bạn nên đọc tiếp theo</div>
+    <article class="pick">
+      <div class="label" id="r-branch"></div>
+      <h2 id="r-title" tabindex="-1"></h2>
+      <div class="by" id="r-by"></div>
+      <div class="meta" id="r-meta"></div>
+      <p class="blurb" id="r-blurb"></p>
+      <div class="warn" id="r-warn" hidden></div>
+      <div class="why">
+        <div class="label">Vì sao hợp với bạn</div>
+        <ul id="r-why"></ul>
+      </div>
+    </article>
+    <div class="more">
+      <div class="label">Nếu muốn đọc thêm</div>
+      <div class="more-grid" id="r-more"></div>
+    </div>
+    <p class="note" id="r-note"></p>
+    <div class="actions"><button class="btn ghost" id="again" type="button">Làm lại</button></div>
+  </section>
+
+  <footer><a href="https://www.w4gz.com/" target="_blank" rel="noopener">Create narratives worth living · W4GZ</a></footer>
+</div>
+
+<script src="data/questions.js"></script>
+<script src="data/books.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var RQ = window.ReadingQuiz;
+  RQ.init(QUESTIONS, BOOKS);
+  var ans = {}, history = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn" };
+
+  function show(id) {
+    ["intro", "quiz", "result"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion() {
+    var qid = RQ.nextQuestion(ans);
+    if (!qid) return renderResult();
+    var q = QUESTIONS[qid];
+    var n = history.length + 1;
+    $("count").textContent = "Câu " + n + " / 20";
+    var br = RQ.branchOf(ans);
+    $("branch").textContent = br ? BRANCH_NAMES[br] : "";
+    $("barfill").style.width = ((n - 1) / 20 * 100) + "%";
+    $("qtext").textContent = q.text;
+    var box = $("opts");
+    box.innerHTML = "";
+    q.options.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerHTML = "<b></b><span></span>";
+      b.querySelector("b").textContent = o.key.toUpperCase();
+      b.querySelector("span").textContent = o.text;
+      b.addEventListener("click", function () { choose(qid, o.key, b); });
+      box.appendChild(b);
+    });
+    $("back").hidden = history.length === 0;
+    $("qtext").focus();
+  }
+
+  var busy = false;
+  function choose(qid, key, btn) {
+    if (busy) return;
+    busy = true;
+    btn.classList.add("sel");
+    setTimeout(function () {
+      ans[qid] = key;
+      history.push(qid);
+      busy = false;
+      renderQuestion();
+    }, 180);
+  }
+
+  // Quay lại một câu: bỏ câu trả lời đó và mọi câu sau nó (đường đi có thể đổi theo nhánh).
+  function back() {
+    var last = history.pop();
+    if (!last) return;
+    delete ans[last];
+    var keep = {};
+    history.forEach(function (q) { keep[q] = ans[q]; });
+    ans = keep;
+    renderQuestion();
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function renderResult() {
+    var r = RQ.recommend(ans);
+    var m = r.main;
+    $("barfill").style.width = "100%";
+    if (!m) {
+      $("r-branch").textContent = "";
+      $("r-title").textContent = "Chưa tìm được cuốn phù hợp";
+      $("r-by").textContent = "";
+      $("r-meta").innerHTML = "";
+      $("r-blurb").textContent = "Các lựa chọn của bạn loại hết sách trong danh sách. Thử làm lại và nới bớt câu 17 hoặc câu 20 nhé.";
+      $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-note").textContent = "";
+      show("result"); $("r-title").focus(); return;
+    }
+    var b = m.book;
+    $("r-branch").textContent = BRANCH_NAMES[b.br];
+    $("r-title").textContent = b.title;
+    $("r-by").textContent = b.author + " · " + b.year;
+    var meta = $("r-meta"); meta.innerHTML = "";
+    meta.appendChild(el("span", "pill", "Khoảng " + b.pages + " trang"));
+    meta.appendChild(el("span", "pill", DIFF[b.d]));
+    if (b.vi === false) meta.appendChild(el("span", "pill", "Có thể chưa có bản tiếng Việt"));
+    $("r-blurb").textContent = b.blurb;
+    if (b.h >= 2 && b.warn) { $("r-warn").hidden = false; $("r-warn").textContent = "Lưu ý nội dung: " + b.warn + "."; }
+    else $("r-warn").hidden = true;
+    var why = $("r-why"); why.innerHTML = "";
+    RQ.explain(m, ans, 3).forEach(function (x) {
+      var li = el("li"); li.appendChild(el("span", null, x.label)); li.appendChild(el("span", null, x.answer)); why.appendChild(li);
+    });
+    var more = $("r-more"); more.innerHTML = "";
+    r.extra.forEach(function (e) {
+      var k = e.book, card = el("div", "mini");
+      card.appendChild(el("div", "label", k.br === b.br ? "Cùng loại" : "Thử loại khác · " + BRANCH_NAMES[k.br]));
+      card.appendChild(el("h3", null, k.title));
+      card.appendChild(el("div", "by", k.author + " · " + k.year));
+      card.appendChild(el("p", null, k.blurb));
+      if (k.h >= 2 && k.warn) card.appendChild(el("p", "by", "Lưu ý: " + k.warn + "."));
+      more.appendChild(card);
+    });
+    $("r-note").textContent = r.relaxed ? "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý." : "";
+    show("result");
+    $("r-title").focus();
+  }
+
+  $("start").addEventListener("click", function () { ans = {}; history = []; show("quiz"); renderQuestion(); });
+  $("back").addEventListener("click", back);
+  $("again").addEventListener("click", function () { ans = {}; history = []; show("intro"); $("intro-title").focus(); });
+  document.addEventListener("keydown", function (e) {
+    if (!$("quiz").classList.contains("on")) return;
+    var k = e.key.toLowerCase();
+    var btns = $("opts").querySelectorAll(".opt");
+    var i = "abcde".indexOf(k);
+    if (i >= 0 && i < btns.length && !e.metaKey && !e.ctrlKey && !e.altKey) btns[i].click();
+  });
+})();
+</script>
+</body>
+</html>

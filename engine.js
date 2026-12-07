@@ -1,0 +1,159 @@
+// Engine của quiz: chọn câu hỏi tiếp theo theo các câu đã trả lời, rồi chấm điểm sách.
+// Dùng được cả trong trình duyệt (gắn vào window.ReadingQuiz) lẫn Node (module.exports) để test.
+(function (root) {
+  var Q, BOOKS;
+  function init(questions, books) { Q = questions; BOOKS = books; }
+
+  var BRANCH_QS = {};
+  ["A", "B", "C", "D", "E"].forEach(function (b) {
+    BRANCH_QS[b] = [];
+    for (var i = 1; i <= 10; i++) BRANCH_QS[b].push(b + i);
+  });
+  var ENDING = ["q16", "q17", "q18", "q19", "q20"];
+
+  // Nhánh mà người chơi đã chọn (hoặc null nếu chưa tới bước chọn nhánh).
+  function branchOf(ans) {
+    if (ans.q4 === "a") return "A";
+    if (ans.q4 === "c") return "E";
+    if (ans.q4 === "b" && ans.q5b) return { a: "B", b: "C", c: "D" }[ans.q5b];
+    if (ans.q4 === "d" && ans.q5c) return { a: "B", b: "C", c: "D", d: "A", e: "E" }[ans.q5c];
+    return null;
+  }
+
+  // Danh sách câu hỏi của người chơi, tính từ các câu đã trả lời. Luôn đủ 20 câu khi đi hết.
+  function path(ans) {
+    var p = ["q1", "q2", "q3", "q4"];
+    if (!ans.q4) return p;
+    var br;
+    if (ans.q4 === "a") { p.push("q5a"); br = "A"; }
+    else if (ans.q4 === "c") { p.push("q5e"); br = "E"; }
+    else if (ans.q4 === "b") { p.push("q5b"); if (!ans.q5b) return p; br = branchOf(ans); }
+    else {
+      p.push("q5c"); if (!ans.q5c) return p; br = branchOf(ans);
+      // Vào nhánh A hoặc E từ câu 5c: hỏi lĩnh vực (5a hoặc 5e) rồi 9 câu đầu của nhánh.
+      if (br === "A" || br === "E") {
+        p.push(br === "A" ? "q5a" : "q5e");
+        return p.concat(BRANCH_QS[br].slice(0, 9), ENDING);
+      }
+    }
+    return p.concat(BRANCH_QS[br], ENDING);
+  }
+
+  function nextQuestion(ans) {
+    var p = path(ans);
+    for (var i = 0; i < p.length; i++) if (!ans[p[i]]) return p[i];
+    return null;
+  }
+
+  // Có phải đáp án "không quan trọng" không.
+  function isNeutral(qid, key) {
+    var o = Q[qid].options.filter(function (x) { return x.key === key; })[0];
+    return !!(o && o.neutral);
+  }
+  function optText(qid, key) {
+    var o = Q[qid].options.filter(function (x) { return x.key === key; })[0];
+    return o ? o.text : "";
+  }
+
+  // Những cuốn bị loại hẳn vì câu 17, 19, 20.
+  function excluded(book, ans) {
+    var h = book.h || 0;
+    if (ans.q17 === "a" && h >= 2) return true;
+    if (ans.q17 === "b" && h >= 3) return true;
+    if (ans.q19 === "a" && book.vi === false) return true;
+    if (ans.q20 === "a" && book.rom) return true;
+    if (ans.q20 === "b" && book.pages > 450) return true;
+    if (ans.q20 === "c" && book.old) return true;
+    return false;
+  }
+
+  // Điểm của một cuốn. reasons: các lý do để hiện "Vì sao hợp với bạn".
+  // onlyCommon: chỉ chấm theo các câu chung (dùng cho gợi ý ở nhánh khác).
+  function score(book, ans, onlyCommon) {
+    var s = 0, reasons = [];
+    function hit(qid, pts) { s += pts; reasons.push({ q: qid, pts: pts }); }
+
+    // Câu 1: mục đích đọc.
+    if (ans.q1 && book.p && book.p.indexOf(ans.q1) >= 0) hit("q1", 2);
+    // Câu 2: thời gian đọc so với độ dài sách.
+    if (ans.q2 === "a") { if (book.pages <= 250) hit("q2", 1); else if (book.pages > 450) s -= 1.5; }
+    if (ans.q2 === "b") { if (book.pages <= 400) s += 0.5; else if (book.pages > 700) s -= 1; }
+    if (ans.q2 === "d" && book.pages >= 500) hit("q2", 0.5);
+    // Câu 3: độ khó.
+    if (ans.q3 === "a") { if (book.d === 1) hit("q3", 1.5); else if (book.d === 3) s -= 2; }
+    if (ans.q3 === "b") { if (book.d === 2) hit("q3", 1); else if (book.d === 3) s -= 0.5; }
+    if (ans.q3 === "c") { if (book.d === 3) hit("q3", 1.5); else if (book.d === 1) s -= 0.5; }
+    // Câu 16: cảm giác mang theo.
+    if (ans.q16 && book.f && book.f.indexOf(ans.q16) >= 0) hit("q16", 2);
+    // Câu 19: đọc được tiếng Anh thì không sao; chủ yếu tiếng Việt thì hơi ưu tiên sách có bản dịch.
+    if (ans.q19 === "b" && book.vi === false) s -= 1;
+    if (onlyCommon) return { score: s, reasons: reasons };
+
+    // Câu 5a / 5e: lĩnh vực.
+    if (book.br === "A" && ans.q5a && book.sub === ans.q5a) hit("q5a", 3);
+    if (book.br === "E" && ans.q5e && book.sub === ans.q5e) hit("q5e", 3);
+
+    // 10 câu của nhánh.
+    var tags = (book.t || "").split("|");
+    for (var i = 0; i < 10; i++) {
+      var qid = book.br + (i + 1), a = ans[qid];
+      if (!a || isNeutral(qid, a)) continue;
+      var tag = tags[i] || "";
+      if (Q[qid].avoid) { if (tag.indexOf(a) >= 0) s -= 2; continue; }
+      if (!tag) { s += 0.6; continue; }
+      if (tag.indexOf(a) >= 0) hit(qid, 2);
+    }
+    return { score: s, reasons: reasons };
+  }
+
+  function rank(list, ans, onlyCommon) {
+    return list.map(function (b) { var r = score(b, ans, onlyCommon); return { book: b, score: r.score, reasons: r.reasons }; })
+      .sort(function (x, y) { return y.score - x.score || (x.book.d - y.book.d) || x.book.title.localeCompare(y.book.title, "vi"); });
+  }
+
+  // Kết quả: một gợi ý chính + hai gợi ý thêm.
+  // Câu 18 quyết định gợi ý thêm: "giống" lấy cùng nhánh, "khác hẳn" lấy hai nhánh khác,
+  // "hơi khác" và "để quiz quyết định" lấy một cùng nhánh, một nhánh khác.
+  function recommend(ans) {
+    var br = branchOf(ans);
+    var pool = BOOKS.filter(function (b) { return !excluded(b, ans); });
+    var relaxed = false;
+    var same = rank(pool.filter(function (b) { return b.br === br; }), ans);
+    if (!same.length) { // Bộ lọc loại hết sách của nhánh: nới câu 20 rồi chấm lại.
+      relaxed = true;
+      var ans2 = Object.assign({}, ans, { q20: "d" });
+      pool = BOOKS.filter(function (b) { return !excluded(b, ans2); });
+      same = rank(pool.filter(function (b) { return b.br === br; }), ans);
+    }
+    var main = same[0] || null;
+    var others = rank(pool.filter(function (b) { return b.br !== br; }), ans, true);
+    // Mỗi nhánh khác chỉ lấy một cuốn, để hai gợi ý thêm không cùng một loại.
+    var seenBr = {}, otherPicks = [];
+    others.forEach(function (o) { if (!seenBr[o.book.br]) { seenBr[o.book.br] = 1; otherPicks.push(o); } });
+
+    var extra;
+    if (ans.q18 === "a") extra = same.slice(1, 3);
+    else if (ans.q18 === "c") extra = otherPicks.slice(0, 2);
+    else extra = same.slice(1, 2).concat(otherPicks.slice(0, 1));
+    extra = extra.filter(Boolean);
+    return { branch: br, main: main, extra: extra, relaxed: relaxed };
+  }
+
+  // Lý do để hiện cho người chơi: các câu khớp, ưu tiên câu của nhánh và lĩnh vực.
+  function explain(entry, ans, max) {
+    if (!entry) return [];
+    var seen = {};
+    return entry.reasons
+      .slice()
+      // Cùng điểm thì ưu tiên câu của nhánh: chúng nói rõ hơn vì sao cuốn này hợp.
+      .sort(function (x, y) { return (y.pts + (y.q[0] === "q" ? 0 : 0.1)) - (x.pts + (x.q[0] === "q" ? 0 : 0.1)); })
+      .filter(function (r) { if (seen[r.q]) return false; seen[r.q] = 1; return true; })
+      .slice(0, max || 3)
+      .map(function (r) { return { label: Q[r.q].decides, answer: optText(r.q, ans[r.q]) }; });
+  }
+
+  var api = { init: init, path: path, nextQuestion: nextQuestion, branchOf: branchOf, recommend: recommend,
+    explain: explain, excluded: excluded, score: score, BRANCH_QS: BRANCH_QS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.ReadingQuiz = api;
+})(this);
