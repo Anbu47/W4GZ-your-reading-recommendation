@@ -31,7 +31,7 @@ var QUESTIONS = {
     { key: "b", text: "Một cuộc đời: hồi ký, nhật ký, tiểu sử" },
     { key: "c", text: "Lịch sử và xã hội: chiến tranh, biến cố, một thời đại" },
     { key: "d", text: "Khám phá: thám hiểm, khoa học, những người đi trước" },
-    { key: "e", text: "Hiểu thế giới: khoa học, lịch sử, xã hội được giải thích dễ hiểu" } ] },
+    { key: "e", text: "Thế giới vận hành ra sao: sách giải thích dễ hiểu" } ] },
   q5b: { text: "Bạn muốn câu chuyện diễn ra thế nào?", decides: "Kiểu truyện", options: [
     { key: "a", text: "Về đời người: gia đình, tình yêu, lớn lên, kể cả ở những thời đã qua" },
     { key: "b", text: "Gay cấn: phá án, giật gân, kinh dị" },
