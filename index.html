@@ -9,8 +9,8 @@
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/typo/typo.css">
-<link rel="stylesheet" href="assets/banner/banner.css">
+<link rel="stylesheet" href="assets/typo/typo.css?v=2">
+<link rel="stylesheet" href="assets/banner/banner.css?v=2">
 <style>
   /* Màu và chữ theo W4GZ Brand Guideline v3.2 (stone): nền stone-100, mặt giấy stone-50, chữ navy-600,
      chữ phụ stone-600, đường kẻ stone-300, viền focus hematite. Màu phẳng, không gradient, không bóng.
@@ -35,10 +35,14 @@
   body{font-size:17px}
   /* Nhãn mono không quá một dòng (guideline trang 14): không xuống dòng, chữ dài thì cắt bằng dấu ba chấm. */
   .label{font:400 12px/1.2 var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .logo{display:block;width:96px;aspect-ratio:3000/598;background:var(--ink);-webkit-mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat;mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat}
+  .logo{display:block;height:26px;aspect-ratio:3000/598;background:var(--ink);-webkit-mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat;mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat}
   header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
   header a{color:inherit;text-decoration:none}
   .brand-link{display:inline-flex;align-items:center;color:var(--ink)}
+  /* Logo + "App" cùng cỡ với trang chủ app.w4gz.com: cao 26px, 21px trên điện thoại nhỏ. */
+  .brand-link .w4gz-app{--h:26px}
+  @media (max-width:420px){.logo{height:21px}.brand-link .w4gz-app{--h:21px}}
+  @media (max-width:340px){.brand-link .w4gz-app::before{display:none}}
   .done-count{margin:14px 0 0;font:400 12px/1.4 var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
   .done-count:empty{display:none}
   .screen{display:none}
@@ -135,7 +139,7 @@
 <body class="intro-on">
 <div class="wrap">
   <header>
-    <a class="brand-link" href="https://app.w4gz.com/" target="_top" aria-label="W4GZ App — Trang chủ trò chơi"><span class="logo" role="img" aria-label="W4GZ"></span><span class="w4gz-app" style="--h:19px">App</span></a>
+    <a class="brand-link" href="https://app.w4gz.com/" target="_top" aria-label="W4GZ App — Trang chủ trò chơi"><span class="logo" role="img" aria-label="W4GZ"></span><span class="w4gz-app">App</span></a>
     <div class="head-r">
       <span class="label" data-t="Trắc nghiệm đọc">Trắc nghiệm đọc</span>
       <button class="langbtn" id="langBtn" type="button" aria-label="Ngôn ngữ / Language"><span data-l="vi">VI</span><span data-l="en">EN</span></button>
