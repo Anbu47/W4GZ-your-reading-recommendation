@@ -78,7 +78,10 @@
   .sharebtn small{font:400 12px var(--mono);letter-spacing:.12em;opacity:.7}
   .sharebtn:hover{background:var(--soft)}
   .sharebtn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-  .scprev{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 4px;border-radius:10px;background:#F4F1EA}
+  .scprevs{display:flex;gap:10px;justify-content:center;align-items:flex-start;max-width:440px;margin:0 auto 4px}
+  .scprev{display:block;height:auto;border-radius:10px;background:#F4F1EA;min-width:0}
+  .scprev.sq{flex:16 1 0}
+  .scprev.st{flex:9 1 0}
   .shmsg{min-height:1.4em;margin:6px 0 0!important;font-size:14px!important}
   .btn.ghost:hover{background:var(--soft)}
   .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}

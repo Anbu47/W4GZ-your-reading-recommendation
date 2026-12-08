@@ -195,24 +195,23 @@ window.ReadingCard = (function () {
     el.innerHTML = '<section class="sharebox"><h2>' + esc(u.h) + '</h2><p>' + esc(u.sub) + '</p>' +
       '<div class="sharebtns"><button class="sharebtn" type="button" data-fmt="1x1"><span class="ic" aria-hidden="true">↓</span>' + esc(u.post) + '<small>1:1</small></button>' +
       '<button class="sharebtn" type="button" data-fmt="9x16"><span class="ic" aria-hidden="true">↓</span>' + esc(u.story) + '<small>9:16</small></button></div>' +
-      '<canvas class="scprev" width="1080" height="1080" role="img" aria-label="' + esc(u.alt) + '"></canvas><p class="shmsg" aria-live="polite"></p></section>';
-    var cv = el.querySelector("canvas"), msg = el.querySelector(".shmsg");
-    draw(cv, "1x1", d);
+      '<div class="scprevs"><canvas class="scprev sq" width="1080" height="1080" role="img" aria-label="' + esc(u.alt) + ' 1:1"></canvas>' +
+      '<canvas class="scprev st" width="1080" height="1920" role="img" aria-label="' + esc(u.alt) + ' 9:16"></canvas></div>' +
+      '<p class="shmsg" aria-live="polite"></p></section>';
+    // Xem trước cả hai cỡ: ảnh bài đăng (vuông) và ảnh story (dọc), cao bằng nhau.
+    var cvs = { "1x1": el.querySelector(".scprev.sq"), "9x16": el.querySelector(".scprev.st") }, msg = el.querySelector(".shmsg");
+    var drawn = { "1x1": draw(cvs["1x1"], "1x1", d), "9x16": draw(cvs["9x16"], "9x16", d) };
     Array.prototype.forEach.call(el.querySelectorAll(".sharebtn"), function (b) {
       b.onclick = function () {
         var fmt = b.dataset.fmt, name = (d.file || "w4gz-cuon-sach-tiep-theo") + "-" + fmt + ".png";
-        draw(cv, fmt, d).then(function () {
-          cv.toBlob(function (blob) {
-            if (!blob) return;
-            var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-            msg.textContent = u.saved + ": " + name;
-            if (d.onSave) d.onSave(fmt);
-            // Bản xem trước luôn là ảnh vuông.
-            if (fmt !== "1x1") draw(cv, "1x1", d);
-          }, "image/png");
-        });
+        drawn[fmt].then(function () { cvs[fmt].toBlob(function (blob) {
+          if (!blob) return;
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          msg.textContent = u.saved + ": " + name;
+          if (d.onSave) d.onSave(fmt);
+        }, "image/png"); });
       };
     });
   }
