@@ -7,6 +7,8 @@ var EN = {
     "intro": "Some books arrive just when you need them. Right now, do you want to cry a little, think things over, or go somewhere far away? Tell W4GZ. We'll find you a book that fits, plus a few to read next.",
     "20 câu · 5 phút · 120 cuốn sách": "20 questions · 5 min · 120 books",
     "Tìm cuốn của mình": "Find my book",
+    "Đây là dự án hợp tác của": "This is a collaboration between",
+    "Bắt đầu": "Start",
     "← Câu trước": "← Previous",
     "Câu": "Question",
     "Cuốn bạn nên đọc tiếp theo": "The book to read next",
