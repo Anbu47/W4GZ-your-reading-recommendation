@@ -4,10 +4,12 @@
 // của nhánh, "Vì sao hợp với tôi", "Đọc tiếp", và chân thẻ Writing4GenZ với motto.
 // Toạ độ tính bằng pixel của thẻ.
 //
-//   ReadingCard.mount(el, { lang, title, author, year, art, reasons: [[nhãn, đáp án], ...],
+//   ReadingCard.mount(el, { lang, title, author, year, art, branch, reasons: [[nhãn, đáp án], ...],
 //                           next: [tên sách, ...], file })
 window.ReadingCard = (function () {
-  var C = { paper: "#F4F1EA", ink: "#14202F", navy: "#2C4463", red: "#B02829", muted: "#736D61" };
+  var C = { paper: "#F4F1EA", ink: "#14202F", navy: "#2C4463", red: "#B02829", muted: "#736D61", sand: "#EAD9C2" };
+  // Màu nền loang sau tranh, theo nhánh (tông màu nước của bộ tranh W4GZ).
+  var TINT = { A: "#CFDDEB", B: "#EAD6C0", C: "#EBCFC6", D: "#D6DFEA", E: "#DCE4CF" };
   var SERIF = "'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif";
   var MONO = "'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace";
   var T = {
@@ -79,6 +81,13 @@ window.ReadingCard = (function () {
     var r = Math.min(w / img.width, h / img.height), dw = img.width * r, dh = img.height * r;
     g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
+  // Mảng màu loang mềm (như vệt màu nước) đặt sau tranh.
+  function wash(g, cx, cy, rx, ry, col) {
+    g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
+    var gr = g.createRadialGradient(0, 0, rx * 0.15, 0, 0, rx);
+    gr.addColorStop(0, col); gr.addColorStop(0.65, col); gr.addColorStop(1, "rgba(244,241,234,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fill(); g.restore();
+  }
   function hline(g, x0, x1, y) { g.fillStyle = C.ink; g.fillRect(x0, y, x1 - x0, 1.2); }
 
   // Khung, logo W4GZ × GWWB ở trên, chân thẻ.
@@ -88,12 +97,13 @@ window.ReadingCard = (function () {
     var lh = tinted(g, logo, pad, 80, 150, C.navy);
     mono(g, "×", pad + 172, 80 + lh / 2 + 9, 26, C.muted, 0);
     if (gwwb) g.drawImage(gwwb, pad + 206, 44, 100, 100);
-    mono(g, t.tag, right, 104, 14, C.navy, 0.3, true);
+    mono(g, t.tag, right, 104, 14, C.red, 0.3, true);
     hline(g, pad, right, 156);
+    // Chân thẻ: dải navy trong khung, chữ màu giấy.
     var fy = H - 97;
-    hline(g, pad, right, fy);
-    mono(g, BRAND, pad, fy + 38, 16, C.ink, 0, false, 500);
-    mono(g, MOTTO, right, fy + 38, 14, C.navy, 0.1, true);
+    g.fillStyle = C.navy; g.fillRect(33, fy, W - 66, H - 33 - fy);
+    mono(g, BRAND, pad, fy + 40, 16, C.paper, 0, false, 500);
+    mono(g, MOTTO, right, fy + 40, 14, C.sand, 0.1, true);
   }
   function heading(g, t, x, y1, y2, size) {
     serif(g, t.title[0], x, y1, size, C.ink);
@@ -104,7 +114,8 @@ window.ReadingCard = (function () {
   function reasons(g, rows, x, y, maxW, gap, fs) {
     rows.forEach(function (r, i) {
       var yy = y + i * gap;
-      mono(g, String(r[0]).toUpperCase(), x, yy, 12, C.muted, 0.12);
+      g.fillStyle = C.red; g.beginPath(); g.arc(x + 4, yy - 4, 4, 0, Math.PI * 2); g.fill();
+      mono(g, String(r[0]).toUpperCase(), x + 16, yy, 12, C.muted, 0.12);
       para(g, r[1], x, yy + fs + 6, fs, C.ink, maxW, fs * 1.1, 1);
     });
   }
@@ -128,28 +139,33 @@ window.ReadingCard = (function () {
         heading(g, t, pad, 246, 330, 78);
         var n = para(g, d.title, pad, 432, 60, C.navy, 500, 64, 3, true);
         mono(g, d.author + (d.year ? " · " + d.year : ""), pad + 1, 432 + (n - 1) * 64 + 52, 16, C.ink, 0.06, false, 500);
+        var tint = TINT[d.branch] || C.sand;
+        wash(g, 806, 400, 250, 210, tint);
+        g.fillStyle = "rgba(234,217,194,.45)"; g.fillRect(33, 651, W - 66, 983 - 651);
         contain(g, art, 600, 186, 408, 420);
         hline(g, pad, right, 650);
-        mono(g, t.why, pad + 1, 692, 14, C.navy, 0.3);
+        mono(g, t.why, pad + 1, 692, 14, C.red, 0.3, false, 500);
         reasons(g, reasonsRows, pad, 738, 470, 78, 30);
         if (nextRows.length) {
-          mono(g, t.next, 600, 692, 14, C.navy, 0.3);
+          mono(g, t.next, 600, 692, 14, C.red, 0.3, false, 500);
           nextList(g, nextRows, 600, 750, right - 600, 76, 30);
         }
       } else {
         heading(g, t, pad, 286, 386, 96);
+        wash(g, 654, 680, 420, 300, TINT[d.branch] || C.sand);
         contain(g, art, 300, 430, 708, 470);
         var n2 = para(g, d.title, pad, 1000, 84, C.navy, right - pad, 88, 2, true);
         var ay = 1000 + (n2 - 1) * 88 + 62;
         mono(g, d.author + (d.year ? " · " + d.year : ""), pad + 1, ay, 20, C.ink, 0.06, false, 500);
         var y1 = ay + 50;
+        g.fillStyle = "rgba(234,217,194,.45)"; g.fillRect(33, y1, W - 66, H - 97 - y1);
         hline(g, pad, right, y1);
-        mono(g, t.why, pad + 1, y1 + 50, 15, C.navy, 0.3);
+        mono(g, t.why, pad + 1, y1 + 50, 15, C.red, 0.3, false, 500);
         reasons(g, reasonsRows, pad, y1 + 100, right - pad, 84, 36);
         if (nextRows.length) {
           var y2 = y1 + 100 + reasonsRows.length * 84 + 20;
           hline(g, pad, right, y2);
-          mono(g, t.next, pad + 1, y2 + 50, 15, C.navy, 0.3);
+          mono(g, t.next, pad + 1, y2 + 50, 15, C.red, 0.3, false, 500);
           // Dàn các dòng "Đọc tiếp" trong khoảng còn lại phía trên chân thẻ.
           var gap = Math.min(96, (H - 97 - 45 - (y2 + 110)) / Math.max(1, nextRows.length - 1));
           nextList(g, nextRows, pad, y2 + 110, right - pad, gap, 38, 1);
