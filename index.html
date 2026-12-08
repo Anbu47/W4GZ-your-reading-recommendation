@@ -472,6 +472,20 @@
     var notes = [];
     if (r.stretchNote) notes.push(en() ? t("stretch") : "Bạn muốn thử thách, nên đây là một cuốn sâu nhưng mỏng, vừa để đọc xong.");
     if (r.relaxed) notes.push(en() ? t("relaxed") : "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý.");
+    var an = r.authorNote;
+    if (an) {
+      var who = an.pref === "a" ? t("tác giả Việt") : t("tác giả nước ngoài");
+      var line = en()
+        ? t("authorNote").replace(/\{who\}/g, who).replace("{other}", an.pref === "a" ? t("tác giả nước ngoài") : t("tác giả Việt")).replace("{total}", an.total) + (an.pref === "a" ? t("authorFew").replace("{total}", an.total) : "")
+        : "Bạn chọn đọc " + who + ", nhưng cuốn này của " + (an.pref === "a" ? "tác giả nước ngoài" : "tác giả Việt") +
+          ". Câu đó chỉ cộng điểm chứ không loại sách, và cuốn này khớp với nhiều câu trả lời khác của bạn hơn" +
+          (an.pref === "a" ? " (loại Kỹ năng và tư tưởng mới có " + an.total + " cuốn của tác giả Việt)" : "") + ".";
+      if (an.alt) {
+        var ak = bk(an.alt);
+        line += " " + (en() ? t("authorAlt").replace("{who}", who) : "Nếu bạn muốn đúng " + who + ", cuốn hợp nhất là") + " “" + ak.title + "” (" + ak.author + ").";
+      } else line += " " + (en() ? t("authorNone").replace("{who}", who) : "Những cuốn của " + who + " đều đã bị loại bởi câu trả lời về nội dung, độ dài hoặc ngôn ngữ.");
+      notes.push(line);
+    }
     $("r-note").textContent = notes.join(" ");
     show("result");
     $("r-title").focus();
