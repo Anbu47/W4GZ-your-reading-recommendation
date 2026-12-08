@@ -10,6 +10,7 @@ var EN = {
     "Đây là dự án hợp tác của": "This is a collaboration between",
     "Bắt đầu": "Start",
     "← Câu trước": "← Previous",
+    "← Quay lại": "← Back",
     "Câu": "Question",
     "Cuốn bạn nên đọc tiếp theo": "The book to read next",
     "Vì sao hợp với bạn": "Why it fits you",
