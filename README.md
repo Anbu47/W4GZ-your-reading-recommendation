@@ -46,3 +46,8 @@ Màu và chữ theo W4GZ Brand Guideline v3.2. Hình trang trí trong `assets/de
 ## Bản trên W4GZ App
 
 Quiz cũng có trong app.w4gz.com, thư mục `reading-quiz/` ([PR #23](https://github.com/hiiamhex/app.w4gz.com/pull/23)). `index.html` ở đây giống bản trong app, chỉ khác đường dẫn tới phông chữ, logo, banner và `typo.js`, và không tải bốn script của app (`config.js`, `share-friend.js`, `vendor/supabase.js`, `w4gz.js`), nên phần ghi lượt chơi, đếm lượt hoàn thành và nút chia sẻ không chạy ở bản riêng này. Khi chạy trong khung của trang chủ app, quiz không thêm bước vào lịch sử trình duyệt (nút Home và nút Back của trình duyệt đóng game); khi mở riêng, nút Back của trình duyệt lùi về câu trước. Khi sửa câu hỏi, sách hoặc thuật toán ở repo này, nhớ chép sang `reading-quiz/` bên app.
+
+## Thẻ kết quả
+
+`sharecard.js` vẽ thẻ kết quả để người chơi tải về và đăng: ảnh bài đăng 1080×1080 và ảnh story 1080×1920, cùng kiểu với thẻ của Your Future Existence. Thẻ có logo W4GZ × Guess what we’re building?, tên sách, tác giả, tranh màu nước của nhánh, ba lý do "Vì sao hợp với tôi" và tối đa ba cuốn "Đọc tiếp". Bấm nút là ảnh được tải về máy (trên W4GZ App có ghi sự kiện `share_card`).
+
