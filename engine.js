@@ -163,11 +163,58 @@
       pool = BOOKS.filter(function (b) { return !excluded(b, ans2); });
       same = rank(pool.filter(function (b) { return b.br === br; }), ans);
     }
-    var main = same[0] || null;
+    // Cuốn 1: hợp nhất trong các cuốn gốc (nổi tiếng, kinh điển). Không còn cuốn gốc nào thì lấy cuốn hợp nhất.
+    var main = same.filter(function (e) { return !e.book.n; })[0] || same[0] || null;
+    // Cuốn 2: hợp nhất trong nhóm sách mới (n: true). Nhánh không còn cuốn mới nào thì tìm ở nhánh khác.
+    var fresh = null;
+    if (main) {
+      fresh = same.filter(function (e) { return e.book.n && e.book !== main.book; })[0] || null;
+      if (!fresh) {
+        fresh = rank(pool.filter(function (b) { return b.n && b !== main.book; }), ans, true)[0] || null;
+        if (fresh) fresh.cross = true;
+      }
+    }
+    var tw = main ? twist(pool, ans, br, main, fresh, same) : null;
     // Muốn thử thách nhưng lâu rồi chưa đọc hết cuốn nào: giải thích vì sao chọn cuốn mỏng.
     var stretchNote = !!(main && ans.q3 === "c" && (ans.q18 === "c" || ans.q18 === "d") && main.book.d >= 2 && main.book.pages <= 300);
-    return { branch: br, main: main, next: main ? readNext(main.book, ans) : [], relaxed: relaxed, stretchNote: stretchNote,
+    var picked = {};
+    [fresh, tw].forEach(function (e) { if (e) picked[e.book.id] = 1; });
+    var next = main ? readNext(main.book, ans).filter(function (e) { return !(e.book && picked[e.book.id]); }) : [];
+    return { branch: br, main: main, fresh: fresh, twist: tw, next: next, relaxed: relaxed, stretchNote: stretchNote,
       authorNote: authorNote(main, same, ans) };
+  }
+
+  // Cuốn 3: phá lệ. Giữ những gì người đọc chịu được và cảm giác họ muốn mang theo (câu 16–20),
+  // nhưng đổi loại sách. Ưu tiên cuốn "bắc cầu": được tuyển tay làm sách đọc tiếp của những cuốn
+  // hợp với họ trong loại họ chọn, hoặc tự trỏ về loại đó. Khó hơn đúng một nấc thì được cộng điểm.
+  function twist(pool, ans, br, main, fresh, same) {
+    var byId = {}, skip = {}, bridge = {};
+    BOOKS.forEach(function (b) { byId[b.id] = b; });
+    skip[main.book.id] = 1;
+    if (fresh) skip[fresh.book.id] = 1;
+    (main.book.more || []).forEach(function (x) { if (x.charAt(0) === "@") skip[x.slice(1)] = 1; });
+    same.slice(0, 12).forEach(function (e) {
+      (e.book.more || []).forEach(function (x) { if (x.charAt(0) === "@") bridge[x.slice(1)] = 1; });
+    });
+    var want = { a: 1, b: 2, c: 3 }[ans.q3] || main.book.d || 2;
+    var lowHabit = ans.q18 === "c" || ans.q18 === "d";
+    var cands = pool.filter(function (b) { return b.br !== br && !skip[b.id]; });
+    var feel = ans.q16 && cands.some(function (b) { return b.f && b.f.indexOf(ans.q16) >= 0; });
+    if (feel) cands = cands.filter(function (b) { return b.f && b.f.indexOf(ans.q16) >= 0; });
+    var best = null;
+    cands.forEach(function (b) {
+      var r = score(b, ans, true), s = r.score;
+      var linked = bridge[b.id] || (b.more || []).some(function (x) { return x.charAt(0) === "@" && byId[x.slice(1)] && byId[x.slice(1)].br === br; });
+      if (bridge[b.id]) s += 2; else if (linked) s += 1.5;
+      var step = b.d - want;
+      if (step > 1) s -= 3;
+      else if (!lowHabit && step === 1) s += 1.5;
+      else if (step < 0) s -= 0.5;
+      if (fresh && b.br === fresh.book.br) s -= 0.5;
+      if (!best || s > best.score || (s === best.score && b.id < best.book.id))
+        best = { book: b, score: s, reasons: r.reasons, from: br, feel: !!feel, harder: step >= 1, bridge: !!linked };
+    });
+    return best;
   }
 
   // Câu E10 (tác giả Việt hay nước ngoài) chỉ cộng điểm, không loại sách. Khi gợi ý chính không khớp câu này,

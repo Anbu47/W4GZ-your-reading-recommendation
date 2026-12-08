@@ -77,7 +77,7 @@ function play() {
   return { ans: ans, n: n };
 }
 
-var mains = {}, runs = 20000, cap = { c: [0, 0], d: [0, 0] };
+var mains = {}, slots = { fresh: {}, twist: {} }, harder = 0, runs = 20000, cap = { c: [0, 0], d: [0, 0] };
 for (var i = 0; i < runs; i++) {
   var g = play(), ans = g.ans;
   var p = RQ.path(ans);
@@ -88,7 +88,16 @@ for (var i = 0; i < runs; i++) {
   mains[r.main.book.id] = (mains[r.main.book.id] || 0) + 1;
   if (cap[ans.q18]) { cap[ans.q18][0]++; if (r.main.book.pages <= 350) cap[ans.q18][1]++; }
   check(r.main.book.br === r.branch, "gợi ý chính sai nhánh");
-  var shown = [r.main].concat(r.next.filter(function (e) { return e.book; }));
+  // Ba cuốn: cuốn 1 là sách gốc, cuốn 2 là sách mới, cuốn 3 khác loại người chơi chọn, không trùng nhau.
+  check(!r.main.book.n || !BOOKS.some(function (b) { return !b.n && b.br === r.branch && !RQ.excluded(b, ans); }), "cuốn 1 là sách mới dù còn sách gốc");
+  check(r.fresh && r.fresh.book.n, "thiếu cuốn 2 hoặc cuốn 2 không phải sách mới");
+  check(r.twist && r.twist.book.br !== r.branch, "thiếu cuốn 3 hoặc cuốn 3 cùng loại");
+  if (r.fresh && r.twist) check(new Set([r.main.book.id, r.fresh.book.id, r.twist.book.id]).size === 3, "ba cuốn trùng nhau");
+  if (r.twist && ans.q16 && r.twist.feel) check(r.twist.book.f.indexOf(ans.q16) >= 0, "cuốn 3 không giữ cảm giác câu 16");
+  if (r.fresh) slots.fresh[r.fresh.book.id] = 1;
+  if (r.twist) { slots.twist[r.twist.book.id] = 1; if (r.twist.harder) harder++; }
+  r.next.forEach(function (e) { if (e.book) check([r.fresh, r.twist].every(function (x) { return !x || x.book.id !== e.book.id; }), "đọc tiếp trùng cuốn 2 hoặc 3"); });
+  var shown = [r.main, r.fresh, r.twist].filter(Boolean).concat(r.next.filter(function (e) { return e.book; }));
   shown.forEach(function (e) {
     var b = e.book;
     if (ans.q17 === "a") check(!(b.h >= 2), "câu 17A nhưng gợi ý " + b.id);
@@ -103,14 +112,17 @@ for (var i = 0; i < runs; i++) {
   });
 }
 
-var never = BOOKS.filter(function (b) { return !mains[b.id]; }).map(function (b) { return b.id; });
+var never = BOOKS.filter(function (b) { return !b.n && !mains[b.id]; }).map(function (b) { return b.id; });
 var byBr = {};
 BOOKS.forEach(function (b) { byBr[b.br] = (byBr[b.br] || 0) + 1; });
 console.log("Sách theo nhánh:", JSON.stringify(byBr), "· tổng", BOOKS.length);
-console.log(runs + " lần chơi ngẫu nhiên, " + Object.keys(mains).length + "/" + BOOKS.length + " cuốn từng là gợi ý chính.");
+console.log(runs + " lần chơi ngẫu nhiên, " + Object.keys(mains).length + "/" + BOOKS.length + " cuốn từng là cuốn 1 (cuốn 1 chỉ lấy " + BOOKS.filter(function (b) { return !b.n; }).length + " sách gốc).");
 var top = Object.keys(mains).sort(function (a, b) { return mains[b] - mains[a]; }).slice(0, 8);
 console.log("Hay được gợi ý nhất:", top.map(function (k) { return k + " " + (mains[k] / runs * 100).toFixed(1) + "%"; }).join(", "));
-if (never.length) console.log("Chưa từng là gợi ý chính:", never.join(", "));
+if (never.length) console.log("Sách gốc chưa từng là cuốn 1:", never.join(", "));
+var nNew = BOOKS.filter(function (b) { return b.n; }).length;
+console.log("Cuốn 2: " + Object.keys(slots.fresh).length + "/" + nNew + " sách mới từng xuất hiện. Cuốn 3: " + Object.keys(slots.twist).length + " cuốn khác nhau, " + (harder / runs * 100).toFixed(0) + "% khó hơn một nấc.");
+check(nNew === 80 && BOOKS.length === 200, "cần 80 sách mới trên 200 cuốn");
 ["c", "d"].forEach(function (k) {
   var pct = cap[k][1] / cap[k][0] * 100;
   console.log("Câu 18 " + k.toUpperCase() + ": " + pct.toFixed(0) + "% gợi ý chính dưới 350 trang");
