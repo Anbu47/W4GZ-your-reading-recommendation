@@ -206,12 +206,13 @@
 <script src="assets/typo/typo.js" defer></script>
 <script src="data/questions.js"></script>
 <script src="data/books.js"></script>
+<script src="data/outside.js"></script>
 <script src="data/en.js"></script>
 <script src="engine.js"></script>
 <script>
 (function () {
   var RQ = window.ReadingQuiz;
-  RQ.init(QUESTIONS, BOOKS);
+  RQ.init(QUESTIONS, BOOKS, OUTSIDE);
   // ans: câu trả lời trên đường đi hiện tại. saved: mọi câu đã từng trả lời, kể cả câu đã lùi qua,
   // để khi quay lại một câu, đáp án cũ vẫn được đánh dấu sẵn.
   var ans = {}, history = [], saved = {};
@@ -243,7 +244,8 @@
   }
   function outside(o) {
     if (!en()) return o;
-    return { outside: true, title: EN.outside[o.title] || o.title, author: EN.authors[o.author] || o.author, warn: EN.warnings[o.warn] || o.warn };
+    return { outside: true, title: EN.outside[o.title] || o.title, author: EN.authors[o.author] || o.author, h: o.h,
+      warn: EN.warnings[o.warn] || o.warn, blurb: EN.outsideBlurbs[o.title] || o.blurb };
   }
   function applyLang() {
     document.documentElement.lang = lang;
@@ -375,7 +377,8 @@
         card.appendChild(el("div", "label", t("Ngoài danh sách của quiz")));
         card.appendChild(el("h3", null, e.title));
         card.appendChild(el("div", "by", e.author));
-        card.appendChild(el("p", "by", e.warn ? t("Lưu ý") + ": " + e.warn + "." : t("Chưa có đánh giá nội dung") + "."));
+        if (e.blurb) card.appendChild(el("p", null, e.blurb));
+        if (e.h >= 2 && e.warn) card.appendChild(el("p", "by", t("Lưu ý") + ": " + e.warn + "."));
       }
       more.appendChild(card);
     });
