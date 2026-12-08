@@ -2,7 +2,6 @@
 // Keys match those files: question ids, book ids, and the Vietnamese genre, warning and year strings.
 var EN = {
   ui: {
-    "Trắc nghiệm đọc": "Reading quiz",
     "W4GZ · Gợi ý sách": "W4GZ · Book finder",
     "Cuốn sách tiếp theo đang đợi bạn": "Your next book is waiting",
     "intro": "Some books arrive just when you need them. Right now, do you want to cry a little, think things over, or go somewhere far away? Tell W4GZ. We'll find you a book that fits, plus a few to read next.",
