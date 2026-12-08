@@ -46,13 +46,14 @@
   .done-count{margin:14px 0 0;font:400 12px/1.4 var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
   .done-count:empty{display:none}
   .collab{text-align:center;padding:72px 0 24px}
-  .collab-logo{display:block;width:200px;margin:0 auto 28px}
-  .collab-logo img{display:block;width:100%;height:auto}
-  .collab-lead{margin:0 0 10px;font:400 18px/1.6 var(--sans);color:var(--muted)}
-  .collab h2{margin:0 auto;max-width:16em;font:italic 400 clamp(30px,6vw,36px)/1.15 var(--sans);color:var(--ink)}
-  .collab h2 .x{font-style:normal;color:var(--muted);margin:0 .1em}
-  .collab h2 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-  .collab h2 a:hover{text-decoration-thickness:2px}
+  .collab-lead{margin:0 0 28px;font:400 18px/1.6 var(--sans);color:var(--muted)}
+  /* Hai logo cạnh nhau: W4GZ × Guess what we're building? */
+  .collab-logos{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,28px);margin:0}
+  .collab-logos a{display:block;line-height:0}
+  .collab-logos .w4gz{width:clamp(120px,32vw,190px)}
+  .collab-logos .gwwb{width:clamp(130px,34vw,190px)}
+  .collab-logos img{display:block;width:100%;height:auto}
+  .collab-logos .x{font:300 clamp(28px,6vw,40px)/1 var(--sans);color:var(--muted)}
   .collab .actions{margin-top:36px}
   .screen{display:none}
   .screen.on{display:block;animation:fade .3s ease}
@@ -174,9 +175,12 @@
   <!-- Trang hợp tác: hiện sau khi bấm "Tìm cuốn của mình", trước câu 1. -->
   <section class="screen" id="collab" aria-labelledby="collab-title">
     <div class="collab">
-      <a class="collab-logo" href="https://www.facebook.com/share/g/1A1aDQRdEN/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="assets/brand/gwwb.webp" alt="Guess what we’re building? — Build narratives worth living" width="480" height="480"></a>
       <p class="collab-lead" data-t="Đây là dự án hợp tác của">Đây là dự án hợp tác của</p>
-      <h2 id="collab-title" tabindex="-1" data-typo="off" lang="en">W4GZ <span class="x" aria-label="và">×</span> <a href="https://www.facebook.com/share/g/1A1aDQRdEN/?mibextid=wwXIfr" target="_blank" rel="noopener">Guess what we’re building?</a></h2>
+      <h2 id="collab-title" class="collab-logos" tabindex="-1">
+        <a class="w4gz" href="https://www.w4gz.com/" target="_blank" rel="noopener"><img src="assets/brand/logo-wordmark.svg" alt="W4GZ" width="3000" height="598"></a>
+        <span class="x" aria-label="và">×</span>
+        <a class="gwwb" href="https://www.facebook.com/share/g/1A1aDQRdEN/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="assets/brand/gwwb.webp" alt="Guess what we’re building?" width="480" height="480"></a>
+      </h2>
       <div class="actions"><button class="btn" id="go" type="button" data-t="Bắt đầu">Bắt đầu</button></div>
     </div>
   </section>
