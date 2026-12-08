@@ -68,6 +68,18 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--card);font:500 16px var(--sans);cursor:pointer}
   .btn:hover{background:var(--ink-strong)}
   .btn.ghost{background:transparent;color:var(--ink)}
+  /* Thẻ kết quả (sharecard.js): khung navy, hai nút tải ảnh, bản xem trước. */
+  .sharebox{margin:28px 0 18px;padding:20px 18px 16px;border-radius:20px;background:var(--ink);color:var(--card);text-align:center}
+  .sharebox h2{margin:0 0 4px;font:italic 400 clamp(24px,5vw,30px)/1.2 var(--sans);color:var(--card)}
+  .sharebox p{margin:0 0 14px;color:var(--card);opacity:.85;font-size:15px}
+  .sharebtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+  .sharebtn{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;padding:14px 10px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:600 16px/1.2 var(--sans);cursor:pointer}
+  .sharebtn .ic{font-size:20px;line-height:1}
+  .sharebtn small{font:400 12px var(--mono);letter-spacing:.12em;opacity:.7}
+  .sharebtn:hover{background:var(--soft)}
+  .sharebtn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .scprev{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 4px;border-radius:10px;background:#F4F1EA}
+  .shmsg{min-height:1.4em;margin:6px 0 0!important;font-size:14px!important}
   .btn.ghost:hover{background:var(--soft)}
   .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 
@@ -221,6 +233,7 @@
       <div class="more-grid" id="r-more"></div>
     </div>
     <p class="note" id="r-note"></p>
+    <div id="sharecard"></div>
     <div id="sharefriend"></div>
     <div class="actions"><button class="btn ghost" id="again" type="button"><img class="deco ic" src="assets/deco/arrows.webp" alt="" aria-hidden="true"><span data-t="Làm lại">Làm lại</span></button></div>
   </section>
@@ -236,6 +249,7 @@
 <script src="data/outside.js"></script>
 <script src="data/en.js"></script>
 <script src="engine.js"></script>
+<script src="sharecard.js"></script>
 <!-- Trên W4GZ App (reading-quiz/), trang tải thêm ../shared/config.js, share-friend.js, vendor/supabase.js
      và w4gz.js để ghi lượt chơi, đếm lượt hoàn thành và hiện nút chia sẻ. Ở bản riêng này không có các file đó;
      mã gọi chúng đều kiểm tra trước (window.W4GZ, window.W4GZShareFriend) nên không làm gì. -->
@@ -413,7 +427,7 @@
       $("r-by").textContent = "";
       $("r-meta").innerHTML = "";
       $("r-blurb").textContent = en() ? t("none") : "Các lựa chọn của bạn loại hết sách trong danh sách. Thử làm lại và nới bớt câu 17 hoặc câu 20 nhé.";
-      $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-note").textContent = "";
+      $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-note").textContent = ""; $("sharecard").innerHTML = "";
       show("result"); $("r-title").focus(); return;
     }
     var b = bk(m.book);
@@ -461,6 +475,17 @@
     $("r-note").textContent = notes.join(" ");
     show("result");
     $("r-title").focus();
+    // Thẻ kết quả để tải về và đăng (sharecard.js), có logo W4GZ × Guess what we're building?.
+    if (window.ReadingCard) {
+      window.ReadingCard.mount($("sharecard"), { lang: lang, title: b.title, author: b.author, year: b.year, art: art(b.br),
+        logo: "assets/brand/logo-wordmark.svg",
+        reasons: RQ.explain(m, ans, 3).map(function (x) {
+          var qq = q(x.q), o = qq.options.filter(function (k) { return k.key === x.key; })[0];
+          return [qq.decides, o ? o.text : x.answer];
+        }),
+        next: r.next.map(function (e) { return e.book ? bk(e.book).title : outside(e).title; }),
+        file: "w4gz-cuon-sach-tiep-theo", onSave: function (fmt) { logEvent("share_card", { fmt: fmt }); } });
+    }
     // "Chia sẻ trò chơi với một người bạn" (shared/share-friend.js): chỉ gửi đường dẫn quiz, không gửi kết quả.
     $("sharefriend").innerHTML = "";
     if (window.W4GZShareFriend) window.W4GZShareFriend.mount($("sharefriend"), { game: APP, name: lang === "en" ? "Your next book is waiting" : "Cuốn sách tiếp theo đang đợi bạn",
