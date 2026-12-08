@@ -357,7 +357,9 @@
       b.addEventListener("click", function () { choose(qid, o.key, b); });
       box.appendChild(b);
     });
-    $("back").hidden = history.length === 0;
+    // Câu 1 vẫn có nút lùi: "← Quay lại" về trang hợp tác; từ câu 2 là "← Câu trước".
+    $("back").hidden = false;
+    $("back").textContent = t(history.length === 0 ? "← Quay lại" : "← Câu trước");
     $("qtext").focus();
   }
 
@@ -388,7 +390,7 @@
   // (history ở đây là danh sách câu đã trả lời; lịch sử trình duyệt luôn gọi là window.history.)
   function back() {
     var last = history.pop();
-    if (!last) return;
+    if (!last) { show("collab"); $("collab-title").focus(); return; }
     logEvent("back", { from: last, n: history.length });
     tq = Date.now();
     delete ans[last];
