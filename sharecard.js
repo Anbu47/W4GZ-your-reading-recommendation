@@ -2,6 +2,8 @@
 // "Kết quả của tôi" của Your Future Existence trên W4GZ App: nền giấy đá, khung navy mảnh,
 // logo W4GZ × Guess what we're building? ở trên, tiêu đề Cormorant Garamond, tranh màu nước
 // của nhánh, "Vì sao hợp với tôi", "Thêm hai cuốn" (sách mới và cuốn phá lệ), và chân thẻ Writing4GenZ với motto.
+// Hoa văn Đông Sơn như thẻ của Your Future Existence: dải hoa văn (assets/patterns/dong-son-circles.svg) ở lề trên
+// và lề dưới, mặt trống đồng (dong-son-drum.svg) mờ sau tiêu đề. Truyền d.pattern = "" để vẽ thẻ không có hoa văn.
 // Toạ độ tính bằng pixel của thẻ.
 //
 //   ReadingCard.mount(el, { lang, title, author, year, art, branch, reasons: [[nhãn, đáp án], ...],
@@ -25,10 +27,40 @@ window.ReadingCard = (function () {
       var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
     }));
   }
+  // Hoa văn dùng currentColor: đổi sang navy rồi mới biến thành ảnh.
+  var pats = {};
+  function pattern(name) {
+    if (pats[name]) return pats[name];
+    var base = (window.ReadingCard && window.ReadingCard.patternBase) || "assets/patterns/";
+    return (pats[name] = fetch(base + name + ".svg").then(function (r) { return r.ok ? r.text() : null; }).then(function (svg) {
+      if (!svg) return null;
+      svg = svg.replace(/currentColor/g, C.navy);
+      if (!/^<svg[^>]*\sfill=/.test(svg.trim())) svg = svg.replace("<svg ", '<svg fill="' + C.navy + '" ');
+      return load("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+    }).catch(function () { return null; }));
+  }
+  // Dải hoa văn ở lề ngoài, trên và dưới khung.
+  function frieze(g, img, W, H) {
+    if (!img) return;
+    var h = 20, w = h * img.width / img.height, x0 = 32, x1 = W - 32;
+    [6, H - 26].forEach(function (y) {
+      g.save(); g.beginPath(); g.rect(x0, y, x1 - x0, h); g.clip();
+      for (var x = x0; x < x1; x += w) g.drawImage(img, x, y, w, h);
+      g.restore();
+    });
+  }
+  // Mặt trống đồng mờ, giữ trong vùng clip.
+  function drum(g, img, cx, cy, d, clip) {
+    if (!img) return;
+    g.save(); g.beginPath(); g.rect(clip[0], clip[1], clip[2], clip[3]); g.clip(); g.globalAlpha = 0.11;
+    g.drawImage(img, cx - d / 2, cy - d / 2, d, d); g.restore();
+  }
   function ready(d) {
     var fams = ["500 100px " + SERIF, "italic 500 100px " + SERIF, "400 16px " + MONO, "500 16px " + MONO];
     var fonts = Promise.all(fams.map(function (f) { return document.fonts ? document.fonts.load(f, "Cuốn sách tiếp theo Ữ") : null; })).catch(function () {});
-    return Promise.all([fonts, load(d.logo || LOGO), load(d.gwwb || GWWB), load(d.art)]);
+    var pat = d.pattern === undefined ? "frieze+drum" : d.pattern || "";
+    return Promise.all([fonts, load(d.logo || LOGO), load(d.gwwb || GWWB), load(d.art),
+      pat.indexOf("frieze") >= 0 ? pattern("dong-son-circles") : null, pat.indexOf("drum") >= 0 ? pattern("dong-son-drum") : null]);
   }
 
   // Chữ mono có giãn chữ (em), căn phải nếu cần.
@@ -138,14 +170,16 @@ window.ReadingCard = (function () {
 
   function draw(canvas, fmt, d) {
     return ready(d).then(function (res) {
-      var logo = res[1], gwwb = res[2], art = res[3];
+      var logo = res[1], gwwb = res[2], art = res[3], fz = res[4], dr = res[5];
       var t = T[d.lang] || T.vi, sq = fmt === "1x1", W = 1080, H = sq ? 1080 : 1920, pad = 71, right = 1008;
       canvas.width = W; canvas.height = H;
       var g = canvas.getContext("2d"); g.textBaseline = "alphabetic";
       chrome(g, W, H, pad, right, logo, gwwb, t);
+      frieze(g, fz, W, H);
       var reasonsRows = (d.reasons || []).slice(0, 3), nextRows = (d.next || []).slice(0, 3);
       if (sq) {
-        // Tranh và vệt màu vẽ trước, để chữ luôn nằm trên.
+        // Trống, tranh và vệt màu vẽ trước, để chữ luôn nằm trên.
+        drum(g, dr, 290, 400, 440, [33, 157, 555, 493]);
         artWithWash(g, art, 600, 186, 408, 420, TINT[d.branch] || C.sand);
         heading(g, t, pad, 246, 330, 78);
         var n = para(g, d.title, pad, 432, 60, C.navy, 500, 64, 3, true);
@@ -159,6 +193,7 @@ window.ReadingCard = (function () {
           nextList(g, nextRows, 600, 750, right - 600, 76, 30);
         }
       } else {
+        drum(g, dr, 245, 690, 390, [33, 157, W - 66, 916 - 157]);
         artWithWash(g, art, 300, 430, 708, 470, TINT[d.branch] || C.sand);
         heading(g, t, pad, 286, 386, 96);
         var n2 = para(g, d.title, pad, 1000, 84, C.navy, right - pad, 88, 2, true);
