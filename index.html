@@ -45,6 +45,14 @@
   @media (max-width:340px){.brand-link .w4gz-app::before{display:none}}
   .done-count{margin:14px 0 0;font:400 12px/1.4 var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
   .done-count:empty{display:none}
+  .collab{text-align:center;padding:72px 0 24px}
+  .collab-art{display:block;width:150px;margin:0 auto 28px}
+  .collab-lead{margin:0 0 10px;font:400 18px/1.6 var(--sans);color:var(--muted)}
+  .collab h2{margin:0 auto;max-width:16em;font:italic 400 clamp(30px,6vw,36px)/1.15 var(--sans);color:var(--ink)}
+  .collab h2 .x{font-style:normal;color:var(--muted);margin:0 .1em}
+  .collab h2 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+  .collab h2 a:hover{text-decoration-thickness:2px}
+  .collab .actions{margin-top:36px}
   .screen{display:none}
   .screen.on{display:block;animation:fade .3s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -159,6 +167,16 @@
       <div class="label facts" data-t="20 câu · 5 phút · 120 cuốn sách">20 câu · 5 phút · 120 cuốn sách</div>
       <p class="done-count" id="doneCount" aria-live="polite"></p>
       <div class="actions"><button class="btn" id="start" type="button" data-t="Tìm cuốn của mình">Tìm cuốn của mình</button></div>
+    </div>
+  </section>
+
+  <!-- Trang hợp tác: hiện sau khi bấm "Tìm cuốn của mình", trước câu 1. -->
+  <section class="screen" id="collab" aria-labelledby="collab-title">
+    <div class="collab">
+      <img class="deco collab-art" src="assets/deco/book-open.webp" alt="" aria-hidden="true">
+      <p class="collab-lead" data-t="Đây là dự án hợp tác của">Đây là dự án hợp tác của</p>
+      <h2 id="collab-title" tabindex="-1" data-typo="off" lang="en">W4GZ <span class="x" aria-label="và">×</span> <a href="https://www.facebook.com/share/g/1A1aDQRdEN/?mibextid=wwXIfr" target="_blank" rel="noopener">Guess what we’re building?</a></h2>
+      <div class="actions"><button class="btn" id="go" type="button" data-t="Bắt đầu">Bắt đầu</button></div>
     </div>
   </section>
 
@@ -305,7 +323,7 @@
   function art(br) { return "assets/deco/" + (ART[br] || "book-open") + ".webp"; }
 
   function show(id) {
-    ["intro", "quiz", "result"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
+    ["intro", "collab", "quiz", "result"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
     document.body.classList.toggle("intro-on", id === "intro");
     window.scrollTo(0, 0);
   }
@@ -454,7 +472,12 @@
   applyLang();
   // w4gz.js tải sau (defer): đợi nó rồi mới hiện số lượt hoàn thành.
   if (window.W4GZ) showDone(); else document.addEventListener("DOMContentLoaded", showDone, { once: true });
+  // "Tìm cuốn của mình" mở trang hợp tác; "Bắt đầu" ở đó mới vào câu 1.
   $("start").addEventListener("click", function () {
+    show("collab"); $("collab-title").focus();
+    if (!embedded) try { window.history.pushState({ c: 1 }, ""); } catch (e) {}
+  });
+  $("go").addEventListener("click", function () {
     ans = {}; history = []; saved = {}; logStart(); show("quiz"); renderQuestion();
     if (!embedded) try { window.history.pushState({ q: 0 }, ""); } catch (e) {}
   });
@@ -464,7 +487,12 @@
   // Nút Back của trình duyệt: đang ở câu hỏi hoặc trang kết quả thì lùi một câu thay vì rời trang.
   window.addEventListener("popstate", function () {
     if (embedded) return;
-    if (!history.length) { if (!$("intro").classList.contains("on")) { show("intro"); } return; }
+    if (!history.length) {
+      // Lùi từ câu 1 về trang hợp tác, từ trang hợp tác về trang đầu.
+      if ($("quiz").classList.contains("on")) show("collab");
+      else if (!$("intro").classList.contains("on")) show("intro");
+      return;
+    }
     if ($("result").classList.contains("on")) show("quiz");
     back();
   });
