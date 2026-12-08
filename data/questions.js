@@ -1,4 +1,4 @@
-// Câu hỏi của quiz "Bạn nên đọc gì tiếp theo?" (bản rẽ nhánh 20 câu).
+// Câu hỏi của quiz "Cuốn sách tiếp theo đang đợi bạn" (bản rẽ nhánh 20 câu).
 // Mỗi người chơi trả lời đúng 20 câu: 4 câu mở đầu, 1 câu chọn nhánh (5a, 5b, 5c hoặc 5e),
 // 10 câu của nhánh (A, B, C, D hoặc E), rồi 5 câu kết chung.
 // Đáp án có "neutral: true" là "không quan trọng": không cộng, không trừ điểm cho sách nào.

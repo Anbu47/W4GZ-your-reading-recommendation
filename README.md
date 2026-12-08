@@ -1,4 +1,4 @@
-# Bạn nên đọc gì tiếp theo? — W4GZ
+# Cuốn sách tiếp theo đang đợi bạn — W4GZ
 
 Quiz gợi ý sách của W4GZ. Người chơi trả lời 20 câu về việc lúc này muốn đọc để làm gì và thích chuyện kể ra sao. Kết quả là một cuốn nên đọc tiếp theo, kèm lý do và 2–4 cuốn đọc tiếp được tuyển tay cho chính cuốn đó.
 
@@ -42,3 +42,7 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 Số trang, độ khó, mức nội dung nặng và việc sách đã có bản tiếng Việt hay chưa là đánh giá sơ bộ. Hai cuốn đang đánh dấu có thể chưa có bản tiếng Việt: I Know Why the Caged Bird Sings và Things Fall Apart. Tên tiếng Việt của các cuốn còn lại theo bản dịch phổ biến. Nên kiểm tra với ấn bản đang bán trước khi ra mắt.
 
 Màu và chữ theo W4GZ Brand Guideline v3.2. Hình trang trí trong `assets/deco/` được cắt từ bảng hình màu nước của W4GZ và tách nền: mỗi nhánh có một hình riêng (A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây). Chữ theo thang chữ của guideline: hero Big Shoulders 700 đứng, tiêu đề Hanken Grotesk 400 nghiêng, thân Hanken 400, nhãn IBM Plex Mono 400 in hoa giãn +0.25em và không quá một dòng, motto Cormorant Garamond nghiêng viết thường. Mỗi màn hình dùng tối đa ba bộ chữ, nên motto ẩn ở trang mở đầu (đã có Big Shoulders). Ngắt dòng tiếng Việt dùng `assets/typo/` lấy từ app.w4gz.com (`shared/typo.js`). Phông chữ là bản tự lưu của Google Fonts (SIL Open Font License 1.1).
+
+## Bản trên W4GZ App
+
+Quiz cũng có trong app.w4gz.com, thư mục `reading-quiz/` ([PR #23](https://github.com/hiiamhex/app.w4gz.com/pull/23)). Bản đó dùng phông chữ, banner và `shared/w4gz.js` chung của app (ghi lượt chơi, đếm lượt hoàn thành, nút chia sẻ), và khi chạy trong khung của trang chủ thì không thêm bước vào lịch sử trình duyệt. Khi sửa câu hỏi, sách hoặc thuật toán ở repo này, nhớ chép sang `reading-quiz/` bên app.

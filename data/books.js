@@ -1,4 +1,4 @@
-// Danh sách sách cho quiz "Bạn nên đọc gì tiếp theo?".
+// Danh sách sách cho quiz "Cuốn sách tiếp theo đang đợi bạn".
 //
 // Mỗi cuốn:
 //   id, title, author, year
