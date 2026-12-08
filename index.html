@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuốn sách tiếp theo đang đợi bạn — W4GZ</title>
+<title>Cuốn sách tiếp theo đang đợi bạn · W4GZ App</title>
 <meta name="description" content="Lúc này, bạn muốn khóc một chút, muốn nghĩ ngợi, hay muốn đi thật xa? Kể W4GZ nghe nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù hợp.">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/typo/typo.css">
+<link rel="stylesheet" href="assets/banner/banner.css">
 <style>
   /* Màu và chữ theo W4GZ Brand Guideline v3.2 (stone): nền stone-100, mặt giấy stone-50, chữ navy-600,
      chữ phụ stone-600, đường kẻ stone-300, viền focus hematite. Màu phẳng, không gradient, không bóng.
@@ -37,6 +38,9 @@
   .logo{display:block;width:96px;aspect-ratio:3000/598;background:var(--ink);-webkit-mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat;mask:url(assets/brand/logo-wordmark.svg) center/contain no-repeat}
   header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
   header a{color:inherit;text-decoration:none}
+  .brand-link{display:inline-flex;align-items:center;color:var(--ink)}
+  .done-count{margin:14px 0 0;font:400 12px/1.4 var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+  .done-count:empty{display:none}
   .screen{display:none}
   .screen.on{display:block;animation:fade .3s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -124,18 +128,14 @@
   .langbtn span{padding:7px 10px;border-radius:99px;color:var(--ink)}
   .langbtn span.on{background:var(--ink);color:var(--card)}
   @media (max-width:420px){header .head-r .label{display:none}}
-  footer{margin-top:48px;text-align:center}
-  footer .motto{display:block;font:italic 400 22px/1.12 var(--serif);letter-spacing:.01em;color:var(--ink);text-transform:lowercase}
-  footer a{display:inline-block;margin-top:10px;color:var(--muted);font:400 12px/1.2 var(--mono);letter-spacing:.25em;text-transform:uppercase;text-decoration:none}
-  footer a:hover{color:var(--ink)}
-  /* Trang mở đầu đã có Big Shoulders, Hanken và Plex Mono: ẩn motto Cormorant để giữ tối đa ba bộ chữ. */
-  body.intro-on footer .motto{display:none}
+  footer{margin-top:48px}
+  footer .waves{display:block}
 </style>
 </head>
 <body class="intro-on">
 <div class="wrap">
   <header>
-    <a href="https://www.w4gz.com/" target="_blank" rel="noopener" aria-label="W4GZ"><span class="logo"></span></a>
+    <a class="brand-link" href="https://app.w4gz.com/" target="_top" aria-label="W4GZ App — Trang chủ trò chơi"><span class="logo" role="img" aria-label="W4GZ"></span><span class="w4gz-app" style="--h:19px">App</span></a>
     <div class="head-r">
       <span class="label" data-t="Trắc nghiệm đọc">Trắc nghiệm đọc</span>
       <button class="langbtn" id="langBtn" type="button" aria-label="Ngôn ngữ / Language"><span data-l="vi">VI</span><span data-l="en">EN</span></button>
@@ -155,6 +155,7 @@
       <img class="deco underline" src="assets/deco/line-red.webp" alt="" aria-hidden="true">
       <p data-t="intro">Có những cuốn sách sẽ đến đúng lúc mình&nbsp;cần. Lúc này, bạn muốn khóc một&nbsp;chút, muốn nghĩ&nbsp;ngợi, hay muốn đi thật&nbsp;xa? Kể W4GZ nghe&nbsp;nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù&nbsp;hợp, cùng vài gợi ý để đọc&nbsp;tiếp.</p>
       <div class="label facts" data-t="20 câu · 5 phút · 120 cuốn sách">20 câu · 5 phút · 120 cuốn sách</div>
+      <p class="done-count" id="doneCount" aria-live="polite"></p>
       <div class="actions"><button class="btn" id="start" type="button" data-t="Tìm cuốn của mình">Tìm cuốn của mình</button></div>
     </div>
   </section>
@@ -195,10 +196,11 @@
       <div class="more-grid" id="r-more"></div>
     </div>
     <p class="note" id="r-note"></p>
+    <div id="sharefriend"></div>
     <div class="actions"><button class="btn ghost" id="again" type="button"><img class="deco ic" src="assets/deco/arrows.webp" alt="" aria-hidden="true"><span data-t="Làm lại">Làm lại</span></button></div>
   </section>
 
-  <footer><img class="deco waves" src="assets/deco/waves-thin.webp" alt="" aria-hidden="true"><span class="motto" lang="en">create narratives worth living</span><a href="https://www.w4gz.com/" target="_blank" rel="noopener">W4GZ.com</a></footer>
+  <footer><img class="deco waves" src="assets/deco/waves-thin.webp" alt="" aria-hidden="true"><a class="w4gz-banner" href="https://www.w4gz.com/" target="_blank" rel="noopener" data-w4gz-place="banner"><span><img class="wb-logo" src="assets/brand/logo-wordmark.svg" alt="W4GZ" width="3000" height="598"><span class="wb-motto w4gz-motto" lang="en">Create narratives worth living.</span><span class="wb-cta" lang="vi">Khám phá chương trình đào tạo và cộng đồng của W4GZ</span><span class="wb-cta" lang="en">Explore W4GZ's training programmes and community</span></span><span class="wb-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a></footer>
 </div>
 <div class="hills" aria-hidden="true"></div>
 
@@ -209,6 +211,9 @@
 <script src="data/outside.js"></script>
 <script src="data/en.js"></script>
 <script src="engine.js"></script>
+<!-- Trên W4GZ App (reading-quiz/), trang tải thêm ../shared/config.js, share-friend.js, vendor/supabase.js
+     và w4gz.js để ghi lượt chơi, đếm lượt hoàn thành và hiện nút chia sẻ. Ở bản riêng này không có các file đó;
+     mã gọi chúng đều kiểm tra trước (window.W4GZ, window.W4GZShareFriend) nên không làm gì. -->
 <script>
 (function () {
   var RQ = window.ReadingQuiz;
@@ -218,6 +223,35 @@
   var ans = {}, history = [], saved = {};
   var $ = function (id) { return document.getElementById(id); };
   var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn" };
+  var APP = "reading-quiz";
+  // Trên trang chủ W4GZ App, quiz chạy trong một iframe. Trang chủ dùng lịch sử trình duyệt để
+  // mở và đóng game (nút Home gọi history.back()), nên khi chạy trong iframe quiz không thêm
+  // bước vào lịch sử: nút "Câu trước" lùi trực tiếp, nút Back của trình duyệt đóng game như các game khác.
+  var embedded = true;
+  try { embedded = window.self !== window.top; } catch (e) {}
+
+  /* ---------- Ghi lượt chơi (shared/w4gz.js) ----------
+     Mỗi lần bấm "Tìm cuốn của mình" là một lượt: sự kiện "answer" cho từng câu, "back" khi lùi,
+     và kết quả lúc xong (play.complete). w4gz.js tự hỏi đồng ý trước lần chơi đầu và không ghi gì
+     khi chưa cấu hình backend. w4gz.js tải sau (defer), nên lượt bắt đầu sớm được ghi khi nó sẵn sàng. */
+  var play = null, t0 = 0, tq = 0;
+  function logStart() {
+    play = null; t0 = tq = Date.now();
+    var begin = function () { play = window.W4GZ ? window.W4GZ.play(APP, { lang: lang }) : null; };
+    if (window.W4GZ) begin(); else document.addEventListener("DOMContentLoaded", begin, { once: true });
+  }
+  function logEvent(name, payload) { if (play) play.event(name, payload); }
+  function logResult(r) {
+    if (!play) return;
+    var next = r.next.map(function (e) { return e.book ? e.book.id : "~" + e.title; });
+    play.complete({ v: 1, lang: lang, branch: r.branch, main: r.main ? r.main.book.id : null,
+      score: r.main ? Math.round(r.main.score * 10) / 10 : null, next: next, relaxed: r.relaxed, stretch: r.stretchNote,
+      answers: ans, path: history.slice(), ms: Date.now() - t0 });
+  }
+  function showDone() {
+    $("doneCount").textContent = "";
+    if (window.W4GZ && W4GZ.showCompletions) W4GZ.showCompletions($("doneCount"), APP, lang);
+  }
 
   /* ---------- Ngôn ngữ (VI / EN) ----------
      Tiếng Việt nằm trong questions.js và books.js; data/en.js chỉ dịch. t() dịch chữ giao diện,
@@ -247,12 +281,15 @@
     return { outside: true, title: EN.outside[o.title] || o.title, author: EN.authors[o.author] || o.author, h: o.h,
       warn: EN.warnings[o.warn] || o.warn, blurb: EN.outsideBlurbs[o.title] || o.blurb };
   }
+  var titleVi = "";
   function applyLang() {
     document.documentElement.lang = lang;
     // typo.js dán cả cụm chữ viết hoa (tên riêng) thành một khối; tên sách tiếng Anh viết hoa từng chữ
     // nên sẽ bị dán dính và vỡ giữa từ. Với tiếng Anh, tắt typo.js cho phần nội dung quiz.
     ["quiz", "result"].forEach(function (id) { if (lang === "en") $(id).setAttribute("data-typo", "off"); else $(id).removeAttribute("data-typo"); });
-    document.title = lang === "en" ? "Your Next Book Is Waiting — W4GZ" : "Cuốn sách tiếp theo đang đợi bạn — W4GZ";
+    // Tiêu đề tiếng Việt do scripts/seo.mjs viết vào <title> lúc build; tiếng Anh đặt ở đây.
+    if (!titleVi) titleVi = document.title;
+    document.title = lang === "en" ? "Your Next Book Is Waiting · W4GZ App" : titleVi;
     document.querySelectorAll("[data-t]").forEach(function (n) {
       var k = n.getAttribute("data-t");
       if (!n.hasAttribute("data-vi")) n.setAttribute("data-vi", n.innerHTML);
@@ -305,11 +342,16 @@
     busy = true;
     btn.classList.add("sel");
     setTimeout(function () {
+      var changed = saved[qid] != null && saved[qid] !== key;
       ans[qid] = key;
       saved[qid] = key;
       history.push(qid);
-      // Mỗi câu là một bước trong lịch sử trình duyệt, nên nút Back của trình duyệt/điện thoại lùi về câu trước.
-      try { window.history.pushState({ q: history.length }, ""); } catch (e) {}
+      var now = Date.now();
+      logEvent("answer", { q: qid, a: key, n: history.length, ms: now - tq, changed: changed });
+      tq = now;
+      // Mở riêng (không trong iframe): mỗi câu là một bước trong lịch sử trình duyệt, nên nút Back
+      // của trình duyệt/điện thoại lùi về câu trước.
+      if (!embedded) try { window.history.pushState({ q: history.length }, ""); } catch (e) {}
       busy = false;
       renderQuestion();
     }, 180);
@@ -322,6 +364,8 @@
   function back() {
     var last = history.pop();
     if (!last) return;
+    logEvent("back", { from: last, n: history.length });
+    tq = Date.now();
     delete ans[last];
     var keep = {};
     history.forEach(function (q) { keep[q] = ans[q]; });
@@ -335,6 +379,7 @@
     var r = RQ.recommend(ans);
     var m = r.main;
     $("barfill").style.width = "100%";
+    logResult(r);
     if (!m) {
       $("r-branch").textContent = "";
       $("r-title").textContent = t("Chưa tìm được cuốn phù hợp");
@@ -389,31 +434,43 @@
     $("r-note").textContent = notes.join(" ");
     show("result");
     $("r-title").focus();
+    // "Chia sẻ trò chơi với một người bạn" (shared/share-friend.js): chỉ gửi đường dẫn quiz, không gửi kết quả.
+    $("sharefriend").innerHTML = "";
+    if (window.W4GZShareFriend) window.W4GZShareFriend.mount($("sharefriend"), { game: APP, name: lang === "en" ? "Your next book is waiting" : "Cuốn sách tiếp theo đang đợi bạn",
+      lang: lang, className: "btn ghost", onShare: function (via) { logEvent("share_game", { via: via }); } });
   }
 
   $("langBtn").addEventListener("click", function () {
     lang = lang === "en" ? "vi" : "en";
     try { localStorage.setItem("w4gz-lang", lang); } catch (e) {}
     applyLang();
+    showDone();
+    logEvent("lang", { to: lang });
     if ($("quiz").classList.contains("on")) renderQuestion();
     else if ($("result").classList.contains("on")) renderResult();
   });
   applyLang();
+  // w4gz.js tải sau (defer): đợi nó rồi mới hiện số lượt hoàn thành.
+  if (window.W4GZ) showDone(); else document.addEventListener("DOMContentLoaded", showDone, { once: true });
   $("start").addEventListener("click", function () {
-    ans = {}; history = []; saved = {}; show("quiz"); renderQuestion();
-    try { window.history.pushState({ q: 0 }, ""); } catch (e) {}
+    ans = {}; history = []; saved = {}; logStart(); show("quiz"); renderQuestion();
+    if (!embedded) try { window.history.pushState({ q: 0 }, ""); } catch (e) {}
   });
-  // Nút "Câu trước" đi qua lịch sử trình duyệt, để nó và nút Back của trình duyệt làm cùng một việc.
-  $("back").addEventListener("click", function () { window.history.back(); });
+  // Mở riêng: nút "Câu trước" đi qua lịch sử trình duyệt, để nó và nút Back của trình duyệt làm cùng một việc.
+  // Trong iframe của trang chủ: lùi trực tiếp.
+  $("back").addEventListener("click", function () { if (embedded) back(); else window.history.back(); });
   // Nút Back của trình duyệt: đang ở câu hỏi hoặc trang kết quả thì lùi một câu thay vì rời trang.
   window.addEventListener("popstate", function () {
+    if (embedded) return;
     if (!history.length) { if (!$("intro").classList.contains("on")) { show("intro"); } return; }
     if ($("result").classList.contains("on")) show("quiz");
     back();
   });
-  $("again").addEventListener("click", function () { ans = {}; history = []; saved = {}; show("intro"); $("intro-title").focus(); });
+  $("again").addEventListener("click", function () { ans = {}; history = []; saved = {}; play = null; show("intro"); showDone(); $("intro-title").focus(); });
   document.addEventListener("keydown", function (e) {
     if (!$("quiz").classList.contains("on")) return;
+    // Thẻ đồng ý ghi lượt chơi (shared/w4gz.js) đang mở: phím không được chọn đáp án ở bên dưới.
+    if (document.querySelector(".w4gz-consent")) return;
     var k = e.key.toLowerCase();
     var btns = $("opts").querySelectorAll(".opt");
     var i = "abcde".indexOf(k);
