@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bạn nên đọc gì tiếp theo? — W4GZ</title>
+<title>Cuốn sách tiếp theo đang đợi bạn — W4GZ</title>
 <meta name="description" content="Lúc này, bạn muốn khóc một chút, muốn nghĩ ngợi, hay muốn đi thật xa? Kể W4GZ nghe nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù hợp.">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -252,7 +252,7 @@
     // typo.js dán cả cụm chữ viết hoa (tên riêng) thành một khối; tên sách tiếng Anh viết hoa từng chữ
     // nên sẽ bị dán dính và vỡ giữa từ. Với tiếng Anh, tắt typo.js cho phần nội dung quiz.
     ["quiz", "result"].forEach(function (id) { if (lang === "en") $(id).setAttribute("data-typo", "off"); else $(id).removeAttribute("data-typo"); });
-    document.title = lang === "en" ? "Your next book is waiting — W4GZ" : "Bạn nên đọc gì tiếp theo? — W4GZ";
+    document.title = lang === "en" ? "Your Next Book Is Waiting — W4GZ" : "Cuốn sách tiếp theo đang đợi bạn — W4GZ";
     document.querySelectorAll("[data-t]").forEach(function (n) {
       var k = n.getAttribute("data-t");
       if (!n.hasAttribute("data-vi")) n.setAttribute("data-vi", n.innerHTML);
