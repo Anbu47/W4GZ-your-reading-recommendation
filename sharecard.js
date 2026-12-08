@@ -1,7 +1,7 @@
 // Thẻ kết quả để tải về và đăng (bài đăng 1080×1080, story 1080×1920), cùng kiểu với thẻ
 // "Kết quả của tôi" của Your Future Existence trên W4GZ App: nền giấy đá, khung navy mảnh,
 // logo W4GZ × Guess what we're building? ở trên, tiêu đề Cormorant Garamond, tranh màu nước
-// của nhánh, "Vì sao hợp với tôi", "Đọc tiếp", và chân thẻ Writing4GenZ với motto.
+// của nhánh, "Vì sao hợp với tôi", "Thêm hai cuốn" (sách mới và cuốn phá lệ), và chân thẻ Writing4GenZ với motto.
 // Toạ độ tính bằng pixel của thẻ.
 //
 //   ReadingCard.mount(el, { lang, title, author, year, art, branch, reasons: [[nhãn, đáp án], ...],
@@ -13,8 +13,8 @@ window.ReadingCard = (function () {
   var SERIF = "'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif";
   var MONO = "'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace";
   var T = {
-    vi: { title: ["Cuốn sách", "tiếp theo của", "tôi"], why: "VÌ SAO HỢP VỚI TÔI", next: "ĐỌC TIẾP", tag: "GỢI Ý SÁCH" },
-    en: { title: ["My", "next", "book"], why: "WHY IT FITS ME", next: "READ NEXT", tag: "BOOK QUIZ" }
+    vi: { title: ["Cuốn sách", "tiếp theo của", "tôi"], why: "VÌ SAO HỢP VỚI TÔI", next: "THÊM HAI CUỐN", tag: "GỢI Ý SÁCH" },
+    en: { title: ["My", "next", "book"], why: "WHY IT FITS ME", next: "TWO MORE PICKS", tag: "BOOK QUIZ" }
   };
   var BRAND = "Writing4GenZ", MOTTO = "Create narratives worth living.";
   var LOGO = "assets/brand/logo-wordmark.svg", GWWB = "assets/brand/gwwb.webp";

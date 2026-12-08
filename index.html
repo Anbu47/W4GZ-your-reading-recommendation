@@ -116,6 +116,16 @@
   .more[hidden]{display:none}
   .more-grid{display:grid;gap:12px;margin-top:12px}
   @media (min-width:600px){.more-grid{grid-template-columns:1fr 1fr}}
+  .slot{display:inline-block;font:500 12px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--focus);margin-bottom:10px}
+  .picks{display:grid;gap:14px;margin-top:14px}
+  .picks>*{min-width:0}
+  .pick2 .label{white-space:normal;line-height:1.6}
+  .pick2{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 24px}
+  .pick2 h3{font:italic 400 28px/1.2 var(--sans);margin-top:6px}
+  .pick2 .by{margin-top:4px}
+  .pick2 p{margin:10px 0 0;font-size:17px;line-height:1.6}
+  .pick2 .because{font-size:16px;color:var(--ink);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+  .pick2 .warn{margin-top:12px}
   .mini{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
   .mini h3{font:italic 400 24px/1.25 var(--sans);margin-top:8px}
   .mini p{margin:8px 0 0;font-size:16px;line-height:1.6}
@@ -178,7 +188,7 @@
       <h1 id="intro-title" tabindex="-1" data-t="Cuốn sách tiếp theo đang đợi bạn">Cuốn sách tiếp theo đang đợi bạn</h1>
       <img class="deco underline" src="assets/deco/line-red.webp" alt="" aria-hidden="true">
       <p data-t="intro">Có những cuốn sách sẽ đến đúng lúc mình&nbsp;cần. Lúc này, bạn muốn khóc một&nbsp;chút, muốn nghĩ&nbsp;ngợi, hay muốn đi thật&nbsp;xa? Kể W4GZ nghe&nbsp;nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù&nbsp;hợp, cùng vài gợi ý để đọc&nbsp;tiếp.</p>
-      <div class="label facts" data-t="20 câu · 5 phút · 180 cuốn sách">20 câu · 5 phút · 180 cuốn sách</div>
+      <div class="label facts" data-t="20 câu · 5 phút · 200 cuốn sách">20 câu · 5 phút · 200 cuốn sách</div>
       <p class="done-count" id="doneCount" aria-live="polite"></p>
       <div class="actions"><button class="btn" id="start" type="button" data-t="Tìm cuốn của mình">Tìm cuốn của mình</button></div>
     </div>
@@ -210,8 +220,9 @@
   </section>
 
   <section class="screen" id="result" aria-labelledby="r-title">
-    <div class="label tag" data-t="Cuốn bạn nên đọc tiếp theo">Cuốn bạn nên đọc tiếp theo</div>
+    <div class="label tag" data-t="Ba cuốn bạn nên đọc tiếp theo">Ba cuốn bạn nên đọc tiếp theo</div>
     <article class="pick">
+      <div class="slot" data-t="1 · Kinh điển hợp với bạn">1 · Kinh điển hợp với bạn</div>
       <div class="label" id="r-branch"></div>
       <div class="pick-head">
         <div style="min-width:0">
@@ -228,8 +239,9 @@
         <ul id="r-why"></ul>
       </div>
     </article>
+    <div class="picks" id="r-picks"></div>
     <div class="more" id="r-more-wrap">
-      <div class="sec-title"><img class="deco" src="assets/deco/book-open.webp" alt="" aria-hidden="true"><span class="label" data-t="Đọc tiếp sau cuốn này">Đọc tiếp sau cuốn này</span></div>
+      <div class="sec-title"><img class="deco" src="assets/deco/book-open.webp" alt="" aria-hidden="true"><span class="label" data-t="Đọc tiếp sau cuốn kinh điển">Đọc tiếp sau cuốn kinh điển</span></div>
       <div class="more-grid" id="r-more"></div>
     </div>
     <p class="note" id="r-note"></p>
@@ -284,7 +296,8 @@
     if (!play) return;
     var next = r.next.map(function (e) { return e.book ? e.book.id : "~" + e.title; });
     play.complete({ v: 1, lang: lang, branch: r.branch, main: r.main ? r.main.book.id : null,
-      score: r.main ? Math.round(r.main.score * 10) / 10 : null, next: next, relaxed: r.relaxed, stretch: r.stretchNote,
+      score: r.main ? Math.round(r.main.score * 10) / 10 : null, next: next,
+      fresh: r.fresh ? r.fresh.book.id : null, twist: r.twist ? r.twist.book.id : null, relaxed: r.relaxed, stretch: r.stretchNote,
       answers: ans, path: history.slice(), ms: Date.now() - t0 });
   }
   function showDone() {
@@ -416,6 +429,43 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  function optLabel(qid, key) {
+    var o = q(qid).options.filter(function (k) { return k.key === key; })[0];
+    return o ? o.text : "";
+  }
+  // Cuốn 2 (sách mới) và cuốn 3 (phá lệ), mỗi cuốn một thẻ và một câu nói vì sao.
+  function renderPicks(r) {
+    var box = $("r-picks"); box.innerHTML = "";
+    function card(entry, slot, because) {
+      var k = bk(entry.book), c = el("article", "pick2");
+      c.appendChild(el("div", "slot", slot));
+      c.appendChild(el("div", "label", brName(k.br) + (k.g ? " · " + k.g : "")));
+      c.appendChild(el("h3", null, k.title));
+      c.appendChild(el("div", "by", k.author + " · " + k.year + " · " + t("Khoảng") + " " + k.pages + " " + t("trang") + (k.vi === false ? " · " + t("Có thể chưa có bản tiếng Việt") : "")));
+      c.appendChild(el("p", null, k.blurb));
+      if (k.h >= 2 && k.warn) c.appendChild(el("div", "warn", t("Lưu ý nội dung") + ": " + k.warn + "."));
+      c.appendChild(el("p", "because", because));
+      box.appendChild(c);
+    }
+    if (r.fresh) {
+      var why = RQ.explain(r.fresh, ans, 2).map(function (x) { return q(x.q).decides.toLowerCase(); });
+      var line = en()
+        ? t("freshWhy").replace("{year}", bk(r.fresh.book).year) + (why.length ? " " + t("freshFits").replace("{what}", why.map(function (w) { return t(w); }).join(t(" và "))) : "")
+        : "Ra mắt năm " + r.fresh.book.year + ", mới hơn cuốn trên và có thể bạn chưa nghe tới." + (why.length ? " Cuốn này cũng hợp với bạn ở " + why.join(" và ") + "." : "");
+      card(r.fresh, t("2 · Sách mới, ít người biết hơn"), line);
+    }
+    if (r.twist) {
+      var tw = r.twist, from = brName(tw.from), to = brName(tw.book.br);
+      var feel = tw.feel && ans.q16 ? optLabel("q16", ans.q16) : "";
+      var s2 = en()
+        ? t("twistWhy").replace("{from}", from).replace("{to}", to) + " " + (feel ? t("twistFeel").replace("{feel}", feel) : t("twistKeep"))
+        : "Bạn chọn loại “" + from + "”, còn cuốn này thuộc loại “" + to + "”. " +
+          (feel ? "Khác loại, nhưng vẫn để lại cảm giác “" + feel + "” mà bạn muốn." : "Khác loại, nhưng vẫn hợp với những gì bạn chọn ở phần cuối.");
+      if (tw.harder) s2 += " " + (en() ? t("twistHarder") : "Sách khó hơn mức bạn chọn một chút, đủ để thử sức.");
+      card(tw, t("3 · Thử phá lệ"), s2);
+    }
+  }
+
   function renderResult() {
     var r = RQ.recommend(ans);
     var m = r.main;
@@ -427,7 +477,7 @@
       $("r-by").textContent = "";
       $("r-meta").innerHTML = "";
       $("r-blurb").textContent = en() ? t("none") : "Các lựa chọn của bạn loại hết sách trong danh sách. Thử làm lại và nới bớt câu 17 hoặc câu 20 nhé.";
-      $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-note").textContent = ""; $("sharecard").innerHTML = "";
+      $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-picks").innerHTML = ""; $("r-note").textContent = ""; $("sharecard").innerHTML = "";
       show("result"); $("r-title").focus(); return;
     }
     var b = bk(m.book);
@@ -448,6 +498,7 @@
       var qq = q(x.q), o = qq.options.filter(function (k) { return k.key === x.key; })[0];
       var li = el("li"); li.appendChild(el("span", null, qq.decides)); li.appendChild(el("span", null, o ? o.text : x.answer)); why.appendChild(li);
     });
+    renderPicks(r);
     var more = $("r-more"); more.innerHTML = "";
     r.next.forEach(function (e) {
       var card = el("div", "mini");
@@ -491,7 +542,7 @@
           var qq = q(x.q), o = qq.options.filter(function (k) { return k.key === x.key; })[0];
           return [qq.decides, o ? o.text : x.answer];
         }),
-        next: r.next.map(function (e) { return e.book ? bk(e.book).title : outside(e).title; }),
+        next: [r.fresh, r.twist].filter(Boolean).map(function (e) { return bk(e.book).title; }),
         file: "w4gz-cuon-sach-tiep-theo", onSave: function (fmt) { logEvent("share_card", { fmt: fmt }); } });
     }
     // "Chia sẻ trò chơi với một người bạn" (shared/share-friend.js): chỉ gửi đường dẫn quiz, không gửi kết quả.
