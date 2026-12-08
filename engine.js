@@ -166,7 +166,20 @@
     var main = same[0] || null;
     // Muốn thử thách nhưng lâu rồi chưa đọc hết cuốn nào: giải thích vì sao chọn cuốn mỏng.
     var stretchNote = !!(main && ans.q3 === "c" && (ans.q18 === "c" || ans.q18 === "d") && main.book.d >= 2 && main.book.pages <= 300);
-    return { branch: br, main: main, next: main ? readNext(main.book, ans) : [], relaxed: relaxed, stretchNote: stretchNote };
+    return { branch: br, main: main, next: main ? readNext(main.book, ans) : [], relaxed: relaxed, stretchNote: stretchNote,
+      authorNote: authorNote(main, same, ans) };
+  }
+
+  // Câu E10 (tác giả Việt hay nước ngoài) chỉ cộng điểm, không loại sách. Khi gợi ý chính không khớp câu này,
+  // nói rõ lý do và chỉ cuốn khớp nhất trong số sách đúng ý (nếu còn cuốn nào qua được bộ lọc).
+  function authorNote(main, ranked, ans) {
+    var pref = ans.E10;
+    if (!main || main.book.br !== "E" || (pref !== "a" && pref !== "b")) return null;
+    function fits(b) { return ((b.t || "").split("|")[9] || "").indexOf(pref) >= 0; }
+    if (fits(main.book)) return null;
+    var ok = ranked.filter(function (e) { return fits(e.book); });
+    var all = BOOKS.filter(function (b) { return b.br === "E" && fits(b); }).length;
+    return { pref: pref, total: all, left: ok.length, alt: ok.length ? ok[0].book : null };
   }
 
   // Lý do để hiện cho người chơi: các câu khớp, ưu tiên câu của nhánh và lĩnh vực.
