@@ -193,7 +193,7 @@ window.ReadingCard = (function () {
           nextList(g, nextRows, 600, 750, right - 600, 76, 30);
         }
       } else {
-        drum(g, dr, 245, 690, 390, [33, 157, W - 66, 916 - 157]);
+        drum(g, dr, 260, 400, 420, [33, 157, W - 66, 916 - 157]);
         artWithWash(g, art, 300, 430, 708, 470, TINT[d.branch] || C.sand);
         heading(g, t, pad, 286, 386, 96);
         var n2 = para(g, d.title, pad, 1000, 84, C.navy, right - pad, 88, 2, true);
