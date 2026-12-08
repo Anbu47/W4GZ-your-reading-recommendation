@@ -1,8 +1,8 @@
 // Engine của quiz: chọn câu hỏi tiếp theo theo các câu đã trả lời, rồi chấm điểm sách.
 // Dùng được cả trong trình duyệt (gắn vào window.ReadingQuiz) lẫn Node (module.exports) để test.
 (function (root) {
-  var Q, BOOKS;
-  function init(questions, books) { Q = questions; BOOKS = books; }
+  var Q, BOOKS, OUT = {};
+  function init(questions, books, outside) { Q = questions; BOOKS = books; OUT = outside || {}; }
 
   var BRANCH_QS = {};
   ["A", "B", "C", "D", "E"].forEach(function (b) {
@@ -133,8 +133,8 @@
   }
 
   // Danh sách đọc tiếp của một cuốn (tuyển tay, trường "more").
-  // Cuốn trong danh sách đi qua cùng bộ lọc như gợi ý chính; cuốn ngoài danh sách bị bỏ
-  // nếu có cảnh báo nội dung mà người chơi chọn "Nhẹ nhàng thôi" ở câu 17.
+  // Cuốn trong danh sách đi qua cùng bộ lọc như gợi ý chính. Cuốn ngoài danh sách (data/outside.js)
+  // đi qua bộ lọc câu 17 theo mức nặng h của nó.
   function readNext(book, ans) {
     var byId = {};
     BOOKS.forEach(function (b) { byId[b.id] = b; });
@@ -143,9 +143,11 @@
         var b = byId[x.slice(1)];
         return b && !excluded(b, ans) ? { book: b } : null;
       }
-      var p = x.split("|");
-      if (p[2] && ans.q17 === "a") return null;
-      return { outside: true, title: p[0], author: p[1], warn: p[2] || "" };
+      var p = x.split("|"), o = OUT[p[0]] || {};
+      var h = o.h || 0;
+      if (ans.q17 === "a" && h >= 2) return null;
+      if (ans.q17 === "b" && h >= 3) return null;
+      return { outside: true, title: p[0], author: p[1], h: h, warn: o.warn || "", blurb: o.blurb || "" };
     }).filter(Boolean);
   }
 

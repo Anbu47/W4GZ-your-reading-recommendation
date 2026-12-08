@@ -7,12 +7,12 @@ var fs = require("fs"), path = require("path"), vm = require("vm");
 var root = path.join(__dirname, "..");
 var ctx = {};
 vm.createContext(ctx);
-["data/questions.js", "data/books.js", "data/en.js"].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx); });
+["data/questions.js", "data/books.js", "data/outside.js", "data/en.js"].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx); });
 // `var` ở cấp cao nhất của script không gắn vào context, nên đọc qua runInContext.
 var QUESTIONS = vm.runInContext("QUESTIONS", ctx), BOOKS = vm.runInContext("BOOKS", ctx);
-var EN = vm.runInContext("EN", ctx);
+var EN = vm.runInContext("EN", ctx), OUTSIDE = vm.runInContext("OUTSIDE", ctx);
 var RQ = require(path.join(root, "engine.js"));
-RQ.init(QUESTIONS, BOOKS);
+RQ.init(QUESTIONS, BOOKS, OUTSIDE);
 
 var fails = 0;
 function check(ok, msg) { if (!ok) { fails++; console.log("FAIL: " + msg); } }
@@ -35,7 +35,16 @@ BOOKS.forEach(function (b) {
   check(Array.isArray(b.more) && b.more.length >= 2 && b.more.length <= 4, b.id + " cần 2–4 cuốn đọc tiếp");
   (b.more || []).forEach(function (x) {
     if (x.charAt(0) === "@") check(BOOKS.some(function (k) { return k.id === x.slice(1); }) && x.slice(1) !== b.id, b.id + " đọc tiếp sai: " + x);
-    else check(x.split("|").length >= 2, b.id + " đọc tiếp thiếu tác giả: " + x);
+    else {
+      var p = x.split("|"), o = OUTSIDE[p[0]];
+      check(p.length === 2 && p[1], b.id + " đọc tiếp cần đúng dạng Tên|Tác giả: " + x);
+      check(o, "sách ngoài danh sách chưa có trong data/outside.js: " + p[0]);
+      if (o) {
+        check([0, 1, 2, 3].indexOf(o.h) >= 0, p[0] + " cần mức nặng h từ 0 đến 3");
+        check(o.blurb, p[0] + " thiếu nội dung sơ bộ");
+        check(!(o.h >= 2) || o.warn, p[0] + " có nội dung nặng nhưng thiếu warn");
+      }
+    }
   });
 });
 
@@ -55,7 +64,9 @@ BOOKS.forEach(function (b) {
     if (x.charAt(0) === "@") return;
     var p = x.split("|");
     check(EN.outside[p[0]] || /^[A-Za-z0-9 ,:'*.-]+$/.test(p[0]), "thiếu tên tiếng Anh cho sách ngoài danh sách: " + p[0]);
-    if (p[2]) check(EN.warnings[p[2]], "thiếu cảnh báo tiếng Anh: " + p[2]);
+    var o = OUTSIDE[p[0]] || {};
+    if (o.warn) check(EN.warnings[o.warn], "thiếu cảnh báo tiếng Anh: " + o.warn);
+    check(EN.outsideBlurbs[p[0]], "thiếu nội dung sơ bộ tiếng Anh: " + p[0]);
   });
 });
 
@@ -86,7 +97,8 @@ for (var i = 0; i < runs; i++) {
     if (ans.q20 === "b" && !r.relaxed) check(b.pages <= 450, "câu 20B nhưng gợi ý " + b.id);
   });
   r.next.forEach(function (e) {
-    if (e.outside && ans.q17 === "a") check(!e.warn, "câu 17A nhưng gợi ý sách ngoài danh sách có cảnh báo: " + e.title);
+    if (e.outside && ans.q17 === "a") check(!(e.h >= 2), "câu 17A nhưng gợi ý sách ngoài danh sách " + e.title);
+    if (e.outside && ans.q17 === "b") check(!(e.h >= 3), "câu 17B nhưng gợi ý sách ngoài danh sách " + e.title);
     if (e.book) check(e.book.id !== r.main.book.id, "đọc tiếp trùng gợi ý chính");
   });
 }
