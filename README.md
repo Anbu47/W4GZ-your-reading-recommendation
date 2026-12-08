@@ -25,14 +25,14 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 - Câu 17 (ngưỡng nội dung nặng), câu 19 ("chỉ tiếng Việt") và câu 20 (điều không muốn đọc) loại hẳn những cuốn không hợp. Nếu câu 20 loại hết sách của nhánh, quiz bỏ qua câu 20 và báo cho người chơi.
 - Mỗi câu của nhánh khớp được 2 điểm; câu lĩnh vực khớp được 3 điểm. Câu 1, 2, 3 và 16 cộng hoặc trừ điểm theo mục đích, độ dài, độ khó và cảm xúc. Đáp án "Không quan trọng" không tính điểm. Câu E8 hỏi điều người chơi khó chịu, nên sách mắc lỗi đó bị trừ điểm.
 - Câu 18 (lần gần nhất đọc hết một cuốn sách) đặt giới hạn độ dài và độ khó, còn câu 3 chọn hướng bên trong giới hạn đó. Ai lâu rồi hoặc chưa từng đọc hết cuốn nào được ưu tiên sách mỏng, dễ vào. Nếu họ vẫn chọn "thử thách" ở câu 3, quiz chọn sách khó mà mỏng và giải thích lý do trên trang kết quả.
-- Mỗi cuốn có danh sách đọc tiếp 2–4 cuốn tuyển tay (trường `more`). Cuốn trong danh sách 120 đi qua cùng bộ lọc như gợi ý chính. 90 cuốn ngoài danh sách nằm ở `data/outside.js`, mỗi cuốn có mức nội dung nặng (cùng thang 0–3), lời cảnh báo và nội dung sơ bộ (ghi rõ nếu là phần tiếp hoặc thuộc một bộ). Chúng đi qua bộ lọc câu 17 như sách trong danh sách, và cảnh báo chỉ hiện từ mức 2.
+- Mỗi cuốn có danh sách đọc tiếp 2–4 cuốn tuyển tay (trường `more`). Cuốn trong danh sách chính đi qua cùng bộ lọc như gợi ý chính. 86 cuốn ngoài danh sách nằm ở `data/outside.js`, mỗi cuốn có mức nội dung nặng (cùng thang 0–3), lời cảnh báo và nội dung sơ bộ (ghi rõ nếu là phần tiếp hoặc thuộc một bộ). Chúng đi qua bộ lọc câu 17 như sách trong danh sách, và cảnh báo chỉ hiện từ mức 2.
 - Sách có nội dung nặng luôn hiện lời cảnh báo.
 - Mỗi cuốn có một nhãn thể loại (trường `g`) hiện cạnh tên nhánh, ví dụ "Thế giới không có thật · Phản địa đàng". Câu D1 có năm lựa chọn, trong đó "Cổ tích, thần thoại" dành cho truyện cổ và thần thoại.
 
 ## Tệp
 
 - `data/questions.js`: toàn bộ câu hỏi và đáp án.
-- `data/books.js`: 120 cuốn sách và nhãn của từng cuốn. Đầu tệp giải thích từng trường.
+- `data/books.js`: 180 cuốn sách và nhãn của từng cuốn (120 cuốn gốc và 60 cuốn mới 2016–2025, thêm tháng 12/2026). Đầu tệp giải thích từng trường.
 - `engine.js`: đường đi qua các câu hỏi và cách chấm điểm.
 - `index.html`: trang quiz.
 - `tools/test.js`: chạy `node tools/test.js` để kiểm tra mọi đường đi đủ 20 câu, dữ liệu hợp lệ, bộ lọc hoạt động đúng và cuốn nào cũng có thể được gợi ý.
