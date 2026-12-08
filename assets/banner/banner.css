@@ -1,0 +1,42 @@
+/* The W4GZ banner: the one link from app.w4gz.com to www.w4gz.com (logo, motto, invitation).
+   Used on the games home page and at the foot of the quizzes. A paper card with the Đông Sơn
+   frieze along the top and a drum face set into the right edge (assets/patterns, from the
+   w4gz.com pattern library). shared/w4gz.js adds the UTM tags when it is clicked.
+   The invitation is written twice (lang="vi"/"en"); the page's <html lang> picks one. */
+.w4gz-banner { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px; width: 100%;
+  padding: calc(clamp(22px, 4vw, 32px) + 12px) clamp(20px, 4vw, 32px) clamp(22px, 4vw, 30px);
+  color: #2C4463; text-decoration: none; text-align: left; background: #FAF8F3;
+  border: 1px solid #D8D2C4; border-radius: 22px;
+  box-shadow: 0 1px 0 rgba(44,68,99,.04), 0 10px 28px -18px rgba(44,68,99,.4);
+  transition: border-color .2s ease, box-shadow .2s ease; }
+.w4gz-banner::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; z-index: -1;
+  background: #C9BFAC;
+  -webkit-mask: url(patterns/dong-son-circles.svg) left center / auto 100% round;
+  mask: url(patterns/dong-son-circles.svg) left center / auto 100% round; }
+.w4gz-banner::after { content: ""; position: absolute; z-index: -1; width: 260px; aspect-ratio: 1; right: -84px; top: 50%;
+  margin-top: -118px; background: #2C4463; opacity: .07;
+  -webkit-mask: url(patterns/dong-son-drum.svg) center / contain no-repeat;
+  mask: url(patterns/dong-son-drum.svg) center / contain no-repeat;
+  transition: transform .6s ease, opacity .3s ease; }
+.w4gz-banner .wb-logo { display: block; height: 24px; width: auto; }
+.w4gz-banner .wb-motto { display: block; margin: 14px 0 0; font: italic 500 clamp(24px, 4.4vw, 32px)/1.15 "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif; color: #253957; }
+.w4gz-banner .wb-cta { display: block; margin: 10px 0 0; max-width: 40ch; font: 500 15px/1.45 "Hanken Grotesk", "Hanken Grotesk Fallback", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #736D61; }
+.w4gz-banner .wb-go { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #2C4463; color: #fff; }
+.w4gz-banner .wb-go svg { width: 18px; height: 18px; }
+html[lang="en"] .w4gz-banner [lang="vi"], html:not([lang="en"]) .w4gz-banner .wb-cta[lang="en"] { display: none; }
+.w4gz-banner:focus-visible { outline: 3px solid #B02829; outline-offset: 3px; }
+@media (hover: hover) {
+  .w4gz-banner:hover { border-color: #BDB4A3; box-shadow: 0 1px 0 rgba(44,68,99,.04), 0 16px 32px -18px rgba(44,68,99,.5); }
+  .w4gz-banner:hover::after { transform: rotate(22deg); opacity: .1; }
+  /* the arrow is a pressable key: it lifts on its dark edge, a hairline of hematite below */
+  .w4gz-banner:hover .wb-go { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 0 #14202F, 0 3px 0 0 #B02829, 0 8px 12px -8px rgba(20,32,47,.45); }
+}
+@media (max-width: 420px) {
+  .w4gz-banner::after { width: 200px; right: -90px; margin-top: -100px; }
+  .w4gz-banner .wb-go { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .w4gz-banner::after { transition: none; } }
+
+.w4gz-banner .wb-go { transition: transform .14s ease, box-shadow .14s ease; }
+.w4gz-banner:active .wb-go { transform: translateY(1px); box-shadow: inset 0 1px 3px rgba(0,0,0,.25), 0 1px 0 0 #B02829; transition-duration: .05s; }

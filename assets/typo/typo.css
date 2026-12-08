@@ -4,3 +4,19 @@
 h1, h2, h3, h4, h5, summary, figcaption, button, label, .tagline, .lead, .count, .label, .meta, .k { text-wrap: balance; }
 p, li, dd, dt, blockquote, td, th, div { text-wrap: pretty; }
 body { overflow-wrap: break-word; }
+
+/* W4GZ App lockup: wordmark, a rounded rule, then "App" in Hanken Grotesk 700 (the
+   default face of the W4GZ type system). Marks app.w4gz.com as its own part of W4GZ.
+   --h = the wordmark's rendered height; the rule and the word follow currentColor. */
+.w4gz-app { --h: 24px; display: inline-flex; align-items: center; flex: none; margin-left: calc(var(--h) * .42);
+  font: 700 calc(var(--h) * .81)/1 "Hanken Grotesk", "Hanken Grotesk Fallback", system-ui, sans-serif;
+  letter-spacing: -.005em; font-style: normal; text-transform: none; white-space: nowrap; text-wrap: nowrap; }
+.w4gz-app::before { content: ""; flex: none; width: max(1.5px, calc(var(--h) * .085)); height: calc(var(--h) * .9);
+  margin-right: calc(var(--h) * .42); border-radius: 9px; background: currentColor; }
+
+/* "Share this game with a dear friend" (shared/share-friend.js): the button keeps each game's own
+   button style; only the spacing and the line under it are set here. */
+.w4gz-friend { margin: 18px 0; }
+.w4gz-friend-note { margin: 8px 0 0; font-size: 14px; line-height: 1.5; opacity: .85; overflow-wrap: anywhere; }
+.w4gz-friend-note:empty { display: none; }
+.w4gz-motto{white-space:nowrap;overflow:hidden;text-overflow:clip}
