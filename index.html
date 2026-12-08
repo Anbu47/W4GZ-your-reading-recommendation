@@ -476,18 +476,9 @@
     if (an) {
       var who = an.pref === "a" ? t("tác giả Việt") : t("tác giả nước ngoài");
       var other = an.pref === "a" ? t("tác giả nước ngoài") : t("tác giả Việt");
-      var line = en()
-        ? t("authorNote").replace("{who}", who).replace("{other}", other) + (an.pref === "a" ? t("authorFew").replace("{total}", an.total) : "")
-        : "Bạn muốn đọc " + who + ", nhưng lần này quiz chọn một cuốn của " + other + " vì nó hợp với nhiều câu trả lời khác của bạn hơn." +
-          (an.pref === "a" ? " Sách kỹ năng của tác giả Việt trong danh sách còn ít, mới có " + an.total + " cuốn." : "");
-      if (an.alt) {
-        var ak = bk(an.alt);
-        line += " " + (en()
-          ? t("authorAlt").replace("{who}", who) + " “" + ak.title + "” by " + ak.author + "."
-          : "Nếu vẫn muốn đọc " + who + ", bạn thử “" + ak.title + "” của " + ak.author + " nhé.");
-      } else line += " " + (en() ? t("authorNone").replace("{who}", who)
-          : "Lần này chưa có cuốn nào của " + who + " hợp với những gì bạn chọn về nội dung, độ dài hoặc ngôn ngữ.");
-      notes.push(line);
+      notes.push(en()
+        ? t("authorNote").replace("{who}", who).replace("{other}", other)
+        : "Bạn muốn đọc " + who + ", nhưng lần này quiz chọn một cuốn của " + other + " vì nó hợp với nhiều câu trả lời khác của bạn hơn.");
     }
     $("r-note").textContent = notes.join(" ");
     show("result");
