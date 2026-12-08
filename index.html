@@ -477,7 +477,7 @@
     $("r-title").focus();
     // Thẻ kết quả để tải về và đăng (sharecard.js), có logo W4GZ × Guess what we're building?.
     if (window.ReadingCard) {
-      window.ReadingCard.mount($("sharecard"), { lang: lang, title: b.title, author: b.author, year: b.year, art: art(b.br), branch: b.br,
+      window.ReadingCard.mount($("sharecard"), { lang: lang, title: b.title, author: b.author, year: b.year, art: art(b.br).replace("assets/deco/", "assets/deco/hd/"), branch: b.br,
         logo: "assets/brand/logo-wordmark.svg",
         reasons: RQ.explain(m, ans, 3).map(function (x) {
           var qq = q(x.q), o = qq.options.filter(function (k) { return k.key === x.key; })[0];

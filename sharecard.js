@@ -75,8 +75,8 @@ window.ReadingCard = (function () {
     og.globalCompositeOperation = "source-in"; og.fillStyle = col; og.fillRect(0, 0, w, h);
     g.drawImage(o, x, top); return h;
   }
-  // Vẽ ảnh vừa trong khung, giữ tỉ lệ (như object-fit: contain), căn giữa. Tranh màu nước chỉ rộng
-  // khoảng 200px, nên không phóng quá MAX_UP lần để ảnh không bị mờ.
+  // Vẽ ảnh vừa trong khung, giữ tỉ lệ (như object-fit: contain), căn giữa. Thẻ dùng bản phóng 3 lần
+  // có làm nét (assets/deco/hd/); không phóng thêm quá MAX_UP lần để ảnh không bị mờ.
   var MAX_UP = 1.6;
   function fit(img, x, y, w, h) {
     var r = Math.min(w / img.width, h / img.height, MAX_UP), dw = img.width * r, dh = img.height * r;
@@ -86,7 +86,7 @@ window.ReadingCard = (function () {
   function artWithWash(g, img, x, y, w, h, col) {
     if (!img) { wash(g, x + w / 2, y + h / 2, w / 2, h / 2, col); return; }
     var f = fit(img, x, y, w, h);
-    wash(g, f.x + f.w / 2, f.y + f.h / 2, Math.max(f.w, f.h) * 0.78, f.h * 0.72, col);
+    wash(g, f.x + f.w / 2, f.y + f.h / 2, Math.min(Math.max(f.w, f.h) * 0.72, w * 0.55), Math.min(f.h * 0.66, h * 0.55), col);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
     g.drawImage(img, f.x, f.y, f.w, f.h);
   }
@@ -145,12 +145,12 @@ window.ReadingCard = (function () {
       chrome(g, W, H, pad, right, logo, gwwb, t);
       var reasonsRows = (d.reasons || []).slice(0, 3), nextRows = (d.next || []).slice(0, 3);
       if (sq) {
+        // Tranh và vệt màu vẽ trước, để chữ luôn nằm trên.
+        artWithWash(g, art, 600, 186, 408, 420, TINT[d.branch] || C.sand);
         heading(g, t, pad, 246, 330, 78);
         var n = para(g, d.title, pad, 432, 60, C.navy, 500, 64, 3, true);
         mono(g, d.author + (d.year ? " · " + d.year : ""), pad + 1, 432 + (n - 1) * 64 + 52, 16, C.ink, 0.06, false, 500);
-        var tint = TINT[d.branch] || C.sand;
         g.fillStyle = "rgba(234,217,194,.45)"; g.fillRect(33, 651, W - 66, 983 - 651);
-        artWithWash(g, art, 600, 186, 408, 420, tint);
         hline(g, pad, right, 650);
         mono(g, t.why, pad + 1, 692, 14, C.red, 0.3, false, 500);
         reasons(g, reasonsRows, pad, 738, 470, 78, 30);
@@ -159,8 +159,8 @@ window.ReadingCard = (function () {
           nextList(g, nextRows, 600, 750, right - 600, 76, 30);
         }
       } else {
-        heading(g, t, pad, 286, 386, 96);
         artWithWash(g, art, 300, 430, 708, 470, TINT[d.branch] || C.sand);
+        heading(g, t, pad, 286, 386, 96);
         var n2 = para(g, d.title, pad, 1000, 84, C.navy, right - pad, 88, 2, true);
         var ay = 1000 + (n2 - 1) * 88 + 62;
         mono(g, d.author + (d.year ? " · " + d.year : ""), pad + 1, ay, 20, C.ink, 0.06, false, 500);
