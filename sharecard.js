@@ -151,14 +151,26 @@ window.ReadingCard = (function () {
     var w = serif(g, t.title[1] + " ", x, y2, size, C.ink);
     serif(g, t.title[2], x + w, y2, size, C.navy, true);
   }
-  // "Vì sao hợp với tôi": nhãn mono nhỏ rồi đáp án serif.
+  // "Vì sao hợp với tôi": nhãn mono nhỏ rồi đáp án serif. Đáp án dài thì thu chữ nhỏ lại (tới 85%);
+  // vẫn không vừa một dòng thì xuống dòng (tối đa 2), các mục sau dời xuống. Trả về chiều cao đã dùng.
   function reasons(g, rows, x, y, maxW, gap, fs) {
-    rows.forEach(function (r, i) {
-      var yy = y + i * gap;
+    var yy = y;
+    rows.forEach(function (r) {
       g.fillStyle = C.red; g.beginPath(); g.arc(x + 4, yy - 4, 4, 0, Math.PI * 2); g.fill();
       mono(g, String(r[0]).toUpperCase(), x + 16, yy, 12, C.muted, 0.12);
-      para(g, r[1], x, yy + fs + 6, fs, C.ink, maxW, fs * 1.1, 1);
+      var size = fs;
+      setSerif(g, size);
+      while (g.measureText(String(r[1])).width > maxW && size > fs * 0.85) { size -= 1; setSerif(g, size); }
+      var lines = para(g, r[1], x, yy + fs + 6, size, C.ink, maxW, size * 1.1, 2);
+      yy += gap + (lines - 1) * size * 1.1;
     });
+    return yy - y;
+  }
+  // Ô vuông chỉ cao khoảng 245px cho 3 mục: càng nhiều mục phải xuống dòng thì chữ càng nhỏ. Trả về [gap, cỡ chữ].
+  function rowsFit(g, rows, maxW) {
+    setSerif(g, 30 * 0.85);
+    var wraps = rows.filter(function (r) { return g.measureText(String(r[1])).width > maxW; }).length;
+    return wraps >= 2 ? [64, 24] : wraps ? [74, 30] : [78, 30];
   }
   function nextList(g, rows, x, y, maxW, gap, fs, lines) {
     rows.forEach(function (s, i) {
@@ -187,7 +199,8 @@ window.ReadingCard = (function () {
         g.fillStyle = "rgba(234,217,194,.45)"; g.fillRect(33, 651, W - 66, 983 - 651);
         hline(g, pad, right, 650);
         mono(g, t.why, pad + 1, 692, 14, C.red, 0.3, false, 500);
-        reasons(g, reasonsRows, pad, 738, 470, 78, 30);
+        var rf = rowsFit(g, reasonsRows, 470);
+        reasons(g, reasonsRows, pad, 738, 470, rf[0], rf[1]);
         if (nextRows.length) {
           mono(g, t.next, 600, 692, 14, C.red, 0.3, false, 500);
           nextList(g, nextRows, 600, 750, right - 600, 76, 30);
@@ -203,9 +216,9 @@ window.ReadingCard = (function () {
         g.fillStyle = "rgba(234,217,194,.45)"; g.fillRect(33, y1, W - 66, H - 97 - y1);
         hline(g, pad, right, y1);
         mono(g, t.why, pad + 1, y1 + 50, 15, C.red, 0.3, false, 500);
-        reasons(g, reasonsRows, pad, y1 + 100, right - pad, 84, 36);
+        var usedH = reasons(g, reasonsRows, pad, y1 + 100, right - pad, 84, 36);
         if (nextRows.length) {
-          var y2 = y1 + 100 + reasonsRows.length * 84 + 20;
+          var y2 = y1 + 100 + usedH + 20;
           hline(g, pad, right, y2);
           mono(g, t.next, pad + 1, y2 + 50, 15, C.red, 0.3, false, 500);
           // Dàn các dòng "Đọc tiếp" trong khoảng còn lại phía trên chân thẻ.
