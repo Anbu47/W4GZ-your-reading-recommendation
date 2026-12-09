@@ -524,10 +524,10 @@ var BOOKS = [
   { id: "piranesi", n: true, title: "Piranesi", why: "Giải Women's Prize 2021", g: "Kỳ ảo", author: "Susanna Clarke", year: "2020", br: "D", pages: 250, d: 2, h: 1, vi: false, p: "d", f: "b",
     t: "d|d|a|d|a||a|c|d|d", blurb: "Piranesi sống trong một ngôi nhà vô tận có biển trong các hành lang, và dần nhận ra mình là ai.",
     more: ["@kafka-bo-bien", "@alice", "@the-seven-deaths"] },
-  { id: "coffee-gets-cold", n: true, title: "Before the Coffee Gets Cold", why: "Có (NXB Trẻ)", g: "Kỳ ảo đời thường", author: "Toshikazu Kawaguchi", year: "2015", br: "D", pages: 220, d: 1, h: 1, vi: false, p: "a", f: "a",
+  { id: "coffee-gets-cold", n: true, title: "Khi tách cà phê còn chưa nguội", why: "Hơn 1 triệu bản ở Nhật; đã thành phim (2018)", g: "Kỳ ảo đời thường", author: "Toshikazu Kawaguchi", year: "2015", br: "D", pages: 220, d: 1, h: 1, p: "a", f: "a",
     t: "d|b|d|b|a||d|a|c|c", blurb: "Trong một quán cà phê nhỏ ở Tokyo, khách có thể quay về quá khứ, nhưng phải trở lại trước khi ly cà phê nguội.",
     more: ["@thu-vien-nua-dem", "@ikigai", "@hoang-tu-be"] },
-  { id: "addie-larue", n: true, title: "The Invisible Life of Addie LaRue", why: "Hơn 1 triệu bản ở Nhật; đã thành phim (2018)", g: "Kỳ ảo", author: "V.E. Schwab", year: "2020", br: "D", pages: 450, d: 2, h: 1, vi: false, rom: true, p: "a", f: "b",
+  { id: "addie-larue", n: true, title: "The Invisible Life of Addie LaRue", why: "37 tuần liền trong danh sách bán chạy New York Times", g: "Kỳ ảo", author: "V.E. Schwab", year: "2020", br: "D", pages: 450, d: 2, h: 1, vi: false, rom: true, p: "a", f: "b",
     t: "d|b|a|d|c||a|c|c|c", blurb: "Năm 1714, Addie đổi linh hồn lấy sự bất tử nhưng bị mọi người lãng quên, cho tới khi gặp một người nhớ được cô.",
     more: ["@ministry-of-time", "@thu-vien-nua-dem", "@evelyn-hugo"] },
   // --- Sách mới, đợt 2 (2015–2024) ---
