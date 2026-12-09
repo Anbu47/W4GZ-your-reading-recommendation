@@ -119,6 +119,8 @@
   .more[hidden]{display:none}
   .more-grid{display:grid;gap:12px;margin-top:12px}
   @media (min-width:600px){.more-grid{grid-template-columns:1fr 1fr}}
+  .accolade{display:flex;gap:8px;align-items:baseline;margin-top:8px;font:500 13px/1.5 var(--mono);color:var(--focus)}
+  .accolade::before{content:"✦";flex:none}
   .slot{display:inline-block;font:500 12px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--focus);margin-bottom:10px}
   .picks{display:grid;gap:14px;margin-top:14px}
   .picks>*{min-width:0}
@@ -231,6 +233,7 @@
         <div style="min-width:0">
           <h2 id="r-title" tabindex="-1"></h2>
           <div class="by" id="r-by"></div>
+          <div class="accolade" id="r-acc" hidden></div>
         </div>
         <img class="deco r-art" id="r-art" src="assets/deco/book-open.webp" alt="" aria-hidden="true">
       </div>
@@ -329,7 +332,7 @@
     if (!en()) return b;
     var e = EN.books[b.id] || [];
     return Object.assign({}, b, { title: e[0] || b.title, blurb: e[1] || b.blurb, g: EN.genres[b.g] || b.g,
-      warn: EN.warnings[b.warn] || b.warn, year: EN.years[b.year] || b.year, author: EN.authors[b.author] || b.author });
+      warn: EN.warnings[b.warn] || b.warn, why: (EN.why || {})[b.id] || b.why, year: EN.years[b.year] || b.year, author: EN.authors[b.author] || b.author });
   }
   function outside(o) {
     if (!en()) return o;
@@ -444,7 +447,9 @@
       c.appendChild(el("div", "slot", slot));
       c.appendChild(el("div", "label", brName(k.br) + (k.g ? " · " + k.g : "")));
       c.appendChild(el("h3", null, k.title));
+      var acc = k.why ? el("div", "accolade", k.why) : null;
       c.appendChild(el("div", "by", k.author + " · " + k.year + " · " + t("Khoảng") + " " + k.pages + " " + t("trang") + (k.vi === false ? " · " + t("Có thể chưa có bản tiếng Việt") : "")));
+      if (acc) c.appendChild(acc);
       c.appendChild(el("p", null, k.blurb));
       if (k.h >= 2 && k.warn) c.appendChild(el("div", "warn", t("Lưu ý nội dung") + ": " + k.warn + "."));
       c.appendChild(el("p", "because", because));
@@ -477,7 +482,7 @@
     if (!m) {
       $("r-branch").textContent = "";
       $("r-title").textContent = t("Chưa tìm được cuốn phù hợp");
-      $("r-by").textContent = "";
+      $("r-by").textContent = ""; $("r-acc").hidden = true;
       $("r-meta").innerHTML = "";
       $("r-blurb").textContent = en() ? t("none") : "Các lựa chọn của bạn loại hết sách trong danh sách. Thử làm lại và nới bớt câu 17 hoặc câu 20 nhé.";
       $("r-warn").hidden = true; $("r-why").innerHTML = ""; $("r-more").innerHTML = ""; $("r-picks").innerHTML = ""; $("r-note").textContent = ""; $("sharecard").innerHTML = "";
@@ -488,6 +493,7 @@
     $("r-art").src = art(b.br);
     $("r-title").textContent = b.title;
     $("r-by").textContent = b.author + " · " + b.year;
+    $("r-acc").textContent = b.why || ""; $("r-acc").hidden = !b.why;
     var meta = $("r-meta"); meta.innerHTML = "";
     if (b.g) meta.appendChild(el("span", "pill", b.g));
     meta.appendChild(el("span", "pill", t("Khoảng") + " " + b.pages + " " + t("trang")));
