@@ -15,6 +15,8 @@ Mỗi người chơi trả lời đúng 20 câu:
 | Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
 | Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, lần gần nhất đọc hết một cuốn, ngôn ngữ, điều không muốn đọc |
 
+Người chọn "Làm mình nghĩ, nhìn đời khác đi" ở câu 1 hoặc "Thử thách, đọc chậm mới thấm" ở câu 3 đi thêm **nhánh tượng đài**: 3 câu L1–L3 ngay trước phần kết, tổng 23 câu. L1 hỏi câu hỏi họ mang theo (8 lựa chọn: đầu óc, xã hội, tiền và quyền lực, khoa học, ý nghĩa sống, nghệ thuật/ngôn ngữ/đô thị, thiên nhiên, phương Đông và Việt Nam), L2 hỏi độ khó (4 nấc), L3 hỏi cách sách dẫn dắt (câu chuyện, lập luận ngắn, hệ thống lớn).
+
 Năm nhánh: A người thật, thế giới thật (câu 5a có năm lựa chọn, trong đó "Thế giới vận hành ra sao" dành cho sách giải thích), B những kiếp người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
 
 Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với năm lựa chọn. Nếu họ vào nhánh A hoặc E qua câu này, quiz hỏi thêm câu lĩnh vực (5a hoặc 5e) rồi 9 câu đầu của nhánh, để tổng vẫn là 20.
@@ -31,17 +33,28 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 - Sách có nội dung nặng luôn hiện lời cảnh báo.
 - Mỗi cuốn có một nhãn thể loại (trường `g`) hiện cạnh tên nhánh, ví dụ "Thế giới không có thật · Phản địa đàng". Câu D1 có năm lựa chọn, trong đó "Cổ tích, thần thoại" dành cho truyện cổ và thần thoại.
 
+### Nhánh tượng đài
+
+- Cuốn 1 là cuốn hợp nhất trong 100 sách tượng đài (`data/landmarks.js`): khớp câu L1 được 5 điểm, đúng nấc độ khó L2 được 3 điểm, đúng cách dẫn dắt L3 được 2 điểm, cùng loại sách đã chọn ở câu 4/5 được 1,5 điểm; câu 2, 18, 19 và E10 cộng trừ như nhánh thường.
+- Cuốn 2 là tượng đài mới (từ năm 2000) cùng câu hỏi L1; không có thì một tượng đài khác cùng câu hỏi; vẫn không có thì tượng đài mới hợp nhất.
+- Cuốn 3 "cùng câu hỏi, khác hình thức" lấy từ `data/twists.js`: tiểu thuyết, truyện tranh, kịch, tập truyện hoặc du ký đã đoạt giải, bàn đúng câu hỏi ở L1. Không cuốn nào cùng câu hỏi qua được bộ lọc thì lấy cuốn gần nhất ở câu hỏi khác và nói rõ.
+- Câu 17, 19, 20 lọc sách tượng đài như sách thường. Bộ lọc loại hết thì nới câu 20; vẫn hết thì quiz trả kết quả của nhánh thường.
+
 ## Tệp
 
 - `data/questions.js`: toàn bộ câu hỏi và đáp án.
 - `data/books.js`: 200 cuốn sách và nhãn của từng cuốn (120 cuốn gốc và 80 cuốn mới 2015–2025, thêm tháng 12/2026, đánh dấu `n: true`). Đầu tệp giải thích từng trường.
+- `data/landmarks.js`: 100 sách tượng đài, theo bảng "100 sách tượng đài" của W4GZ. Mỗi cuốn có nhóm A–E, độ khó 1–4, khóa câu L1 và L3, giải thưởng và tiếng Anh đi kèm.
+- `data/twists.js`: 23 sách "cùng câu hỏi, khác hình thức" cho ô thứ ba của nhánh tượng đài, không trùng 300 cuốn.
 - `engine.js`: đường đi qua các câu hỏi và cách chấm điểm.
 - `index.html`: trang quiz.
-- `tools/test.js`: chạy `node tools/test.js` để kiểm tra mọi đường đi đủ 20 câu, dữ liệu hợp lệ, bộ lọc hoạt động đúng và cuốn nào cũng có thể được gợi ý.
+- `tools/test.js`: chạy `node tools/test.js` để kiểm tra mọi đường đi đủ 20 câu (23 câu với nhánh tượng đài), dữ liệu hợp lệ, bộ lọc hoạt động đúng và cuốn nào cũng có thể được gợi ý.
 
 ## Cần duyệt lại
 
 Số trang, độ khó, mức nội dung nặng và việc sách đã có bản tiếng Việt hay chưa là đánh giá sơ bộ. Hai cuốn đang đánh dấu có thể chưa có bản tiếng Việt: I Know Why the Caged Bird Sings và Things Fall Apart. Tên tiếng Việt của các cuốn còn lại theo bản dịch phổ biến. Nên kiểm tra với ấn bản đang bán trước khi ra mắt.
+
+Với 100 sách tượng đài, cuốn được coi là có bản tiếng Việt khi bảng gốc ghi tên tiếng Việt (hoặc là sách của tác giả Việt); những cuốn chỉ có tên gốc kèm tên dịch trong ngoặc tạm coi là chưa có. Số trang của nhóm này là ước lượng.
 
 Màu và chữ theo W4GZ Brand Guideline v3.2. Hình trang trí trong `assets/deco/` được cắt từ bảng hình màu nước của W4GZ và tách nền: mỗi nhánh có một hình riêng (A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây). Chữ theo thang chữ của guideline: hero Big Shoulders 700 đứng, tiêu đề Hanken Grotesk 400 nghiêng, thân Hanken 400, nhãn IBM Plex Mono 400 in hoa giãn +0.25em và không quá một dòng, motto Cormorant Garamond nghiêng viết thường. Đầu trang là logo "W4GZ | App" dẫn về app.w4gz.com; chân trang là banner W4GZ (`assets/banner/`, chép từ `shared/banner.css` của app). Ngắt dòng tiếng Việt dùng `assets/typo/` lấy từ app.w4gz.com (`shared/typo.js`). Phông chữ là bản tự lưu của Google Fonts (SIL Open Font License 1.1).
 

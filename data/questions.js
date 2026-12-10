@@ -1,6 +1,7 @@
 // Câu hỏi của quiz "Cuốn sách tiếp theo đang đợi bạn" (bản rẽ nhánh 20 câu).
-// Mỗi người chơi trả lời đúng 20 câu: 4 câu mở đầu, 1 câu chọn nhánh (5a, 5b, 5c hoặc 5e),
-// 10 câu của nhánh (A, B, C, D hoặc E), rồi 5 câu kết chung.
+// Mỗi người chơi trả lời 20 câu: 4 câu mở đầu, 1 câu chọn nhánh (5a, 5b, 5c hoặc 5e),
+// 10 câu của nhánh (A, B, C, D hoặc E), rồi 5 câu kết chung. Người chọn đọc sâu (câu 1 B hoặc câu 3 C)
+// trả lời thêm 3 câu tượng đài L1–L3 trước 5 câu kết, tổng 23 câu.
 // Đáp án có "neutral: true" là "không quan trọng": không cộng, không trừ điểm cho sách nào.
 // "decides" là điều câu hỏi giúp quyết định; trang kết quả dùng nó để giải thích vì sao hợp.
 
@@ -309,6 +310,28 @@ var QUESTIONS = {
     { key: "b", text: "Tác giả nước ngoài" },
     { key: "c", text: "Không quan trọng", neutral: true } ] },
 
+  // ---------- Nhánh tượng đài (chỉ hỏi khi câu 1 là "Làm mình nghĩ" hoặc câu 3 là "Thử thách") ----------
+  // Ba câu này chọn trong 100 sách tượng đài (data/landmarks.js), hỏi ngay trước 5 câu kết.
+  L1: { text: "Câu hỏi nào cứ lởn vởn trong đầu bạn?", decides: "Câu hỏi bạn mang theo", options: [
+    { key: "a", text: "Mình là ai, ý thức từ đâu ra" },
+    { key: "b", text: "Xã hội vận hành ra sao" },
+    { key: "c", text: "Tiền bạc, quyền lực, nhà nước" },
+    { key: "d", text: "Khoa học được làm ra thế nào" },
+    { key: "e", text: "Sống thế nào cho có ý nghĩa" },
+    { key: "f", text: "Nghệ thuật, ngôn ngữ, đô thị" },
+    { key: "g", text: "Thiên nhiên và Trái Đất" },
+    { key: "h", text: "Tư tưởng phương Đông và Việt Nam" } ] },
+  L2: { text: "Bạn muốn leo tới đâu?", decides: "Độ khó", options: [
+    { key: "a", text: "Đồi thấp: dễ vào, viết cho người thường" },
+    { key: "b", text: "Núi vừa: cần tập trung một chút" },
+    { key: "c", text: "Đỉnh cao: phải đọc chậm, đọc lại" },
+    { key: "d", text: "Đỉnh khó nhất: dành cho người lì" } ] },
+  L3: { text: "Bạn muốn được dẫn vào bằng gì?", decides: "Cách sách dẫn dắt", options: [
+    { key: "a", text: "Một câu chuyện có thật" },
+    { key: "b", text: "Một lập luận ngắn, sắc" },
+    { key: "c", text: "Một hệ thống lớn giải thích cả thế giới" },
+    { key: "d", text: "Sao cũng được", neutral: true } ] },
+
   // ---------- Phần kết ----------
   q16: { text: "Gấp sách lại, bạn muốn mang theo cảm giác gì?", decides: "Tông cảm xúc", options: [
     { key: "a", text: "Ấm áp, hy vọng" },
@@ -344,5 +367,7 @@ var BRANCH_NAMES = {
   B: "Những kiếp người",
   C: "Gay cấn",
   D: "Thế giới không có thật",
-  E: "Kỹ năng và tư tưởng"
+  E: "Kỹ năng và tư tưởng",
+  L: "Tượng đài",
+  T: "Ngoài danh sách 300 cuốn"
 };
