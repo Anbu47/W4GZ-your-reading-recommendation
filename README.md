@@ -44,7 +44,7 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 
 - `data/questions.js`: toàn bộ câu hỏi và đáp án.
 - `data/books.js`: 200 cuốn sách và nhãn của từng cuốn (120 cuốn gốc và 80 cuốn mới 2015–2025, thêm tháng 12/2026, đánh dấu `n: true`). Đầu tệp giải thích từng trường.
-- `data/landmarks.js`: 100 sách tượng đài, theo bảng "100 sách tượng đài" của W4GZ. Mỗi cuốn có nhóm A–E, độ khó 1–4, khóa câu L1 và L3, giải thưởng và tiếng Anh đi kèm.
+- `data/landmarks.js`: 100 sách tượng đài, theo bảng "100 sách tượng đài" của W4GZ. Mỗi cuốn thuộc nhóm A (sách kể và giải thích thế giới thật) hoặc E (triết học, lý thuyết, tư tưởng), có độ khó 1–4, khóa câu L1 và L3, giải thưởng và tiếng Anh đi kèm.
 - `data/twists.js`: 23 sách "cùng câu hỏi, khác hình thức" cho ô thứ ba của nhánh tượng đài, không trùng 300 cuốn.
 - `engine.js`: đường đi qua các câu hỏi và cách chấm điểm.
 - `index.html`: trang quiz.
