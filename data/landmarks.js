@@ -1,5 +1,5 @@
 // 100 sách tượng đài: triết học và những ngành ít người đọc, đều đã đoạt giải lớn.
-// Tách riêng khỏi 200 cuốn của quiz. Người chọn đọc sâu (câu 1 "Làm mình nghĩ" hoặc câu 3 "Thử thách")
+// Tách riêng khỏi 200 cuốn của quiz. Người chọn đọc sâu (câu 1 "Làm mình nghĩ" và câu 3 "Thử thách")
 // trả lời 2 câu L1, L3 ngay sau câu 5, rồi nhận cuốn chính và cuốn mới từ danh sách này.
 //   grp    nhóm A (người thật, thế giới thật) hoặc E (kỹ năng và tư tưởng); cộng điểm nếu trùng loại sách người đọc chọn
 //   d      độ khó 1 dễ, 2 vừa, 3 khó, 4 rất khó (người chọn "Thử thách" ở câu 3 được ưu tiên 3 và 4)
