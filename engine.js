@@ -2,14 +2,14 @@
 // Dùng được cả trong trình duyệt (gắn vào window.ReadingQuiz) lẫn Node (module.exports) để test.
 (function (root) {
   var Q, BOOKS, OUT = {}, LM = [], TW = [];
-  // landmarks: 100 sách tượng đài (data/landmarks.js); twists: ô "Phá lệ" của nhánh đó (data/twists.js).
+  // landmarks: 100 sách chuyên môn (data/landmarks.js); twists: ô "Phá lệ" của nhánh đó (data/twists.js).
   function init(questions, books, outside, landmarks, twists) {
     Q = questions; BOOKS = books; OUT = outside || {}; LM = landmarks || []; TW = twists || [];
     LM.forEach(function (b) { b.br = "L"; });
     TW.forEach(function (b) { b.br = "T"; });
   }
-  var LM_QS = ["L1", "L3"];
-  // Người chọn đọc sâu (câu 1 "Làm mình nghĩ" và câu 3 "Thử thách") đi thêm nhánh tượng đài.
+  var LM_QS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"];
+  // Người chọn đọc sâu (câu 1 "Làm mình nghĩ" và câu 3 "Thử thách") đi nhánh Sách chuyên môn.
   function landmarkMode(ans) { return LM.length > 0 && ans.q1 === "b" && ans.q3 === "c"; }
 
   var BRANCH_QS = {};
@@ -29,8 +29,8 @@
   }
 
   // Danh sách câu hỏi của người chơi, tính từ các câu đã trả lời. Đủ 20 câu khi đi hết.
-  // Người vào nhánh tượng đài: 5 câu đầu (câu 1–4 và một câu 5), rồi 2 câu tượng đài L1, L3,
-  // rồi 5 câu kết, tổng 12 câu; 10 câu của nhánh thường được bỏ qua.
+  // Người vào nhánh Sách chuyên môn: 5 câu đầu (câu 1–4 và một câu 5), rồi 10 câu L1–L10 thay cho
+  // 10 câu của nhánh thường, rồi 5 câu kết: vẫn đủ 20 câu.
   function path(ans) {
     if (!landmarkMode(ans)) return mainPath(ans);
     var p = ["q1", "q2", "q3", "q4"];
@@ -41,7 +41,7 @@
     return p.concat(LM_QS, ENDING);
   }
   // Tổng số câu sẽ hỏi, biết được từ câu 3.
-  function total(ans) { return landmarkMode(ans) ? 12 : 20; }
+  function total() { return 20; }
   function mainPath(ans) {
     var p = ["q1", "q2", "q3", "q4"];
     if (!ans.q4) return p;
@@ -239,18 +239,42 @@
     return best;
   }
 
-  // ---------- Nhánh tượng đài ----------
-  // Điểm của một cuốn tượng đài: câu L1 (câu hỏi mang theo) nặng nhất, rồi độ khó (câu 3 đã chọn "Thử thách"), L3 (cách dẫn dắt),
-  // loại sách đã chọn ở câu 4/5 (nhóm A–E của cuốn) và thời gian đọc (câu 2, 18).
+  // ---------- Nhánh Sách chuyên môn ----------
+  // Lĩnh vực của người đọc (câu L2) ứng với những lĩnh vực sách nào.
+  var WORK = {
+    a: ["Lý thuyết chính trị", "Nhân học", "Chính trị, nhân học", "Xã hội học", "Lịch sử tư tưởng", "Lịch sử", "Lịch sử văn hóa Việt Nam",
+      "Triết học", "Tôn giáo học", "Đạo đức học", "Triết học tâm trí", "Triết học chính trị", "Nghiên cứu văn hóa", "Lịch sử tư tưởng Việt Nam",
+      "Triết học Việt Nam", "Triết học Nhật Bản", "Ngôn ngữ học", "Ký hiệu học", "Lý luận văn học", "Văn học", "Triết học khoa học", "Tâm lý học"],
+    b: ["Kinh tế học", "Lịch sử kinh tế", "Triết học pháp luật", "Triết học chính trị", "Lý thuyết chính trị"],
+    c: ["Thần kinh học", "Tâm lý học", "Sinh học hành vi", "Sinh học", "Sinh thái học", "Lịch sử khoa học", "Triết học khoa học",
+      "Khoa học thiết kế", "Lịch sử môi trường"],
+    d: ["Lịch sử nghệ thuật", "Nghệ thuật", "Kiến trúc", "Nghiên cứu đô thị", "Lịch sử đô thị", "Văn học", "Lý luận văn học",
+      "Sinh thái, văn học", "Ký hiệu học", "Ngôn ngữ học"]
+  };
+  // Câu L5–L10 so đáp án với nhãn của cuốn sách (data/landmarks.js).
+  var TAGQ = { L5: "time", L6: "voice", L7: "stance", L8: "impact", L9: "take", L10: "scale" };
+
+  // Điểm của một cuốn sách chuyên môn: câu L1 (câu hỏi mang theo) nặng nhất, rồi độ khó (câu 3 đã chọn "Thử thách"),
+  // L2–L3 (gần hay khác ngành của người đọc), L4 (cách dẫn dắt), L5–L10 (nhãn của cuốn),
+  // loại sách đã chọn ở câu 4/5 (nhóm A hoặc E) và thời gian đọc (câu 2, 18).
   function scoreLandmark(b, ans) {
     var s = 0, reasons = [];
     function hit(qid, pts) { s += pts; reasons.push({ q: qid, pts: pts }); }
-    if (ans.L1 && b.topic === ans.L1) hit("L1", 5);
+    function on(qid) { return ans[qid] && !isNeutral(qid, ans[qid]); }
+    if (ans.L1 && b.topic === ans.L1) hit("L1", 8);
     // Câu 3 "Thử thách": ưu tiên sách khó và rất khó, sách dễ bị trừ điểm.
-    if (ans.q3 === "c") { if (b.d >= 3) hit("q3", b.d === 3 ? 2 : 1.5); else if (b.d === 1) s -= 1; }
-    if (ans.L3 && !isNeutral("L3", ans.L3)) { if (b.form === ans.L3) hit("L3", 2); }
+    if (ans.q3 === "c") { if (b.d >= 3) hit("q3", b.d === 3 ? 1.5 : 1); else if (b.d === 1) s -= 1; }
+    if (on("L2") && on("L3")) {
+      var near = WORK[ans.L2].indexOf(b.g) >= 0;
+      if (ans.L3 === "a") { if (near) hit("L3", 2); }
+      else if (near) s -= 1.5; else hit("L3", 1);
+    }
+    if (on("L4") && b.form === ans.L4) hit("L4", 2);
+    Object.keys(TAGQ).forEach(function (qid) {
+      if (on(qid) && String(b[TAGQ[qid]] || "").indexOf(ans[qid]) >= 0) hit(qid, qid === "L6" && ans.L6 !== "w" ? 2.5 : 1.2);
+    });
     var br = branchOf(ans);
-    if (br && b.grp === br) s += 1.5;
+    if (br && b.grp === br) s += 1;
     if (ans.q2 === "a") { if (b.pages <= 250) s += 0.5; else if (b.pages > 450) s -= 1.5; }
     if (ans.q2 === "b" && b.pages > 700) s -= 1;
     if (ans.q18 === "b" && b.pages > 500) s -= 1;
@@ -265,9 +289,9 @@
   }
   function yearOf(b) { var m = String(b.year).match(/\d{4}/); return m ? parseInt(m[0], 10) : 0; }
 
-  // Kết quả của nhánh tượng đài: cuốn chính và cuốn mới (từ năm 2000) đều lấy trong 100 tượng đài,
+  // Kết quả của nhánh Sách chuyên môn: cuốn chính và cuốn mới (từ năm 2000) đều lấy trong 100 sách chuyên môn,
   // "Phá lệ" là một cuốn ngoài danh sách bàn đúng câu hỏi ở L1 nhưng bằng hình thức khác.
-  // Bộ lọc loại hết tượng đài thì nới câu 20; vẫn hết thì trả null để dùng kết quả thường.
+  // Bộ lọc loại hết sách chuyên môn thì nới câu 20; vẫn hết thì trả null để dùng kết quả thường.
   function recommendLandmark(ans) {
     var relaxed = false, pool = LM.filter(function (b) { return !excluded(b, ans); });
     if (!pool.length) {
@@ -277,8 +301,8 @@
     }
     if (!pool.length) return null;
     var ranked = rankLandmarks(pool, ans), main = ranked[0];
-    // Cuốn 2: tượng đài mới (từ năm 2000) cùng câu hỏi L1; không có thì một tượng đài khác cùng câu hỏi;
-    // vẫn không có thì tượng đài mới hợp nhất.
+    // Cuốn 2: sách chuyên môn mới (từ năm 2000) cùng câu hỏi L1; không có thì một cuốn khác cùng câu hỏi;
+    // vẫn không có thì cuốn mới hợp nhất.
     function pick2(f) { return ranked.filter(function (e) { return e.book !== main.book && f(e.book); })[0] || null; }
     var fresh = pick2(function (b) { return b.topic === ans.L1 && yearOf(b) >= 2000; });
     if (!fresh) { fresh = pick2(function (b) { return b.topic === ans.L1; }); if (fresh) fresh.older = true; }

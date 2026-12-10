@@ -49,8 +49,8 @@ BOOKS.forEach(function (b) {
   });
 });
 
-// 100 sách tượng đài và sách "Phá lệ" của nhánh đó.
-check(LANDMARKS.length === 100, "cần 100 sách tượng đài, đang có " + LANDMARKS.length);
+// 100 sách chuyên môn và sách "Phá lệ" của nhánh đó.
+check(LANDMARKS.length === 100, "cần 100 sách chuyên môn, đang có " + LANDMARKS.length);
 LANDMARKS.concat(TWISTS).forEach(function (b) {
   check(!ids[b.id], "trùng id " + b.id); ids[b.id] = 1;
   ["title", "author", "year", "g", "gEn", "why", "pages", "blurb"].forEach(function (k) { check(b[k] != null && b[k] !== "", b.id + " thiếu " + k); });
@@ -61,11 +61,14 @@ LANDMARKS.concat(TWISTS).forEach(function (b) {
 LANDMARKS.forEach(function (b) {
   check("ABCDE".indexOf(b.grp) >= 0, b.id + " sai nhóm");
   check([1, 2, 3, 4].indexOf(b.d) >= 0, b.id + " sai độ khó");
-  check(/^[abc]$/.test(b.form), b.id + " sai câu L3");
+  check(/^[abc]$/.test(b.form), b.id + " sai câu L4");
+  [["time", "pnf"], ["voice", "vaw"], ["stance", "sb"], ["impact", "fg"], ["take", "ksd"], ["scale", "mcw"]].forEach(function (x) {
+    check(b[x[0]] && b[x[0]].split("").every(function (c) { return x[1].indexOf(c) >= 0; }), b.id + " sai nhãn " + x[0]);
+  });
 });
 "abcdefgh".split("").forEach(function (k) {
   check(TWISTS.some(function (b) { return b.topic === k; }), "câu L1 " + k + " chưa có sách Phá lệ");
-  check(LANDMARKS.some(function (b) { return b.topic === k; }), "câu L1 " + k + " chưa có tượng đài");
+  check(LANDMARKS.some(function (b) { return b.topic === k; }), "câu L1 " + k + " chưa có sách chuyên môn");
 });
 var titles = BOOKS.map(function (b) { return b.title.toLowerCase(); });
 TWISTS.forEach(function (b) { check(titles.indexOf(b.title.toLowerCase()) < 0 && titles.indexOf(b.en[0].toLowerCase()) < 0, "sách Phá lệ trùng 200 cuốn: " + b.id); });
@@ -104,20 +107,20 @@ var lm = { runs: 0, main: {}, fresh: {}, twist: {}, topicHit: 0 };
 for (var i = 0; i < runs; i++) {
   var g = play(), ans = g.ans;
   var p = RQ.path(ans);
-  var want = RQ.landmarkMode(ans) ? 12 : 20;
+  var want = 20;
   check(g.n === want && p.length === want && RQ.total(ans) === want, "đường đi có " + g.n + " câu: " + p.join(","));
   check(new Set(p).size === p.length, "đường đi lặp câu: " + p.join(","));
-  check(RQ.landmarkMode(ans) === (ans.q1 === "b" && ans.q3 === "c"), "nhánh tượng đài sai điều kiện");
+  check(RQ.landmarkMode(ans) === (ans.q1 === "b" && ans.q3 === "c"), "nhánh Sách chuyên môn sai điều kiện");
   var r = RQ.recommend(ans);
   if (!r.main) { check(false, "không có gợi ý: " + JSON.stringify(ans)); continue; }
   if (r.landmark) {
     lm.runs++;
     lm.main[r.main.book.id] = 1;
     if (r.main.book.topic === ans.L1) lm.topicHit++;
-    check(r.main.book.br === "L", "cuốn chính nhánh tượng đài không phải tượng đài");
-    check(!r.fresh || (r.fresh.book.br === "L" && r.fresh.book !== r.main.book), "cuốn 2 nhánh tượng đài sai");
+    check(r.main.book.br === "L", "cuốn chính nhánh Sách chuyên môn không thuộc 100 sách chuyên môn");
+    check(!r.fresh || (r.fresh.book.br === "L" && r.fresh.book !== r.main.book), "cuốn 2 nhánh Sách chuyên môn sai");
     if (r.fresh) lm.fresh[r.fresh.book.id] = 1;
-    if (r.twist) { lm.twist[r.twist.book.id] = 1; check(r.twist.book.br === "T" && (r.twist.other || r.twist.book.topic === ans.L1), "Phá lệ nhánh tượng đài sai câu hỏi"); }
+    if (r.twist) { lm.twist[r.twist.book.id] = 1; check(r.twist.book.br === "T" && (r.twist.other || r.twist.book.topic === ans.L1), "Phá lệ nhánh Sách chuyên môn sai câu hỏi"); }
     else lm.noTwist = (lm.noTwist || 0) + 1;
     [r.main, r.fresh, r.twist].filter(Boolean).forEach(function (e) {
       var b = e.book;
@@ -166,7 +169,7 @@ if (never.length) console.log("Sách gốc chưa từng là cuốn 1:", never.jo
 var nNew = BOOKS.filter(function (b) { return b.n; }).length;
 console.log("Cuốn 2: " + Object.keys(slots.fresh).length + "/" + nNew + " sách mới từng xuất hiện. Cuốn 3: " + Object.keys(slots.twist).length + " cuốn khác nhau, " + (harder / runs * 100).toFixed(0) + "% khó hơn một nấc.");
 check(nNew === 80 && BOOKS.length === 200, "cần 80 sách mới trên 200 cuốn");
-console.log("Nhánh tượng đài: " + (lm.runs / runs * 100).toFixed(0) + "% lượt chơi, " + Object.keys(lm.main).length + "/100 tượng đài từng là cuốn 1, "
+console.log("Nhánh Sách chuyên môn: " + (lm.runs / runs * 100).toFixed(0) + "% lượt chơi, " + Object.keys(lm.main).length + "/100 sách chuyên môn từng là cuốn 1, "
   + Object.keys(lm.fresh).length + " cuốn từng ở ô 2, " + Object.keys(lm.twist).length + "/" + TWISTS.length + " sách Phá lệ từng xuất hiện; cuốn 1 đúng câu L1 "
   + (lm.topicHit / lm.runs * 100).toFixed(0) + "%, " + (lm.noTwist || 0) + " lượt không có ô Phá lệ.");
 ["c", "d"].forEach(function (k) {

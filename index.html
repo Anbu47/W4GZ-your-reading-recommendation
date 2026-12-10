@@ -332,7 +332,7 @@
   }
   function bk(b) {
     if (!en()) return b;
-    // Sách tượng đài và sách "Phá lệ" của nhánh đó mang sẵn tiếng Anh: en = [tên, nội dung, vì sao].
+    // Sách chuyên môn và sách "Phá lệ" của nhánh đó mang sẵn tiếng Anh: en = [tên, nội dung, vì sao].
     if (b.en) return Object.assign({}, b, { title: b.en[0], blurb: b.en[1], why: b.en[2], g: b.gEn || b.g, warn: b.warnEn || b.warn,
       author: EN.authors[b.author] || b.author });
     var e = EN.books[b.id] || [];
@@ -361,7 +361,7 @@
     document.querySelectorAll("#langBtn span").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-l") === lang); });
     $("langBtn").setAttribute("aria-label", lang === "en" ? "Language: English. Switch to Vietnamese" : "Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh");
   }
-  // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây, L (sách tượng đài) mặt trời sau núi.
+  // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây, L (sách chuyên môn) mặt trời sau núi.
   var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout", L: "sun-mountain" };
   function art(br) { return "assets/deco/" + (ART[br] || "book-open") + ".webp"; }
 
@@ -385,12 +385,13 @@
     $("qtext").textContent = qq.text;
     var box = $("opts");
     box.innerHTML = "";
-    qq.options.forEach(function (o) {
+    qq.options.forEach(function (o, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "opt";
       b.innerHTML = "<b></b><span></span>";
-      b.querySelector("b").textContent = o.key.toUpperCase();
+      // Chữ cái hiện theo thứ tự (A, B, C…), khớp phím tắt; khóa đáp án có thể là chữ khác (câu L5–L10).
+      b.querySelector("b").textContent = "ABCDEFGH".charAt(i);
       b.querySelector("span").textContent = o.text;
       if (saved[qid] === o.key) { b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); }
       b.addEventListener("click", function () { choose(qid, o.key, b); });
@@ -462,9 +463,9 @@
       box.appendChild(c);
     }
     if (r.landmark) {
-      if (r.fresh) card(r.fresh, t("2 · Tượng đài mới"), r.fresh.older
-        ? (en() ? t("lmFreshOld") : "Thêm một tượng đài gần với câu hỏi của bạn.")
-        : (en() ? t("lmFresh").replace("{year}", bk(r.fresh.book).year) : "Ra mắt năm " + r.fresh.book.year + ", một trong những tượng đài mới nhất của danh sách."));
+      if (r.fresh) card(r.fresh, t("2 · Sách chuyên môn mới hơn"), r.fresh.older
+        ? (en() ? t("lmFreshOld") : "Thêm một cuốn sách chuyên môn gần với câu hỏi của bạn.")
+        : (en() ? t("lmFresh").replace("{year}", bk(r.fresh.book).year) : "Ra mắt năm " + r.fresh.book.year + ", một trong những cuốn mới nhất của nhóm sách chuyên môn."));
       if (r.twist) {
         var qa = optLabel("L1", ans.L1), form = bk(r.twist.book).g.toLowerCase();
         card(r.twist, t("3 · Cùng câu hỏi, khác hình thức"), r.twist.other
@@ -509,7 +510,7 @@
     }
     var b = bk(m.book);
     $("r-branch").textContent = brName(b.br);
-    $("r-slot1").textContent = t(r.landmark ? "1 · Tượng đài hợp với bạn" : "1 · Kinh điển hợp với bạn");
+    $("r-slot1").textContent = t(r.landmark ? "1 · Sách chuyên môn hợp với bạn" : "1 · Kinh điển hợp với bạn");
     $("r-art").src = art(b.br);
     $("r-title").textContent = b.title;
     $("r-by").textContent = b.author + " · " + b.year;
@@ -550,7 +551,7 @@
     });
     $("r-more-wrap").hidden = !r.next.length;
     var notes = [];
-    if (r.landmark) notes.push(en() ? t("landmarkNote") : "Bạn chọn đọc sâu, nên ba cuốn này đến từ 100 sách tượng đài: ít người đọc nhưng đã đoạt những giải lớn.");
+    if (r.landmark) notes.push(en() ? t("landmarkNote") : "Bạn chọn đọc sâu, nên hai cuốn đầu đến từ 100 sách chuyên môn: ít người đọc nhưng đã đoạt những giải lớn.");
     if (r.stretchNote) notes.push(en() ? t("stretch") : "Bạn muốn thử thách, nên đây là một cuốn sâu nhưng mỏng, vừa để đọc xong.");
     if (r.relaxed) notes.push(en() ? t("relaxed") : "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý.");
     var an = r.authorNote;
