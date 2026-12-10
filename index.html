@@ -361,8 +361,8 @@
     document.querySelectorAll("#langBtn span").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-l") === lang); });
     $("langBtn").setAttribute("aria-label", lang === "en" ? "Language: English. Switch to Vietnamese" : "Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh");
   }
-  // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây.
-  var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout", L: "arches" };
+  // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây, L (sách tượng đài) mặt trời sau núi.
+  var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout", L: "sun-mountain" };
   function art(br) { return "assets/deco/" + (ART[br] || "book-open") + ".webp"; }
 
   function show(id) {
