@@ -193,7 +193,7 @@
       <h1 id="intro-title" tabindex="-1" data-t="Cuốn sách tiếp theo đang đợi bạn">Cuốn sách tiếp theo đang đợi bạn</h1>
       <img class="deco underline" src="assets/deco/line-red.webp" alt="" aria-hidden="true">
       <p data-t="intro">Có những cuốn sách sẽ đến đúng lúc mình&nbsp;cần. Lúc này, bạn muốn khóc một&nbsp;chút, muốn nghĩ&nbsp;ngợi, hay muốn đi thật&nbsp;xa? Kể W4GZ nghe&nbsp;nhé. Tụi mình sẽ tìm cho bạn một cuốn sách phù&nbsp;hợp, cùng vài gợi ý để đọc&nbsp;tiếp.</p>
-      <div class="label facts" data-t="20 câu · 5 phút · 200 cuốn sách">20 câu · 5 phút · 200 cuốn sách</div>
+      <div class="label facts" data-t="20 câu · 5 phút · 300 cuốn sách">20 câu · 5 phút · 300 cuốn sách</div>
       <p class="done-count" id="doneCount" aria-live="polite"></p>
       <div class="actions"><button class="btn" id="start" type="button" data-t="Tìm cuốn của mình">Tìm cuốn của mình</button></div>
     </div>
@@ -227,7 +227,7 @@
   <section class="screen" id="result" aria-labelledby="r-title">
     <div class="label tag" data-t="Ba cuốn bạn nên đọc tiếp theo">Ba cuốn bạn nên đọc tiếp theo</div>
     <article class="pick">
-      <div class="slot" data-t="1 · Kinh điển hợp với bạn">1 · Kinh điển hợp với bạn</div>
+      <div class="slot" id="r-slot1" data-t="1 · Kinh điển hợp với bạn">1 · Kinh điển hợp với bạn</div>
       <div class="label" id="r-branch"></div>
       <div class="pick-head">
         <div style="min-width:0">
@@ -265,6 +265,8 @@
 <script src="data/questions.js"></script>
 <script src="data/books.js"></script>
 <script src="data/outside.js"></script>
+<script src="data/landmarks.js"></script>
+<script src="data/twists.js"></script>
 <script src="data/en.js"></script>
 <script src="engine.js"></script>
 <script src="sharecard.js"></script>
@@ -274,12 +276,12 @@
 <script>
 (function () {
   var RQ = window.ReadingQuiz;
-  RQ.init(QUESTIONS, BOOKS, OUTSIDE);
+  RQ.init(QUESTIONS, BOOKS, OUTSIDE, LANDMARKS, TWISTS);
   // ans: câu trả lời trên đường đi hiện tại. saved: mọi câu đã từng trả lời, kể cả câu đã lùi qua,
   // để khi quay lại một câu, đáp án cũ vẫn được đánh dấu sẵn.
   var ans = {}, history = [], saved = {};
   var $ = function (id) { return document.getElementById(id); };
-  var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn" };
+  var DIFF = { 1: "Dễ đọc", 2: "Vừa sức", 3: "Cần kiên nhẫn", 4: "Rất khó" };
   var APP = "reading-quiz";
   // Trên trang chủ W4GZ App, quiz chạy trong một iframe. Trang chủ dùng lịch sử trình duyệt để
   // mở và đóng game (nút Home gọi history.back()), nên khi chạy trong iframe quiz không thêm
@@ -330,6 +332,9 @@
   }
   function bk(b) {
     if (!en()) return b;
+    // Sách tượng đài và sách "Phá lệ" của nhánh đó mang sẵn tiếng Anh: en = [tên, nội dung, vì sao].
+    if (b.en) return Object.assign({}, b, { title: b.en[0], blurb: b.en[1], why: b.en[2], g: b.gEn || b.g, warn: b.warnEn || b.warn,
+      author: EN.authors[b.author] || b.author });
     var e = EN.books[b.id] || [];
     return Object.assign({}, b, { title: e[0] || b.title, blurb: e[1] || b.blurb, g: EN.genres[b.g] || b.g,
       warn: EN.warnings[b.warn] || b.warn, why: (EN.why || {})[b.id] || b.why, year: EN.years[b.year] || b.year, author: EN.authors[b.author] || b.author });
@@ -357,7 +362,7 @@
     $("langBtn").setAttribute("aria-label", lang === "en" ? "Language: English. Switch to Vietnamese" : "Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh");
   }
   // Hình vẽ cho từng nhánh: A quả địa cầu, B người đứng trước gió, C đồng hồ cát, D cổng vòm, E mầm cây.
-  var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout" };
+  var ART = { A: "globe", B: "figure-standing", C: "hourglass", D: "arches", E: "sprout", L: "arches" };
   function art(br) { return "assets/deco/" + (ART[br] || "book-open") + ".webp"; }
 
   function show(id) {
@@ -371,11 +376,12 @@
     if (!qid) return renderResult();
     var qq = q(qid);
     var n = history.length + 1;
-    $("count").textContent = t("Câu") + " " + n + " / 20";
-    var br = RQ.branchOf(ans);
+    var all = RQ.total(ans);
+    $("count").textContent = t("Câu") + " " + n + " / " + all;
+    var br = /^L\d/.test(qid) ? "L" : RQ.branchOf(ans);
     $("branch").textContent = br ? brName(br) : "";
     $("qicon").src = art(br);
-    $("barfill").style.width = ((n - 1) / 20 * 100) + "%";
+    $("barfill").style.width = ((n - 1) / all * 100) + "%";
     $("qtext").textContent = qq.text;
     var box = $("opts");
     box.innerHTML = "";
@@ -455,6 +461,19 @@
       c.appendChild(el("p", "because", because));
       box.appendChild(c);
     }
+    if (r.landmark) {
+      if (r.fresh) card(r.fresh, t("2 · Tượng đài mới"), r.fresh.older
+        ? (en() ? t("lmFreshOld") : "Thêm một tượng đài gần với câu hỏi của bạn.")
+        : (en() ? t("lmFresh").replace("{year}", bk(r.fresh.book).year) : "Ra mắt năm " + r.fresh.book.year + ", một trong những tượng đài mới nhất của danh sách."));
+      if (r.twist) {
+        var qa = optLabel("L1", ans.L1), form = bk(r.twist.book).g.toLowerCase();
+        card(r.twist, t("3 · Cùng câu hỏi, khác hình thức"), r.twist.other
+          ? (en() ? t("lmTwistOther") : "Chưa có cuốn nào cùng câu hỏi qua được các lựa chọn của bạn ở phần cuối, nên đây là một cuốn " + form + " gần nhất để đổi gió.")
+          : en() ? t("lmTwist").replace("{q}", qa).replace("{form}", form)
+          : "Bạn chọn câu hỏi “" + qa + "”. Cuốn " + form + " này bàn đúng câu hỏi đó, nhưng qua nhân vật thay vì lập luận.");
+      }
+      return;
+    }
     if (r.fresh) {
       var why = RQ.explain(r.fresh, ans, 2).map(function (x) { return q(x.q).decides.toLowerCase(); });
       var line = en()
@@ -490,6 +509,7 @@
     }
     var b = bk(m.book);
     $("r-branch").textContent = brName(b.br);
+    $("r-slot1").textContent = t(r.landmark ? "1 · Tượng đài hợp với bạn" : "1 · Kinh điển hợp với bạn");
     $("r-art").src = art(b.br);
     $("r-title").textContent = b.title;
     $("r-by").textContent = b.author + " · " + b.year;
@@ -530,6 +550,7 @@
     });
     $("r-more-wrap").hidden = !r.next.length;
     var notes = [];
+    if (r.landmark) notes.push(en() ? t("landmarkNote") : "Bạn chọn đọc sâu, nên ba cuốn này đến từ 100 sách tượng đài: ít người đọc nhưng đã đoạt những giải lớn.");
     if (r.stretchNote) notes.push(en() ? t("stretch") : "Bạn muốn thử thách, nên đây là một cuốn sâu nhưng mỏng, vừa để đọc xong.");
     if (r.relaxed) notes.push(en() ? t("relaxed") : "Câu 20 loại hết sách của loại bạn chọn, nên quiz đã bỏ qua câu đó để vẫn có gợi ý.");
     var an = r.authorNote;
@@ -603,7 +624,7 @@
     if (document.querySelector(".w4gz-consent")) return;
     var k = e.key.toLowerCase();
     var btns = $("opts").querySelectorAll(".opt");
-    var i = "abcde".indexOf(k);
+    var i = "abcdefgh".indexOf(k);
     if (i >= 0 && i < btns.length && !e.metaKey && !e.ctrlKey && !e.altKey) btns[i].click();
   });
 })();

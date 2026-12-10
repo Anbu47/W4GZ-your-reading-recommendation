@@ -5,7 +5,7 @@ var EN = {
     "W4GZ · Gợi ý sách": "W4GZ · Book finder",
     "Cuốn sách tiếp theo đang đợi bạn": "Your next book is waiting",
     "intro": "Some books arrive just when you need them. Right now, do you want to cry a little, think things over, or go somewhere far away? Tell W4GZ. We'll find you a book that fits, plus a few to read next.",
-    "20 câu · 5 phút · 200 cuốn sách": "20 questions · 5 min · 200 books",
+    "20 câu · 5 phút · 300 cuốn sách": "20 questions · 5 min · 300 books",
     "Tìm cuốn của mình": "Find my book",
     "Đây là dự án hợp tác của": "This is a collaboration between",
     "Bắt đầu": "Start",
@@ -44,14 +44,26 @@ var EN = {
     "relaxed": "Question 20 ruled out every book of the kind you chose, so the quiz set it aside to still find you one.",
     "Chưa tìm được cuốn phù hợp": "No book fits yet",
     "none": "Your answers ruled out every book on the list. Try again and loosen question 17 or 20.",
-    "Ngôn ngữ": "Language"
+    "Ngôn ngữ": "Language",
+    "Rất khó": "Very hard",
+    "1 · Tượng đài hợp với bạn": "1 · A landmark that fits you",
+    "2 · Tượng đài mới": "2 · A newer landmark",
+    "3 · Cùng câu hỏi, khác hình thức": "3 · Same question, another form",
+    "landmarkNote": "You chose to read deep, so these come from 100 landmark books: less read, but winners of major prizes.",
+    "lmFresh": "Published in {year}, one of the newest landmarks on the list.",
+    "lmFreshOld": "Another landmark close to your question.",
+    "lmTwist": "You chose the question “{q}”. This {form} asks the same question, through characters instead of arguments.",
+    "lmTwistOther": "No book on your question passed your answers at the end, so here is the closest book in another form, for a change of pace.",
+    "Ngoài danh sách 300 cuốn": "Outside the 300-book list"
   },
   branches: {
     A: "Real people, real world",
     B: "Lives and fates",
     C: "Thrills",
     D: "Worlds that aren't real",
-    E: "Skills and ideas"
+    E: "Skills and ideas",
+    L: "Landmarks",
+    T: "Outside the 300-book list"
   },
   questions: {
     q1: ["What do you want a book to do for you right now?", "Reason to read", ["Make me cry, touch my heart", "Make me think, see life differently", "Make me laugh, lift my mood", "Take me far away from real life"]],
@@ -112,6 +124,9 @@ var EN = {
     E8: ["What bothers you most in self-help books?", "To avoid", ["Empty advice", "Too long for one idea", "Too academic", "Doesn't fit my situation"]],
     E9: ["After reading, what do you want to do?", "Use", ["Try one small thing right away", "Take notes, reflect for a long time", "Share it with others", "Keep it and reread when needed"]],
     E10: ["Vietnamese author or foreign author?", "Author", ["A Vietnamese author, close to my situation", "A foreign author", "Doesn't matter"]],
+    L1: ["Which question keeps circling in your head?", "The question you carry", ["Who am I, where does consciousness come from", "How society works", "Money, power, the state", "How science gets made", "How to live a meaningful life", "Art, language, cities", "Nature and the Earth", "Eastern and Vietnamese thought"]],
+    L2: ["How high do you want to climb?", "Difficulty", ["A low hill: easy to enter, written for everyone", "A middle peak: needs some focus", "A high summit: read slowly, then again", "The hardest peak: for the stubborn"]],
+    L3: ["How do you want to be led in?", "How the book leads you", ["A true story", "A short, sharp argument", "A big system that explains the whole world", "Anything"]],
     q16: ["When you close the book, what feeling do you want to keep?", "Emotional tone", ["Warm, hopeful", "Quiet, with a lingering sadness", "Restless, haunting", "Excited, exhilarated"]],
     q17: ["How sad or heavy a story can you handle?", "Heavy content", ["Keep it light", "Some sadness, some loss", "Painful, but for a reason", "I can read very heavy stories"]],
     q18: ["When did you last finish a book?", "Reading habit", ["This month", "A few months ago", "A long time ago", "I've never finished one"]],
@@ -765,7 +780,7 @@ var EN = {
     "Nhà lãnh đạo không chức danh": "The Leader Who Had No Title", "Cà phê cùng Tony": "Coffee with Tony",
     "Phép lạ của sự tỉnh thức": "The Miracle of Mindfulness", "Nam Hoa kinh": "Zhuangzi"
   },
-  authors: { "Anh em Grimm": "Brothers Grimm", "nhiều tác giả": "various authors", "Tào Tuyết Cần": "Cao Xueqin", "La Quán Trung": "Luo Guanzhong",
+  authors: { "Khương Nhung": "Jiang Rong", "Kawabata Yasunari": "Yasunari Kawabata", "Anh em Grimm": "Brothers Grimm", "nhiều tác giả": "various authors", "Tào Tuyết Cần": "Cao Xueqin", "La Quán Trung": "Luo Guanzhong",
     "Ngô Thừa Ân": "Wu Cheng'en", "Thi Nại Am": "Shi Nai'an", "Tôn Vũ": "Sun Tzu", "Lão Tử": "Laozi", "Trang Tử": "Zhuangzi", "Lưu Từ Hân": "Liu Cixin",
     "Hà Mã": "He Ma" }
 };

@@ -1,8 +1,16 @@
 // Engine của quiz: chọn câu hỏi tiếp theo theo các câu đã trả lời, rồi chấm điểm sách.
 // Dùng được cả trong trình duyệt (gắn vào window.ReadingQuiz) lẫn Node (module.exports) để test.
 (function (root) {
-  var Q, BOOKS, OUT = {};
-  function init(questions, books, outside) { Q = questions; BOOKS = books; OUT = outside || {}; }
+  var Q, BOOKS, OUT = {}, LM = [], TW = [];
+  // landmarks: 100 sách tượng đài (data/landmarks.js); twists: ô "Phá lệ" của nhánh đó (data/twists.js).
+  function init(questions, books, outside, landmarks, twists) {
+    Q = questions; BOOKS = books; OUT = outside || {}; LM = landmarks || []; TW = twists || [];
+    LM.forEach(function (b) { b.br = "L"; });
+    TW.forEach(function (b) { b.br = "T"; });
+  }
+  var LM_QS = ["L1", "L2", "L3"];
+  // Người chọn đọc sâu (câu 1 "Làm mình nghĩ" hoặc câu 3 "Thử thách") đi thêm nhánh tượng đài.
+  function landmarkMode(ans) { return LM.length > 0 && (ans.q1 === "b" || ans.q3 === "c"); }
 
   var BRANCH_QS = {};
   ["A", "B", "C", "D", "E"].forEach(function (b) {
@@ -20,8 +28,16 @@
     return null;
   }
 
-  // Danh sách câu hỏi của người chơi, tính từ các câu đã trả lời. Luôn đủ 20 câu khi đi hết.
+  // Danh sách câu hỏi của người chơi, tính từ các câu đã trả lời. Đủ 20 câu khi đi hết,
+  // 23 câu với người đi thêm nhánh tượng đài (3 câu L1–L3 trước 5 câu kết).
   function path(ans) {
+    var p = mainPath(ans);
+    if (!landmarkMode(ans) || p.length < 20) return p;
+    return p.slice(0, 15).concat(LM_QS, p.slice(15));
+  }
+  // Tổng số câu sẽ hỏi, biết được từ câu 3.
+  function total(ans) { return landmarkMode(ans) ? 23 : 20; }
+  function mainPath(ans) {
     var p = ["q1", "q2", "q3", "q4"];
     if (!ans.q4) return p;
     var br;
@@ -153,6 +169,7 @@
 
   // Kết quả: một gợi ý chính + danh sách đọc tiếp của chính cuốn đó.
   function recommend(ans) {
+    if (landmarkMode(ans) && ans.L1) { var lr = recommendLandmark(ans); if (lr) return lr; }
     var br = branchOf(ans);
     var pool = BOOKS.filter(function (b) { return !excluded(b, ans); });
     var relaxed = false;
@@ -217,6 +234,72 @@
     return best;
   }
 
+  // ---------- Nhánh tượng đài ----------
+  // Điểm của một cuốn tượng đài: câu L1 (câu hỏi mang theo) nặng nhất, rồi L2 (độ khó), L3 (cách dẫn dắt),
+  // loại sách đã chọn ở câu 4/5 (nhóm A–E của cuốn), thời gian đọc (câu 2, 18) và tác giả Việt (câu E10).
+  function scoreLandmark(b, ans) {
+    var s = 0, reasons = [];
+    function hit(qid, pts) { s += pts; reasons.push({ q: qid, pts: pts }); }
+    if (ans.L1 && b.topic === ans.L1) hit("L1", 5);
+    var want = { a: 1, b: 2, c: 3, d: 4 }[ans.L2];
+    if (want) { var gap = Math.abs(b.d - want); if (gap === 0) hit("L2", 3); else if (gap === 1) s += 1; else s -= 2.5; }
+    if (ans.L3 && !isNeutral("L3", ans.L3)) { if (b.form === ans.L3) hit("L3", 2); }
+    var br = branchOf(ans);
+    if (br && b.grp === br) s += 1.5;
+    if (ans.q2 === "a") { if (b.pages <= 250) s += 0.5; else if (b.pages > 450) s -= 1.5; }
+    if (ans.q2 === "b" && b.pages > 700) s -= 1;
+    if (ans.q18 === "b" && b.pages > 500) s -= 1;
+    if (ans.q18 === "c") { if (b.pages <= 350) s += 1; else s -= b.pages > 600 ? 3 : 1.5; }
+    if (ans.q18 === "d") { if (b.pages > 250) s -= b.pages > 450 ? 4 : 2; }
+    if (ans.q19 === "b" && b.vi === false) s -= 1;
+    if (ans.E10 === "a" && b.vn) s += 2;
+    if (ans.E10 === "b" && b.vn) s -= 1;
+    return { score: s, reasons: reasons };
+  }
+  function rankLandmarks(list, ans) {
+    return list.map(function (b) { var r = scoreLandmark(b, ans); return { book: b, score: r.score, reasons: r.reasons }; })
+      .sort(function (x, y) { return y.score - x.score || (x.book.d - y.book.d) || (x.book.id < y.book.id ? -1 : 1); });
+  }
+  function yearOf(b) { var m = String(b.year).match(/\d{4}/); return m ? parseInt(m[0], 10) : 0; }
+
+  // Kết quả của nhánh tượng đài: cuốn chính và cuốn mới (từ năm 2000) đều lấy trong 100 tượng đài,
+  // "Phá lệ" là một cuốn ngoài danh sách bàn đúng câu hỏi ở L1 nhưng bằng hình thức khác.
+  // Bộ lọc loại hết tượng đài thì nới câu 20; vẫn hết thì trả null để dùng kết quả thường.
+  function recommendLandmark(ans) {
+    var relaxed = false, pool = LM.filter(function (b) { return !excluded(b, ans); });
+    if (!pool.length) {
+      relaxed = true;
+      var ans2 = Object.assign({}, ans, { q20: "d" });
+      pool = LM.filter(function (b) { return !excluded(b, ans2); });
+    }
+    if (!pool.length) return null;
+    var ranked = rankLandmarks(pool, ans), main = ranked[0];
+    // Cuốn 2: tượng đài mới (từ năm 2000) cùng câu hỏi L1; không có thì một tượng đài khác cùng câu hỏi;
+    // vẫn không có thì tượng đài mới hợp nhất.
+    function pick2(f) { return ranked.filter(function (e) { return e.book !== main.book && f(e.book); })[0] || null; }
+    var fresh = pick2(function (b) { return b.topic === ans.L1 && yearOf(b) >= 2000; });
+    if (!fresh) { fresh = pick2(function (b) { return b.topic === ans.L1; }); if (fresh) fresh.older = true; }
+    if (!fresh) fresh = pick2(function (b) { return yearOf(b) >= 2000; }) || ranked[1] || null;
+    function twScore(b) {
+      var s = -(b.h || 0) * 0.5;
+      if (ans.E10 === "a" && b.vn) s += 2;
+      if (ans.q19 === "b" && b.vi === false) s -= 1;
+      if ((ans.q18 === "c" || ans.q18 === "d" || ans.q2 === "a") && b.pages > 450) s -= 2;
+      // Muốn leo cao (L2 C, D) thì nghiêng về cuốn dày hơn; muốn đồi thấp (L2 A) thì cuốn mỏng.
+      if ((ans.L2 === "c" || ans.L2 === "d") && b.pages > 300) s += 1;
+      if (ans.L2 === "a" && b.pages <= 300) s += 1;
+      return s;
+    }
+    function byScore(x, y) { return twScore(y) - twScore(x) || x.pages - y.pages; }
+    var ok = TW.filter(function (b) { return !excluded(b, ans); });
+    var tw = ok.filter(function (b) { return b.topic === ans.L1; }).sort(byScore)[0] || null, other = false;
+    // Không cuốn nào cùng câu hỏi qua được bộ lọc: lấy cuốn khác hình thức hợp nhất ở câu hỏi khác.
+    if (!tw) { tw = ok.sort(byScore)[0] || null; other = !!tw; }
+    return { branch: "L", landmark: true, main: main, fresh: fresh,
+      twist: tw ? { book: tw, score: 0, reasons: [], lm: true, other: other } : null,
+      next: [], relaxed: relaxed, stretchNote: false, authorNote: null };
+  }
+
   // Câu E10 (tác giả Việt hay nước ngoài) chỉ cộng điểm, không loại sách. Khi gợi ý chính không khớp câu này,
   // nói rõ lý do và chỉ cuốn khớp nhất trong số sách đúng ý (nếu còn cuốn nào qua được bộ lọc).
   function authorNote(main, ranked, ans) {
@@ -242,7 +325,7 @@
       .map(function (r) { return { q: r.q, key: ans[r.q], label: Q[r.q].decides, answer: optText(r.q, ans[r.q]) }; });
   }
 
-  var api = { init: init, path: path, nextQuestion: nextQuestion, branchOf: branchOf, recommend: recommend,
+  var api = { init: init, path: path, total: total, landmarkMode: landmarkMode, nextQuestion: nextQuestion, branchOf: branchOf, recommend: recommend,
     explain: explain, excluded: excluded, score: score, readNext: readNext, era: era, BRANCH_QS: BRANCH_QS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ReadingQuiz = api;

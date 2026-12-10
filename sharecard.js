@@ -11,7 +11,7 @@
 window.ReadingCard = (function () {
   var C = { paper: "#F4F1EA", ink: "#14202F", navy: "#2C4463", red: "#B02829", muted: "#736D61", sand: "#EAD9C2" };
   // Màu nền loang sau tranh, theo nhánh (tông màu nước của bộ tranh W4GZ).
-  var TINT = { A: "#CFDDEB", B: "#EAD6C0", C: "#EBCFC6", D: "#D6DFEA", E: "#DCE4CF" };
+  var TINT = { A: "#CFDDEB", B: "#EAD6C0", C: "#EBCFC6", D: "#D6DFEA", E: "#DCE4CF", L: "#E3DCCB" };
   var SERIF = "'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif";
   var MONO = "'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace";
   var T = {
