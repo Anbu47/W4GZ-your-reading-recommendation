@@ -15,7 +15,7 @@ Mỗi người chơi trả lời đúng 20 câu:
 | Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
 | Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, lần gần nhất đọc hết một cuốn, ngôn ngữ, điều không muốn đọc |
 
-Người chọn "Làm mình nghĩ, nhìn đời khác đi" ở câu 1 và "Thử thách, đọc chậm mới thấm" ở câu 3 đi thêm **nhánh tượng đài**: 3 câu L1–L3 ngay trước phần kết, tổng 23 câu. L1 hỏi câu hỏi họ mang theo (8 lựa chọn: đầu óc, xã hội, tiền và quyền lực, khoa học, ý nghĩa sống, nghệ thuật/ngôn ngữ/đô thị, thiên nhiên, phương Đông và Việt Nam), L2 hỏi độ khó (4 nấc), L3 hỏi cách sách dẫn dắt (câu chuyện, lập luận ngắn, hệ thống lớn).
+Người chọn "Làm mình nghĩ, nhìn đời khác đi" ở câu 1 và "Thử thách, đọc chậm mới thấm" ở câu 3 vào **nhánh tượng đài** ngay sau câu 5: 2 câu L1 và L3 thay cho 10 câu của nhánh, rồi 5 câu kết, tổng 12 câu. L1 hỏi câu hỏi họ mang theo (8 lựa chọn: đầu óc, xã hội, tiền và quyền lực, khoa học, ý nghĩa sống, nghệ thuật/ngôn ngữ/đô thị, thiên nhiên, phương Đông và Việt Nam), L3 hỏi cách sách dẫn dắt (câu chuyện, lập luận ngắn, hệ thống lớn). Độ khó lấy từ câu 3, không hỏi lại.
 
 Năm nhánh: A người thật, thế giới thật (câu 5a có năm lựa chọn, trong đó "Thế giới vận hành ra sao" dành cho sách giải thích), B những kiếp người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
 
@@ -35,7 +35,7 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 
 ### Nhánh tượng đài
 
-- Cuốn 1 là cuốn hợp nhất trong 100 sách tượng đài (`data/landmarks.js`): khớp câu L1 được 5 điểm, đúng nấc độ khó L2 được 3 điểm, đúng cách dẫn dắt L3 được 2 điểm, cùng loại sách đã chọn ở câu 4/5 được 1,5 điểm; câu 2, 18, 19 và E10 cộng trừ như nhánh thường.
+- Cuốn 1 là cuốn hợp nhất trong 100 sách tượng đài (`data/landmarks.js`): khớp câu L1 được 5 điểm, sách khó được 2 điểm và rất khó 1,5 điểm (theo câu 3 "Thử thách"), đúng cách dẫn dắt L3 được 2 điểm, cùng loại sách đã chọn ở câu 4/5 được 1,5 điểm; câu 2, 18, 19 và E10 cộng trừ như nhánh thường.
 - Cuốn 2 là tượng đài mới (từ năm 2000) cùng câu hỏi L1; không có thì một tượng đài khác cùng câu hỏi; vẫn không có thì tượng đài mới hợp nhất.
 - Cuốn 3 "cùng câu hỏi, khác hình thức" lấy từ `data/twists.js`: tiểu thuyết, truyện tranh, kịch, tập truyện hoặc du ký đã đoạt giải, bàn đúng câu hỏi ở L1. Không cuốn nào cùng câu hỏi qua được bộ lọc thì lấy cuốn gần nhất ở câu hỏi khác và nói rõ.
 - Câu 17, 19, 20 lọc sách tượng đài như sách thường. Bộ lọc loại hết thì nới câu 20; vẫn hết thì quiz trả kết quả của nhánh thường.
@@ -48,7 +48,7 @@ Người chọn "Sao cũng được" ở câu 4 sẽ trả lời câu 5c với n
 - `data/twists.js`: 23 sách "cùng câu hỏi, khác hình thức" cho ô thứ ba của nhánh tượng đài, không trùng 300 cuốn.
 - `engine.js`: đường đi qua các câu hỏi và cách chấm điểm.
 - `index.html`: trang quiz.
-- `tools/test.js`: chạy `node tools/test.js` để kiểm tra mọi đường đi đủ 20 câu (23 câu với nhánh tượng đài), dữ liệu hợp lệ, bộ lọc hoạt động đúng và cuốn nào cũng có thể được gợi ý.
+- `tools/test.js`: chạy `node tools/test.js` để kiểm tra mọi đường đi đủ 20 câu (12 câu với nhánh tượng đài), dữ liệu hợp lệ, bộ lọc hoạt động đúng và cuốn nào cũng có thể được gợi ý.
 
 ## Cần duyệt lại
 

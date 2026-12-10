@@ -8,7 +8,7 @@
     LM.forEach(function (b) { b.br = "L"; });
     TW.forEach(function (b) { b.br = "T"; });
   }
-  var LM_QS = ["L1", "L2", "L3"];
+  var LM_QS = ["L1", "L3"];
   // Người chọn đọc sâu (câu 1 "Làm mình nghĩ" và câu 3 "Thử thách") đi thêm nhánh tượng đài.
   function landmarkMode(ans) { return LM.length > 0 && ans.q1 === "b" && ans.q3 === "c"; }
 
@@ -28,15 +28,20 @@
     return null;
   }
 
-  // Danh sách câu hỏi của người chơi, tính từ các câu đã trả lời. Đủ 20 câu khi đi hết,
-  // 23 câu với người đi thêm nhánh tượng đài (3 câu L1–L3 trước 5 câu kết).
+  // Danh sách câu hỏi của người chơi, tính từ các câu đã trả lời. Đủ 20 câu khi đi hết.
+  // Người vào nhánh tượng đài: 5 câu đầu (câu 1–4 và một câu 5), rồi 2 câu tượng đài L1, L3,
+  // rồi 5 câu kết, tổng 12 câu; 10 câu của nhánh thường được bỏ qua.
   function path(ans) {
-    var p = mainPath(ans);
-    if (!landmarkMode(ans) || p.length < 20) return p;
-    return p.slice(0, 15).concat(LM_QS, p.slice(15));
+    if (!landmarkMode(ans)) return mainPath(ans);
+    var p = ["q1", "q2", "q3", "q4"];
+    if (!ans.q4) return p;
+    var q5 = { a: "q5a", b: "q5b", c: "q5e", d: "q5c" }[ans.q4];
+    p.push(q5);
+    if (!ans[q5]) return p;
+    return p.concat(LM_QS, ENDING);
   }
   // Tổng số câu sẽ hỏi, biết được từ câu 3.
-  function total(ans) { return landmarkMode(ans) ? 23 : 20; }
+  function total(ans) { return landmarkMode(ans) ? 12 : 20; }
   function mainPath(ans) {
     var p = ["q1", "q2", "q3", "q4"];
     if (!ans.q4) return p;
@@ -235,14 +240,14 @@
   }
 
   // ---------- Nhánh tượng đài ----------
-  // Điểm của một cuốn tượng đài: câu L1 (câu hỏi mang theo) nặng nhất, rồi L2 (độ khó), L3 (cách dẫn dắt),
-  // loại sách đã chọn ở câu 4/5 (nhóm A–E của cuốn), thời gian đọc (câu 2, 18) và tác giả Việt (câu E10).
+  // Điểm của một cuốn tượng đài: câu L1 (câu hỏi mang theo) nặng nhất, rồi độ khó (câu 3 đã chọn "Thử thách"), L3 (cách dẫn dắt),
+  // loại sách đã chọn ở câu 4/5 (nhóm A–E của cuốn) và thời gian đọc (câu 2, 18).
   function scoreLandmark(b, ans) {
     var s = 0, reasons = [];
     function hit(qid, pts) { s += pts; reasons.push({ q: qid, pts: pts }); }
     if (ans.L1 && b.topic === ans.L1) hit("L1", 5);
-    var want = { a: 1, b: 2, c: 3, d: 4 }[ans.L2];
-    if (want) { var gap = Math.abs(b.d - want); if (gap === 0) hit("L2", 3); else if (gap === 1) s += 1; else s -= 2.5; }
+    // Câu 3 "Thử thách": ưu tiên sách khó và rất khó, sách dễ bị trừ điểm.
+    if (ans.q3 === "c") { if (b.d >= 3) hit("q3", b.d === 3 ? 2 : 1.5); else if (b.d === 1) s -= 1; }
     if (ans.L3 && !isNeutral("L3", ans.L3)) { if (b.form === ans.L3) hit("L3", 2); }
     var br = branchOf(ans);
     if (br && b.grp === br) s += 1.5;
@@ -252,8 +257,6 @@
     if (ans.q18 === "c") { if (b.pages <= 350) s += 1; else s -= b.pages > 600 ? 3 : 1.5; }
     if (ans.q18 === "d") { if (b.pages > 250) s -= b.pages > 450 ? 4 : 2; }
     if (ans.q19 === "b" && b.vi === false) s -= 1;
-    if (ans.E10 === "a" && b.vn) s += 2;
-    if (ans.E10 === "b" && b.vn) s -= 1;
     return { score: s, reasons: reasons };
   }
   function rankLandmarks(list, ans) {
@@ -282,12 +285,8 @@
     if (!fresh) fresh = pick2(function (b) { return yearOf(b) >= 2000; }) || ranked[1] || null;
     function twScore(b) {
       var s = -(b.h || 0) * 0.5;
-      if (ans.E10 === "a" && b.vn) s += 2;
       if (ans.q19 === "b" && b.vi === false) s -= 1;
       if ((ans.q18 === "c" || ans.q18 === "d" || ans.q2 === "a") && b.pages > 450) s -= 2;
-      // Muốn leo cao (L2 C, D) thì nghiêng về cuốn dày hơn; muốn đồi thấp (L2 A) thì cuốn mỏng.
-      if ((ans.L2 === "c" || ans.L2 === "d") && b.pages > 300) s += 1;
-      if (ans.L2 === "a" && b.pages <= 300) s += 1;
       return s;
     }
     function byScore(x, y) { return twScore(y) - twScore(x) || x.pages - y.pages; }

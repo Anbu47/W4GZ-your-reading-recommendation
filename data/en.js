@@ -125,7 +125,6 @@ var EN = {
     E9: ["After reading, what do you want to do?", "Use", ["Try one small thing right away", "Take notes, reflect for a long time", "Share it with others", "Keep it and reread when needed"]],
     E10: ["Vietnamese author or foreign author?", "Author", ["A Vietnamese author, close to my situation", "A foreign author", "Doesn't matter"]],
     L1: ["Which question keeps circling in your head?", "The question you carry", ["Who am I, where does consciousness come from", "How society works", "Money, power, the state", "How science gets made", "How to live a meaningful life", "Art, language, cities", "Nature and the Earth", "Eastern and Vietnamese thought"]],
-    L2: ["How high do you want to climb?", "Difficulty", ["A low hill: easy to enter, written for everyone", "A middle peak: needs some focus", "A high summit: read slowly, then again", "The hardest peak: for the stubborn"]],
     L3: ["How do you want to be led in?", "How the book leads you", ["A true story", "A short, sharp argument", "A big system that explains the whole world", "Anything"]],
     q16: ["When you close the book, what feeling do you want to keep?", "Emotional tone", ["Warm, hopeful", "Quiet, with a lingering sadness", "Restless, haunting", "Excited, exhilarated"]],
     q17: ["How sad or heavy a story can you handle?", "Heavy content", ["Keep it light", "Some sadness, some loss", "Painful, but for a reason", "I can read very heavy stories"]],
