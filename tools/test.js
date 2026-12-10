@@ -104,7 +104,7 @@ var lm = { runs: 0, main: {}, fresh: {}, twist: {}, topicHit: 0 };
 for (var i = 0; i < runs; i++) {
   var g = play(), ans = g.ans;
   var p = RQ.path(ans);
-  var want = RQ.landmarkMode(ans) ? 23 : 20;
+  var want = RQ.landmarkMode(ans) ? 12 : 20;
   check(g.n === want && p.length === want && RQ.total(ans) === want, "đường đi có " + g.n + " câu: " + p.join(","));
   check(new Set(p).size === p.length, "đường đi lặp câu: " + p.join(","));
   check(RQ.landmarkMode(ans) === (ans.q1 === "b" && ans.q3 === "c"), "nhánh tượng đài sai điều kiện");
