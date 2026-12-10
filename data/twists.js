@@ -1,5 +1,5 @@
-// Ô "Phá lệ" cho người đi nhánh tượng đài: cùng câu hỏi họ chọn ở câu L1, nhưng là tiểu thuyết,
-// truyện tranh, kịch hoặc du ký đã đoạt giải. Không trùng với 200 cuốn và 100 tượng đài.
+// Ô "Phá lệ" cho người đi nhánh Sách chuyên môn: cùng câu hỏi họ chọn ở câu L1, nhưng là tiểu thuyết,
+// truyện tranh, kịch hoặc du ký đã đoạt giải. Không trùng với 200 cuốn và 100 sách chuyên môn.
 //   topic  khóa câu L1; form  hình thức (vi), formEn (en); en: [tên, nội dung, vì sao]
 var TWISTS = [
   {"id": "flowers-for-algernon", "title": "Hoa trên mộ Algernon", "author": "Daniel Keyes", "year": "1966", "g": "Tiểu thuyết", "gEn": "Novel", "topic": "a", "why": "Đồng giải Nebula cho tiểu thuyết hay nhất 1966", "pages": 310, "h": 2, "warn": "Bị bắt nạt, khuyết tật trí tuệ", "warnEn": "Bullying, intellectual disability", "blurb": "Charlie, người đàn ông có trí tuệ thấp, được phẫu thuật để thành thiên tài, rồi chứng kiến trí khôn mình rời đi.", "en": ["Flowers for Algernon", "Charlie, a man with low intelligence, becomes a genius through surgery, then watches his mind slip away.", "Joint winner of the Nebula Award for Best Novel 1966"]},

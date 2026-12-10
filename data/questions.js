@@ -1,7 +1,7 @@
 // Câu hỏi của quiz "Cuốn sách tiếp theo đang đợi bạn" (bản rẽ nhánh 20 câu).
 // Mỗi người chơi trả lời 20 câu: 4 câu mở đầu, 1 câu chọn nhánh (5a, 5b, 5c hoặc 5e),
 // 10 câu của nhánh (A, B, C, D hoặc E), rồi 5 câu kết chung. Người chọn đọc sâu (câu 1 B và câu 3 C)
-// vào nhánh tượng đài ngay sau câu 5: 2 câu L1, L3 thay cho 10 câu của nhánh, tổng 12 câu.
+// vào nhánh Sách chuyên môn ngay sau câu 5: 10 câu L1–L10 thay cho 10 câu của nhánh, vẫn đủ 20 câu.
 // Đáp án có "neutral: true" là "không quan trọng": không cộng, không trừ điểm cho sách nào.
 // "decides" là điều câu hỏi giúp quyết định; trang kết quả dùng nó để giải thích vì sao hợp.
 
@@ -310,8 +310,8 @@ var QUESTIONS = {
     { key: "b", text: "Tác giả nước ngoài" },
     { key: "c", text: "Không quan trọng", neutral: true } ] },
 
-  // ---------- Nhánh tượng đài (chỉ hỏi khi câu 1 là "Làm mình nghĩ" và câu 3 là "Thử thách") ----------
-  // Hai câu này hỏi ngay sau câu 5 và thay cho 10 câu của nhánh; chọn trong 100 sách tượng đài (data/landmarks.js).
+  // ---------- Nhánh Sách chuyên môn (chỉ hỏi khi câu 1 là "Làm mình nghĩ" và câu 3 là "Thử thách") ----------
+  // 10 câu này hỏi ngay sau câu 5, thay cho 10 câu của nhánh thường; chọn trong 100 sách chuyên môn (data/landmarks.js).
   L1: { text: "Câu hỏi nào cứ lởn vởn trong đầu bạn?", decides: "Câu hỏi bạn mang theo", options: [
     { key: "a", text: "Mình là ai, ý thức từ đâu ra" },
     { key: "b", text: "Xã hội vận hành ra sao" },
@@ -321,10 +321,48 @@ var QUESTIONS = {
     { key: "f", text: "Nghệ thuật, ngôn ngữ, đô thị" },
     { key: "g", text: "Thiên nhiên và Trái Đất" },
     { key: "h", text: "Tư tưởng phương Đông và Việt Nam" } ] },
-  L3: { text: "Bạn muốn được dẫn vào bằng gì?", decides: "Cách sách dẫn dắt", options: [
+  L2: { text: "Bạn đang học hoặc làm trong lĩnh vực nào?", decides: "Lĩnh vực của bạn", options: [
+    { key: "a", text: "Khoa học xã hội, nhân văn" },
+    { key: "b", text: "Kinh tế, kinh doanh, luật" },
+    { key: "c", text: "Khoa học, kỹ thuật, y" },
+    { key: "d", text: "Nghệ thuật, thiết kế, truyền thông" },
+    { key: "e", text: "Chưa đi làm, hoặc lĩnh vực khác", neutral: true } ] },
+  L3: { text: "Bạn muốn đọc gần ngành mình hay khác hẳn?", decides: "Gần hay khác ngành", options: [
+    { key: "a", text: "Gần ngành, để hiểu sâu hơn" },
+    { key: "b", text: "Một ngành khác hẳn, để mở mắt" },
+    { key: "c", text: "Sao cũng được", neutral: true } ] },
+  L4: { text: "Bạn muốn được dẫn vào bằng gì?", decides: "Cách sách dẫn dắt", options: [
     { key: "a", text: "Một câu chuyện có thật" },
     { key: "b", text: "Một lập luận ngắn, sắc" },
     { key: "c", text: "Một hệ thống lớn giải thích cả thế giới" },
+    { key: "d", text: "Sao cũng được", neutral: true } ] },
+  L5: { text: "Bạn muốn cuốn sách giúp bạn hiểu điều gì?", decides: "Điều bạn muốn hiểu", options: [
+    { key: "p", text: "Quá khứ: con người đã đi qua những gì" },
+    { key: "n", text: "Hiện tại: thế giới đang vận hành ra sao" },
+    { key: "f", text: "Tương lai: rồi mình sẽ đi về đâu" },
+    { key: "d", text: "Sao cũng được", neutral: true } ] },
+  L6: { text: "Bạn muốn nghe tiếng nói từ đâu?", decides: "Tiếng nói", options: [
+    { key: "v", text: "Việt Nam" },
+    { key: "a", text: "Châu Á" },
+    { key: "w", text: "Phương Tây" },
+    { key: "d", text: "Sao cũng được", neutral: true } ] },
+  L7: { text: "Bạn thích tác giả thế nào?", decides: "Giọng tác giả", options: [
+    { key: "s", text: "Bảo vệ một quan điểm mạnh, sẵn sàng gây tranh cãi" },
+    { key: "b", text: "Dẫn mình đi qua nhiều góc nhìn" },
+    { key: "c", text: "Sao cũng được", neutral: true } ] },
+  L8: { text: "Bạn muốn một cuốn sách đã từng thay đổi điều gì?", decides: "Sức ảnh hưởng", options: [
+    { key: "f", text: "Thay đổi cả một ngành học" },
+    { key: "g", text: "Thay đổi cách công chúng nghĩ" },
+    { key: "c", text: "Sao cũng được", neutral: true } ] },
+  L9: { text: "Sau khi đọc xong, bạn muốn mang theo điều gì?", decides: "Điều mang theo", options: [
+    { key: "k", text: "Một khái niệm mới để nhìn mọi thứ" },
+    { key: "s", text: "Những câu chuyện, ví dụ để kể lại" },
+    { key: "d", text: "Số liệu, bằng chứng để tranh luận" },
+    { key: "c", text: "Sao cũng được", neutral: true } ] },
+  L10: { text: "Bạn muốn sách bàn chuyện ở quy mô nào?", decides: "Quy mô", options: [
+    { key: "m", text: "Một con người, một ca cụ thể" },
+    { key: "c", text: "Một cộng đồng, thành phố, quốc gia" },
+    { key: "w", text: "Cả nhân loại, cả hành tinh" },
     { key: "d", text: "Sao cũng được", neutral: true } ] },
 
   // ---------- Phần kết ----------
@@ -363,6 +401,6 @@ var BRANCH_NAMES = {
   C: "Gay cấn",
   D: "Thế giới không có thật",
   E: "Kỹ năng và tư tưởng",
-  L: "Tượng đài",
+  L: "Sách chuyên môn",
   T: "Ngoài danh sách 300 cuốn"
 };
