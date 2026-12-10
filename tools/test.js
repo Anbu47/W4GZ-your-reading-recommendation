@@ -107,7 +107,7 @@ for (var i = 0; i < runs; i++) {
   var want = RQ.landmarkMode(ans) ? 23 : 20;
   check(g.n === want && p.length === want && RQ.total(ans) === want, "đường đi có " + g.n + " câu: " + p.join(","));
   check(new Set(p).size === p.length, "đường đi lặp câu: " + p.join(","));
-  check(RQ.landmarkMode(ans) === (ans.q1 === "b" || ans.q3 === "c"), "nhánh tượng đài sai điều kiện");
+  check(RQ.landmarkMode(ans) === (ans.q1 === "b" && ans.q3 === "c"), "nhánh tượng đài sai điều kiện");
   var r = RQ.recommend(ans);
   if (!r.main) { check(false, "không có gợi ý: " + JSON.stringify(ans)); continue; }
   if (r.landmark) {

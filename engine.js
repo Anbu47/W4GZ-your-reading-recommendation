@@ -9,8 +9,8 @@
     TW.forEach(function (b) { b.br = "T"; });
   }
   var LM_QS = ["L1", "L2", "L3"];
-  // Người chọn đọc sâu (câu 1 "Làm mình nghĩ" hoặc câu 3 "Thử thách") đi thêm nhánh tượng đài.
-  function landmarkMode(ans) { return LM.length > 0 && (ans.q1 === "b" || ans.q3 === "c"); }
+  // Người chọn đọc sâu (câu 1 "Làm mình nghĩ" và câu 3 "Thử thách") đi thêm nhánh tượng đài.
+  function landmarkMode(ans) { return LM.length > 0 && ans.q1 === "b" && ans.q3 === "c"; }
 
   var BRANCH_QS = {};
   ["A", "B", "C", "D", "E"].forEach(function (b) {
