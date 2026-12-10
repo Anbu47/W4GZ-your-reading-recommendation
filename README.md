@@ -15,7 +15,7 @@ Mỗi người chơi trả lời đúng 20 câu:
 | Nhánh | 6–15 | 10 câu riêng của nhánh A, B, C, D hoặc E |
 | Kết | 16–20 | Cảm giác mang theo, ngưỡng nội dung nặng, lần gần nhất đọc hết một cuốn, ngôn ngữ, điều không muốn đọc |
 
-Người chọn "Làm mình nghĩ, nhìn đời khác đi" ở câu 1 hoặc "Thử thách, đọc chậm mới thấm" ở câu 3 đi thêm **nhánh tượng đài**: 3 câu L1–L3 ngay trước phần kết, tổng 23 câu. L1 hỏi câu hỏi họ mang theo (8 lựa chọn: đầu óc, xã hội, tiền và quyền lực, khoa học, ý nghĩa sống, nghệ thuật/ngôn ngữ/đô thị, thiên nhiên, phương Đông và Việt Nam), L2 hỏi độ khó (4 nấc), L3 hỏi cách sách dẫn dắt (câu chuyện, lập luận ngắn, hệ thống lớn).
+Người chọn "Làm mình nghĩ, nhìn đời khác đi" ở câu 1 và "Thử thách, đọc chậm mới thấm" ở câu 3 đi thêm **nhánh tượng đài**: 3 câu L1–L3 ngay trước phần kết, tổng 23 câu. L1 hỏi câu hỏi họ mang theo (8 lựa chọn: đầu óc, xã hội, tiền và quyền lực, khoa học, ý nghĩa sống, nghệ thuật/ngôn ngữ/đô thị, thiên nhiên, phương Đông và Việt Nam), L2 hỏi độ khó (4 nấc), L3 hỏi cách sách dẫn dắt (câu chuyện, lập luận ngắn, hệ thống lớn).
 
 Năm nhánh: A người thật, thế giới thật (câu 5a có năm lựa chọn, trong đó "Thế giới vận hành ra sao" dành cho sách giải thích), B những kiếp người, C gay cấn, D thế giới không có thật, E kỹ năng và tư tưởng.
 
